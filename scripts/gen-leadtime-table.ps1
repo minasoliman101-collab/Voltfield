@@ -1,3 +1,4 @@
+# RETIRED 2026-11-30: the Lead-Time Index is noindexed and unlinked (scripts/retire-lead-time-index.mjs). Re-run that script after this one.
 # Publishes the complete lead-time dataset on lead-time-index.html.
 #
 # The page already carried "How to cite this index" and "Embed this data on your

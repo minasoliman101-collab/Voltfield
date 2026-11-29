@@ -184,7 +184,7 @@ export const TERMS = {
   more: ['A transformer core is magnetized and demagnetized every cycle, and the energy lost in doing so is drawn from the supply whether or not the transformer is carrying load. Grain-oriented steel reduces that loss. The steel is rolled and annealed so that its crystal grains line up along the rolling direction, and it magnetizes much more easily along that direction than across it. Cores are built so the flux follows the grain.',
          'The steel is made in thin sheets, each coated with insulation, and stacked or wound to form the core. Higher grades have thinner sheets and lower losses. Production needs specialized mills, and few plants make it, which has made supply a recurring constraint on how fast transformers can be built.'],
   points: ['Core loss is present all the time, so it matters most for transformers that are lightly loaded for much of their lives.', 'Amorphous metal is an alternative core material with lower loss, used mainly in distribution transformers.'],
-  links: [G('guide-transformer-lead-times', 'Why Transformer Lead Times Stretch'), ['lead-time-index.html', 'Lead-Time Index'], ['data-centers/transformer-components.html', 'Transformer Components'], ['calculators/project-finance.html', 'Transformer Loss Cost Calculator']],
+  links: [G('guide-transformer-lead-times', 'Why Transformer Lead Times Stretch'), ['data-centers/transformer-components.html', 'Transformer Components'], ['calculators/project-finance.html', 'Transformer Loss Cost Calculator']],
   see: ['ansi-c57', 'dry-type', 'k-factor'],
 },
 'grid-forming': {
@@ -327,7 +327,7 @@ export const TERMS = {
   more: ['Tax credits for energy projects are often tied to the date construction begins. Because a large project takes years, the IRS has published tests for establishing that date before much is visibly built, and a project that meets one is said to have safe-harboured its eligibility under the rules in force at the time.',
          'The tests, the amounts involved and how long a project then has to finish have been revised by guidance and by legislation, so the current position should be taken from current sources. The reason the term appears in equipment discussions is that one long-standing route involves buying or starting manufacture of major equipment early. That is why transformers and other long-lead items are sometimes ordered well ahead of the rest of a project.'],
   points: ['Check current IRS guidance or a tax adviser; the rules have changed more than once.', 'Equipment bought for this purpose has to be stored, insured and still be suitable when the project is built.'],
-  links: [G('guide-feoc-compliance', 'FEOC Compliance'), G('guide-transformer-lead-times', 'Why Transformer Lead Times Stretch'), ['lead-time-index.html', 'Lead-Time Index']],
+  links: [G('guide-feoc-compliance', 'FEOC Compliance'), G('guide-transformer-lead-times', 'Why Transformer Lead Times Stretch')],
   see: ['itc', 'feoc', 'domestic-content-bonus'],
 },
 'sccr': {

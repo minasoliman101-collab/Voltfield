@@ -198,7 +198,6 @@
     {"title": "Part ID", "url": "voltfield-identify.html", "category": "Tool", "description": "Photograph a nameplate to help identify a replacement part."},
     {"title": "Obsolete / End-of-Life Parts", "url": "voltfield-eol.html", "category": "Tool", "description": "Discontinued equipment series with OEM-recommended replacement paths."},
     {"title": "Glossary", "url": "glossary.html", "category": "Tool", "description": "Plain-language definitions for standards and terms across energy and industrial procurement."},
-    {"title": "Lead-Time Index", "url": "lead-time-index.html", "category": "Tool", "description": "Current indicative lead times and pricing across major equipment categories, with an embeddable widget."},
     {"title": "All Parts Catalog", "url": "voltfield-supply-catalog.html", "category": "Tool", "description": "Search and configure the full parts catalog across all five sectors."},
     {"title": "Quick Order", "url": "voltfield-bom.html", "category": "Tool", "description": "Paste or upload a bill of materials and match every line to the catalog."},
     {"title": "All Suppliers", "url": "voltfield-suppliers.html", "category": "Tool", "description": "Directory of distributors and mills behind the catalog."},
