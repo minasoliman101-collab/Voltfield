@@ -18,6 +18,10 @@
  */
 import { page, crumbNav, write, esc } from './lib-shell.mjs';
 import { MORE } from './template-specs-2.mjs';
+import { MORE3 } from './template-specs-3.mjs';
+import { toXlsx, toDocx } from './template-files.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const DATE_ISO = '2026-11-15';
 const DATE_LONG = 'November 15, 2026';
@@ -395,6 +399,7 @@ const T = [
   related: [['rfq', 'Request for quotation template'], ['purchase-order', 'Purchase order template'], ['/guide-how-to-compare-equipment-bids.html', 'How to compare equipment bids'], ['/guide-vendor-qualification.html', 'How to qualify an equipment vendor']],
 },
 ...MORE,
+...MORE3,
 ];
 
 /* ------------------------------------------------------------- render ---- */
@@ -449,10 +454,12 @@ function render(t) {
   <div class="tpl-actions web-only" role="group" aria-label="Template actions">
     <button type="button" class="btn btn-primary" data-act="print">Print or save as PDF</button>
     <button type="button" class="btn btn-ghost" data-act="example">Fill with an example</button>
-    <button type="button" class="btn btn-ghost" data-act="csv">Download lines as CSV</button>
+    <a class="btn btn-ghost" href="/templates/files/${t.slug}.docx" download>Download Word</a>
+    <a class="btn btn-ghost" href="/templates/files/${t.slug}.xlsx" download>Download Excel</a>
+    <button type="button" class="btn btn-ghost" data-act="csv">Lines as CSV</button>
     <button type="button" class="btn btn-ghost" data-act="clear">Clear</button>
   </div>
-  <p class="tpl-hint web-only" id="tplStatus" role="status">Printing an empty form gives you a blank template. What you type stays in this browser and is not sent anywhere.</p>
+  <p class="tpl-hint web-only" id="tplStatus" role="status">Printing an empty form gives you a blank template, and the Word and Excel files are blank copies to keep and edit. What you type here stays in this browser and is not sent anywhere.</p>
 
   <form class="tpl-doc" id="tplDoc" data-key="${t.key}" data-name="${t.slug}" autocomplete="off" onsubmit="return false">
     <div class="tdoc-head">
@@ -497,8 +504,8 @@ function hub() {
 <section class="artban">
   <div class="artban-in">
     ${crumbNav(crumbs)}
-    <h1>Procurement and Logistics Templates</h1>
-    <p class="dek">The documents that carry a piece of equipment from order to site, as forms you can fill in here and print. Free, no sign-up, nothing uploaded.</p>
+    <h1>Procurement, Specification and Commissioning Templates</h1>
+    <p class="dek">The documents that carry a piece of equipment from the request for quotation to commissioning, as forms you can fill in here, print, or download as Word and Excel. Free, no sign-up.</p>
   </div>
 </section>
 
@@ -515,9 +522,20 @@ ${T.filter(t => t.group === 'bid').map(t => `    <a class="gdcard has-thumb" hre
 ${T.filter(t => t.group === 'run').map(t => `    <a class="gdcard has-thumb" href="/templates/${t.slug}.html"><span class="gd-thumb is-badge" aria-hidden="true">${t.badge}</span><h3>${t.short} template</h3><p>${t.card}</p></a>`).join('\n')}
   </div>
 
+  <h2 id="data-sheets">Specifying the equipment: data sheets</h2>
+  <div class="gdgrid">
+${T.filter(t => t.group === 'spec').map(t => `    <a class="gdcard has-thumb" href="/templates/${t.slug}.html"><span class="gd-thumb is-badge" aria-hidden="true">${t.badge}</span><h3>${t.short} template</h3><p>${t.card}</p></a>`).join('\n')}
+  </div>
+
   <h2 id="order-to-site">Shipping and receiving</h2>
   <div class="gdgrid">
 ${T.filter(t => t.group === 'ship').map(t => `    <a class="gdcard has-thumb" href="/templates/${t.slug}.html"><span class="gd-thumb is-badge" aria-hidden="true">${t.badge}</span><h3>${t.short} template</h3><p>${t.card}</p></a>`).join('\n')}
+  </div>
+
+  <h2 id="commissioning">Commissioning checklists</h2>
+  <p>Pre-functional (Level 3) checklists for the equipment that most often decides whether a site energizes on schedule. The levels are explained in <a class="inline" href="/guide-commissioning-levels.html">data center commissioning levels</a>.</p>
+  <div class="gdgrid">
+${T.filter(t => t.group === 'cx').map(t => `    <a class="gdcard has-thumb" href="/templates/${t.slug}.html"><span class="gd-thumb is-badge" aria-hidden="true">${t.badge}</span><h3>${t.short}</h3><p>${t.card}</p></a>`).join('\n')}
   </div>
 
   <h2 id="engineering">For the engineering side of the order</h2>
@@ -538,6 +556,7 @@ ${T.filter(t => t.group === 'ship').map(t => `    <a class="gdcard has-thumb" hr
   <h2 id="how">How the templates work</h2>
   <ul>
     <li><b>Fill in the browser.</b> Each template is the document itself, with the fields live. Totals add up as you type.</li>
+    <li><b>Download Word or Excel.</b> Every template is also a blank Word document and an Excel workbook, with the same fields. In Excel, line amounts, totals and weighted scores are live formulas.</li>
     <li><b>Print or save as PDF.</b> The print button gives the document on its own, without the site around it. Print it empty for a blank form.</li>
     <li><b>Private.</b> What you type is kept in your browser on this device so a reload does not lose it. It is not sent to Voltfield or anyone else.</li>
     <li><b>General, not legal.</b> These lay a document out clearly. They do not replace your company&rsquo;s terms and conditions or a carrier&rsquo;s tariff.</li>
@@ -545,11 +564,18 @@ ${T.filter(t => t.group === 'ship').map(t => `    <a class="gdcard has-thumb" hr
   <p class="provenance">Published ${DATE_LONG}. Need a template that is not here? <a class="inline" href="/contact.html">Tell us which one</a>.</p>
 </div>
 <div class="ad-unit" data-ad="footer"></div>`;
-  return page({ url: 'templates.html', title: 'Procurement and Logistics Templates: RFQ, PO, BOL, POD | Voltfield',
-    desc: 'Nine free fillable templates for buying and shipping power equipment, from RFQ and bid tabulation to purchase order, expediting log, ITP, packing list, BOL and POD. Fill in the browser, print or save as PDF.',
+  return page({ url: 'templates.html', title: 'Procurement and Commissioning Templates (Word and Excel) | Voltfield',
+    desc: '17 free templates for buying, shipping and commissioning power equipment, from RFQ, data sheets and purchase order to BOL and pre-functional checklists. Word and Excel downloads. Fill in the browser, print or save as PDF.',
     crumbs, dateISO: DATE_ISO, css: ['/voltfield-templates.css'], body });
 }
 
 const only = process.argv.slice(2);
-for (const t of T) if (!only.length || only.includes(t.slug)) write(`templates/${t.slug}.html`, render(t));
+const filesDir = path.resolve(import.meta.dirname, '..', 'templates', 'files');
+fs.mkdirSync(filesDir, { recursive: true });
+for (const t of T) if (!only.length || only.includes(t.slug)) {
+  write(`templates/${t.slug}.html`, render(t));
+  const url = `https://voltfield.org/templates/${t.slug}.html`;
+  fs.writeFileSync(path.join(filesDir, t.slug + '.xlsx'), toXlsx(t, url));
+  fs.writeFileSync(path.join(filesDir, t.slug + '.docx'), toDocx(t, url));
+}
 write('templates.html', hub());

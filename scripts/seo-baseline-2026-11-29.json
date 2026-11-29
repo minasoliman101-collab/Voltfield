@@ -357,5 +357,42 @@
         "position": 27.4
       }
     ]
+  },
+  "nov30": {
+    "note": "Search Console 28-day page breakdown read 2026-11-30. Two new guides published 2026-11-30 (zero baseline), a partial discharge section added to FAT vs SAT, and the metal-clad and ATS/STS glossary entries rebuilt as full references (commit e9d4ffa). Indexing requested by a scheduled task on 2026-12-02.",
+    "pages": [
+      {
+        "url": "/guide-liquid-to-air-cdu.html",
+        "clicks": 0,
+        "impressions": 0,
+        "position": null,
+        "new": true
+      },
+      {
+        "url": "/guide-dry-type-vs-liquid-filled-transformers.html",
+        "clicks": 0,
+        "impressions": 0,
+        "position": null,
+        "new": true
+      },
+      {
+        "url": "/guide-fat-vs-sat.html",
+        "clicks": 0,
+        "impressions": 189,
+        "position": 31
+      },
+      {
+        "url": "/glossary/metal-clad.html",
+        "clicks": 0,
+        "impressions": 121,
+        "position": 39.9
+      },
+      {
+        "url": "/glossary/ats-sts.html",
+        "clicks": 0,
+        "impressions": 134,
+        "position": 42.1
+      }
+    ]
   }
 }

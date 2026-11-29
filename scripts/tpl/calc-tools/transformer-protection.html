@@ -1,0 +1,16 @@
+<!-- Live calculator for calculators/transformer-protection.html. Logic: voltfield-calculators.js. -->
+  <div class="estimator" id="xpCalc">
+    <h2>Transformer Overcurrent Protection</h2>
+    <div class="sub">Maximum fuse or breaker ratings for a transformer of 1,000 V and below, from NEC Table 450.3(B). Code-table percentages: check them against the edition adopted where you work.</div>
+    <div class="est-row">
+      <div class="est-field"><label for="xpKva">Rating (kVA)</label><input type="number" id="xpKva" min="0" step="any" placeholder="e.g. 75"></div>
+      <div class="est-field"><label for="xpPhase">Phase</label><select id="xpPhase"><option value="3" selected>Three-phase</option><option value="1">Single-phase</option></select></div>
+      <div class="est-field"><label for="xpVp">Primary voltage (V)</label><input type="number" id="xpVp" min="0" step="1" placeholder="e.g. 480"></div>
+      <div class="est-field"><label for="xpVs">Secondary voltage (V)</label><input type="number" id="xpVs" min="0" step="1" placeholder="e.g. 208"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="xpScheme">Protection</label><select id="xpScheme"><option value="both" selected>Primary and secondary</option><option value="primary">Primary only</option></select></div>
+      <div class="est-field"><button type="button" id="xpBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="xpResult"></div>
+  </div>

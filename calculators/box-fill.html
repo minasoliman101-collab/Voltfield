@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Fill Calculator (NEC 314.16): Conductors, Devices and Box Size | Voltfield</title>
+<link rel="canonical" href="https://voltfield.org/calculators/box-fill.html">
+<meta name="description" content="Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltfield">
+<meta property="og:title" content="Box Fill Calculator (NEC 314.16): Conductors, Devices and Box Size">
+<meta property="og:description" content="Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://voltfield.org/calculators/box-fill.html">
+<meta property="og:image" content="https://voltfield.org/social/social-box-fill.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://voltfield.org/social/social-box-fill.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Box Fill Calculator",
+     "item": "https://voltfield.org/calculators/box-fill.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Box Fill Calculator",
+   "description": "Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.",
+   "url": "https://voltfield.org/calculators/box-fill.html",
+   "dateModified": "2026-11-29",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Box Fill Calculator",
+   "description": "Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.",
+   "url": "https://voltfield.org/calculators/box-fill.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Box Fill calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Box fill is a volume check: every conductor, device, clamp and grounding conductor in a box takes an allowance of cubic inches, and the total must not exceed the volume of the box. The allowance depends on conductor size, from 2.00 in³ for 14 AWG to 5.00 in³ for 6 AWG. Devices and fittings are counted in terms of conductors. A device on a yoke counts as two conductors of the largest size connected to it; internal cable clamps count as one; all the equipment grounding conductors together count as one, with a quarter allowance for each beyond four."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Conductors from 14 to 6 AWG. Larger conductors are governed by the pull and junction box sizing rules of 314.28, not by box fill. The tool takes device, clamp and grounding allowances at the largest conductor in the box, which is conservative where a device connects to a smaller one. It does not add the volume of plaster rings, extension rings or raised covers, which may be counted where they are marked with their volume."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many 12 AWG wires can go in a 4 inch square box?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 4 in. square box 1-1/2 in. deep holds 21.0 in³, which is 9 12 AWG conductors (2.25 in³ each) with nothing else in the box. A 2-1/8 in. deep box holds 30.3 in³, or 13. Every device, clamp and grounding conductor reduces the count."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does a receptacle count in box fill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A device on one yoke counts as two conductors, sized to the largest conductor connected to it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do grounding conductors count in box fill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Up to four equipment grounding conductors together count as one conductor of the largest grounding conductor size, and each one beyond four adds a quarter of that allowance."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#101B2D">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VOLTFIELD">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/voltfield-fonts.css">
+<link rel="stylesheet" href="/voltfield-core.css">
+<link rel="stylesheet" href="/voltfield-calculators.css">
+<link rel="stylesheet" href="/voltfield-dark-mode.css">
+<script>(function(){try{var t=localStorage.getItem('vf_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/voltfield-parts.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <a class="logo" href="/" aria-label="Voltfield home">
+    <span class="bolt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#101B2D"/></svg></span>
+    <span class="wordmark">Voltfield<small>Power &amp; cooling engineering reference</small></span>
+  </a>
+    <nav class="hnav">
+    <a href="/">Home</a>
+    <div class="navdrop" id="toolsDrop">
+      <button class="navdrop-btn" type="button">Tools <svg aria-hidden="true" class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5L5 6.5L8 3.5"/></svg></button>
+      <div class="navdrop-menu toolpane">
+        <div class="tp-grid">
+          <div class="tp-col">
+            <span class="navdrop-grp">Calculate</span>
+            <a href="/engineering-calculators.html"><b>Engineering calculators</b><em>47 tools, electrical and cooling</em></a>
+            <a href="/reference-charts.html"><b>Reference charts</b><em>Printable tables: wire, breakers, cooling load</em></a>
+            <a href="/specification-checklist.html"><b>Specification checklist</b><em>What a complete equipment spec has to carry</em></a>
+            <a href="/templates.html"><b>Templates</b><em>RFQ, PO, data sheets, commissioning checklists</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Design &amp; practice</span>
+            <a href="/voltfield-sandbox.html"><b>One-line sandbox</b><em>Build a one-line and have it checked</em></a>
+            <a href="/voltfield-pod-designer.html"><b>POD &amp; skid designer</b><em>Lay out a packaged power module</em></a>
+            <a href="/voltfield-rack-builder.html"><b>Rack elevation builder</b><em>Plan an elevation against load and weight</em></a>
+            <a href="/practice-questions.html"><b>Practice questions</b><em>64 questions with worked solutions</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Look it up</span>
+            <a href="/glossary.html"><b>Glossary</b><em>56 terms, defined plainly</em></a>
+            <a href="/formulas.html"><b>Formulas</b><em>Power, generation, storage and cooling</em></a>
+            <a href="/drawings.html"><b>Drawings</b><em>Typical single-line diagrams and symbols</em></a>
+            <a href="/voltfield-identify.html"><b>Identify a part</b><em>Work back from a nameplate</em></a>
+            <a href="/guides.html"><b>Engineering guides</b><em>Plain-English explainers with worked examples</em></a>
+          </div>
+        </div>
+        <a class="tp-all" href="/free-tools.html">All free tools &rarr;</a>
+      </div>
+    </div>
+    <a href="/guides.html">Guides</a>
+    <a href="/engineering-calculators.html">Calculators</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/whats-new.html">What's new</a>
+    <a href="/site-search.html">Search</a>
+  </nav>
+  <div class="headright">
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="artban">
+  <div class="artban-in">
+    <nav aria-label="Breadcrumb" class="crumbnav" style="font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:12px"><a href="/" style="color:var(--slate);text-decoration:none">Home</a> / <a href="/engineering-calculators.html" style="color:var(--slate);text-decoration:none">Calculators</a> / <span style="color:var(--ink)">Box Fill Calculator</span></nav>
+    <div class="eyebrow">Free Calculator &middot; No Signup</div>
+    <h1>Box Fill Calculator</h1>
+    <p class="dek">Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.</p>
+  </div>
+</section>
+
+<div class="artwrap">
+  <section class="calc-tool" id="calculator" aria-label="Box Fill Calculator">
+  <div class="estimator" id="bfCalc">
+    <h2>Box Fill</h2>
+    <div class="sub">NEC 314.16: volume allowances for conductors, clamps, fittings, devices and grounding conductors against the box volume. Code-table values: check them against the edition adopted where you work.</div>
+    <div class="est-row">
+      <div class="est-field" style="grid-column:span 2"><label for="bfBox">Box</label><select id="bfBox"></select></div>
+      <div class="est-field" id="bfVolWrap" hidden><label for="bfVol">Box volume (in³)</label><input type="number" id="bfVol" min="0" step="any" placeholder="e.g. 30.3"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="bf14">14 AWG conductors</label><input type="number" id="bf14" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf12">12 AWG conductors</label><input type="number" id="bf12" min="0" step="1" placeholder="e.g. 6"></div>
+      <div class="est-field"><label for="bf10">10 AWG conductors</label><input type="number" id="bf10" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf8">8 AWG conductors</label><input type="number" id="bf8" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf6">6 AWG conductors</label><input type="number" id="bf6" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="bfDev">Devices (yokes)</label><input type="number" id="bfDev" min="0" step="1" placeholder="e.g. 1"></div>
+      <div class="est-field"><label for="bfEgc">Grounding conductors</label><input type="number" id="bfEgc" min="0" step="1" placeholder="e.g. 3"></div>
+      <div class="est-field"><label for="bfClamp">Internal cable clamps</label><select id="bfClamp"><option value="1" selected>Yes</option><option value="0">No</option></select></div>
+      <div class="est-field"><label for="bfFit">Support fittings</label><input type="number" id="bfFit" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><button type="button" id="bfBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="bfResult"></div>
+  </div>
+  </section>
+
+  <p><b>Box fill is a volume check: every conductor, device, clamp and grounding conductor in a box takes an allowance of cubic inches, and the total must not exceed the volume of the box.</b> The allowance depends on conductor size, from 2.00 in³ for 14 AWG to 5.00 in³ for 6 AWG.</p>
+  <p>Devices and fittings are counted in terms of conductors. A device on a yoke counts as two conductors of the largest size connected to it; internal cable clamps count as one; all the equipment grounding conductors together count as one, with a quarter allowance for each beyond four.</p>
+
+  <h2>The formula</h2>
+    <div class="formula">Required volume = &Sigma; (conductor count &times; allowance) + clamps + support fittings + 2 per device yoke + grounding conductors<br>Allowances (in³): 14 AWG 2.00, 12 AWG 2.25, 10 AWG 2.50, 8 AWG 3.00, 6 AWG 5.00</div>
+    <div class="tblwrap"><table class="famtable"><tbody>
+      <tr><td class="num"><b>Conductors</b></td><td>Each conductor that enters from outside the box counts once; a conductor that passes through without a splice counts once; a short pigtail that stays inside the box does not count</td></tr>
+      <tr><td class="num"><b>Device yoke</b></td><td>A switch or receptacle on one strap counts as two conductors, sized to the largest conductor connected to it</td></tr>
+      <tr><td class="num"><b>Internal clamps</b></td><td>One allowance in total, at the largest conductor in the box</td></tr>
+      <tr><td class="num"><b>Support fittings</b></td><td>One allowance for each type, such as a fixture stud or hickey</td></tr>
+      <tr><td class="num"><b>Grounding conductors</b></td><td>Up to four count as one allowance at the largest grounding conductor, plus a quarter allowance for each additional one</td></tr>
+    </tbody></table></div>
+
+  <h2>Worked example</h2>
+  <p>A 4 in. square box, 2-1/8 in. deep (30.3 in³), with six 12 AWG conductors, one receptacle, internal clamps and three grounding conductors:</p>
+  <p>Conductors: 6 &times; 2.25 = 13.50 in³. Device: 2 &times; 2.25 = 4.50 in³. Clamps: 2.25 in³. Grounding conductors: 2.25 in³.</p>
+  <p>Total: 22.50 in³, which fits in 30.3 in³ with 7.80 in³ to spare.</p>
+
+  <h2>Which standard governs this</h2>
+  <p>NEC 314.16 sets the method. Table 314.16(A) lists the volumes of standard metal boxes and Table 314.16(B) the volume allowance per conductor. Boxes not in the table, including most nonmetallic boxes, are rated by the volume marked on them. The box volumes and allowances in this tool are typed from those tables; check them against the edition adopted where the work is done.</p>
+
+  <h2>What this calculation does not account for</h2>
+  <p>Conductors from 14 to 6 AWG. Larger conductors are governed by the pull and junction box sizing rules of 314.28, not by box fill. The tool takes device, clamp and grounding allowances at the largest conductor in the box, which is conservative where a device connects to a smaller one. It does not add the volume of plaster rings, extension rings or raised covers, which may be counted where they are marked with their volume.</p>
+    <div class="callout"><b>This is a screening estimate.</b> It is here to get you to the right order of magnitude and the right conversation — not to replace a stamped calculation by a qualified engineer.</div>
+
+  <h2>Common mistakes</h2>
+  <p>Forgetting the device yoke, which counts as two conductors. Counting each grounding conductor separately, or not counting them at all. Counting pigtails that never leave the box. Using the trade size of a nonmetallic box instead of its marked volume.</p>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many 12 AWG wires can go in a 4 inch square box?</summary>
+    <p style="margin-top:10px">A 4 in. square box 1-1/2 in. deep holds 21.0 in³, which is <b>9</b> 12 AWG conductors (2.25 in³ each) with nothing else in the box. A 2-1/8 in. deep box holds 30.3 in³, or 13. Every device, clamp and grounding conductor reduces the count.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How does a receptacle count in box fill?</summary>
+    <p style="margin-top:10px">A device on one yoke counts as <b>two conductors</b>, sized to the largest conductor connected to it.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do grounding conductors count in box fill?</summary>
+    <p style="margin-top:10px">Up to four equipment grounding conductors together count as one conductor of the largest grounding conductor size, and each one beyond four adds a quarter of that allowance.</p>
+  </details>
+
+  <h2 id="embed">Embed this calculator</h2>
+  <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>
+    <div class="vf-embed code-only">
+      <div class="vf-embed-code">
+        <pre id="embedSnippet" tabindex="0">&lt;div class="vf-calc-widget" data-calc="box-fill"&gt;
+  &lt;a href="https://voltfield.org/calculators/box-fill.html"&gt;Box Fill Calculator&lt;/a&gt; by Voltfield
+&lt;/div&gt;
+&lt;script src="https://voltfield.org/embed/calculator-widget.js" async&gt;&lt;/script&gt;</pre>
+        <button type="button" id="copyEmbedBtn">Copy snippet</button>
+        <p class="vf-embed-note">Add <code>data-theme="dark"</code> for a dark page, or <code>data-units="metric"</code> to open in metric where the calculator has both.</p>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var b=document.getElementById('copyEmbedBtn');
+      b.addEventListener('click',function(){
+        var t=document.getElementById('embedSnippet').textContent;
+        (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
+          b.textContent='Copied';setTimeout(function(){b.textContent='Copy snippet';},1800);
+          if(window.vfGtag)window.vfGtag('event','embed_copy',{calc:'box-fill'});
+        },function(){b.textContent='Select the text to copy';setTimeout(function(){b.textContent='Copy snippet';},2200);});
+      });
+    })();
+    </script>
+
+  <h2>Related</h2>
+    <div class="rel">
+      <a href="/calculators/conduit-fill.html">Conduit Fill Calculator</a>
+      <a href="/calculators/wire-size.html">Wire Size Calculator</a>
+      <a href="/calculators/ampacity.html">Wire Ampacity Calculator</a>
+      <a href="/guide-grounding-bonding-basics.html">Grounding and Bonding Basics</a>
+      <a href="/engineering-calculators.html">All calculators</a>
+    </div>
+
+  <div class="vf-updates">
+    <p class="vfu-h"><b>Get new calculators and guides by email</b></p>
+    <p class="vfu-p">One short email when a new guide or calculator is published, at most once a month. Your address is used for nothing else.</p>
+    <form class="vfu-form" name="site-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="site-updates">
+      <input type="hidden" name="source" value="/calculators/box-fill.html">
+      <p class="vfu-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="vfu-sr" for="vfu-email">Email address</label>
+      <input id="vfu-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email">
+      <button type="submit">Subscribe</button>
+      <p class="vfu-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <aside class="provenance" aria-labelledby="prov-h">
+    <h2 id="prov-h">Scope &amp; sources</h2>
+    <dl>
+      <dt>What this covers</dt>
+      <dd>Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.</dd>
+      <dt>Based on</dt>
+      <dd><ul><li>NEC 314.16 sets the method. Table 314.16(A) lists the volumes of standard metal boxes and Table 314.16(B) the volume allowance per conductor. Boxes not in the table, including most nonmetallic boxes, are rated by the volume marked on them. The box volumes and allowances in this tool are typed from those tables; check them against the edition adopted where the work is done.</li></ul></dd>
+      <dt>What it is not</dt>
+      <dd>Conductors from 14 to 6 AWG. Larger conductors are governed by the pull and junction box sizing rules of 314.28, not by box fill. The tool takes device, clamp and grounding allowances at the largest conductor in the box, which is conservative where a device connects to a smaller one. It does not add the volume of plaster rings, extension rings or raised covers, which may be counted where they are marked with their volume. This is a screening estimate, not a stamped calculation.</dd>
+      <dt>Provenance</dt>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team &mdash; a small team rather than a named author, which is why estimates are attributed to Voltfield and labelled as estimates. Worked examples are arithmetic you can reproduce against the <a href="#calculator">calculator at the top of this page</a>. See the <a href="/methodology.html">methodology page</a>.</dd>
+    </dl>
+  </aside>
+
+</div>
+<div class="ad-unit" data-ad="footer"></div>
+</main>
+<footer>
+  <div class="in">
+    <div>
+      <h2>Voltfield</h2>
+      <p>An independent reference for power generation, data center and energy storage projects, for the people who specify, buy and ship the equipment. Nothing on this site is for sale. Price ranges are indicative market benchmarks (North America), published as reference data — actual figures vary with configuration, quantity and manufacturer.</p>
+    </div>
+    <div><h2>Sectors</h2><ul>
+      <li><a href="/data-centers.html">Grid &amp; Data Center Power</a></li>
+      <li><a href="/renewables.html">Solar / Wind BOS</a></li>
+      <li><a href="/battery-storage.html">Storage Systems</a></li>
+      <li><a href="/power-generation.html">Power Generation &amp; Grid</a></li>
+    </ul></div>
+    <div><h2>Compliance</h2><ul><li>UL · IEEE · ANSI C57</li><li>NFPA 855 · UL 9540A</li><li>Buy America / FEOC screening</li></ul></div>
+  </div>
+  <nav class="foot-legal" aria-label="About this site">
+    <a href="/about.html">About</a>
+    <a href="/methodology.html">Methodology</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy-policy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+  </nav>
+</footer>
+<script src="/voltfield-calculators.js" defer></script>
+<script src="/voltfield-site-config.js"></script>
+<script src="/voltfield-updates.js" defer></script>
+<script>
+</script>
+<script>(function(){var b=document.getElementById("navToggle");if(b)b.addEventListener("click",function(){var n=document.querySelector(".hnav");if(!n)return;var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
+<script>(function(){var d=document.getElementById("toolsDrop");if(!d)return;var b=d.querySelector(".navdrop-btn");b.addEventListener("click",function(e){e.stopPropagation();d.classList.toggle("open");});document.addEventListener("click",function(){d.classList.remove("open");});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.classList.remove("open");});})();</script>
+</body>
+</html>

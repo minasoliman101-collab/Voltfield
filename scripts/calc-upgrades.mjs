@@ -581,6 +581,44 @@ S['arc-flash'] = {
   ],
 };
 
+/* Dec 2026 calculators: questions only; their tables and method are on the page already */
+S['motor-circuit'] = {
+  title: 'Motor Circuit Calculator: Wire, Breaker and Overload Sizing (NEC 430)',
+  desc: 'Size a motor branch circuit to NEC Article 430: full-load current from the code tables, 125% conductors, Table 430.52 breaker or fuse, overload and disconnect. Free.',
+  qa: [
+    ['What size breaker for a 50 hp motor at 460 V?', 'With an inverse-time breaker, up to 250% of the 65 A table current, 162.5 A, so <b>175 A</b>, the next standard size up, which NEC 430.52 permits. The conductors are sized at 125% of 65 A, 81.3 A: 4 AWG copper at 75&deg;C.'],
+    ['Why is a motor breaker so much larger than the motor current?', 'Because it only has to clear short circuits and ground faults, and it must not trip while the motor starts and draws several times its running current. Overload protection, sized at about 115 to 125% of the nameplate current, protects the motor against sustained overcurrent.'],
+    ['Do you size a motor circuit from the nameplate or the NEC table?', 'Both, for different parts. Conductors, the short-circuit device and the disconnect use the NEC table current (430.6(A)). The overload protection uses the nameplate current.'],
+  ],
+};
+S['box-fill'] = {
+  title: 'Box Fill Calculator (NEC 314.16): Conductors, Devices and Box Size',
+  desc: 'Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.',
+  qa: [
+    ['How many 12 AWG wires can go in a 4 inch square box?', 'A 4 in. square box 1-1/2 in. deep holds 21.0 in³, which is <b>9</b> 12 AWG conductors (2.25 in³ each) with nothing else in the box. A 2-1/8 in. deep box holds 30.3 in³, or 13. Every device, clamp and grounding conductor reduces the count.'],
+    ['How does a receptacle count in box fill?', 'A device on one yoke counts as <b>two conductors</b>, sized to the largest conductor connected to it.'],
+    ['How do grounding conductors count in box fill?', 'Up to four equipment grounding conductors together count as one conductor of the largest grounding conductor size, and each one beyond four adds a quarter of that allowance.'],
+  ],
+};
+S['point-to-point-fault-current'] = {
+  title: 'Point-to-Point Fault Current Calculator (Available Fault Current)',
+  desc: 'Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.',
+  qa: [
+    ['How do you calculate fault current at the end of a cable?', 'Work out the source impedance from the fault current available at the start, add the cable impedance for its length and number of sets, and divide the voltage by the total. The point-to-point method expresses the same thing as a multiplier, M = Z<sub>source</sub> &divide; (Z<sub>source</sub> + Z<sub>cable</sub>).'],
+    ['Does fault current go down along a feeder?', 'Yes. Every foot of conductor adds impedance, so fault current falls with distance from the source, quickly on small conductors and slowly on large or paralleled ones.'],
+    ['What is the point-to-point method?', 'A simplified way of calculating three-phase and single-phase short-circuit current at successive points in a system, starting from the source and reducing the current at each point by the impedance of the conductors in between.'],
+  ],
+};
+S['transformer-protection'] = {
+  title: 'Transformer Protection Calculator: Fuse and Breaker Sizes (NEC 450.3)',
+  desc: 'Size primary and secondary overcurrent protection for transformers of 1,000 V and below to NEC Table 450.3(B): 125%, 167%, 250% and 300% rules. Free.',
+  qa: [
+    ['What size breaker for a 75 kVA transformer at 480 V?', 'The primary current is 90.2 A. With primary-only protection, 125% is 112.8 A, so <b>125 A</b>. With secondary protection as well, the primary may go up to 250%, 225 A, and the 208 V secondary is protected at 125% of 208.2 A, so <b>300 A</b> after rounding up.'],
+    ['What is the 125% rule for transformers?', 'Under NEC Table 450.3(B), a transformer of 1,000 V and below with primary current of 9 A or more and only primary protection is protected at no more than 125% of its primary current, with the next standard size up permitted.'],
+    ['Do I need secondary protection on a transformer?', 'Not for the transformer if the primary device is within the primary-only limit. The secondary conductors still need protection under 240.21(C), which in practice usually means a secondary main.'],
+  ],
+};
+
 /* ------------------------------------------------------------------ apply */
 const DET = (q, a) => `  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
     <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">${q}</summary>

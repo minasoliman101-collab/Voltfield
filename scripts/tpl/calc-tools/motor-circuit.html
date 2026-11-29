@@ -1,0 +1,17 @@
+<!-- Live calculator for calculators/motor-circuit.html. Logic: voltfield-calculators.js. -->
+  <div class="estimator" id="mcCalc">
+    <h2>Motor Branch Circuit</h2>
+    <div class="sub">Conductors, short-circuit protection, overload and disconnect for one motor, from the NEC full-load current tables. Code-table values: check them against the edition adopted where you work.</div>
+    <div class="est-row">
+      <div class="est-field"><label for="mcSys">System</label><select id="mcSys"><option value="3-208">208 V three-phase</option><option value="3-230">230 V three-phase</option><option value="3-460" selected>460 V three-phase</option><option value="3-575">575 V three-phase</option><option value="1-115">115 V single-phase</option><option value="1-230">230 V single-phase</option></select></div>
+      <div class="est-field"><label for="mcHp">Motor size</label><select id="mcHp"></select></div>
+      <div class="est-field"><label for="mcDev">Short-circuit device</label><select id="mcDev"><option value="itb" selected>Inverse-time breaker</option><option value="tdf">Dual-element fuse</option><option value="ntdf">Non-time-delay fuse</option><option value="inst">Instantaneous-trip breaker</option></select></div>
+      <div class="est-field"><label for="mcMat">Conductor</label><select id="mcMat"><option value="Cu" selected>Copper</option><option value="Al">Aluminum</option></select></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="mcFla">Nameplate current (A)</label><input type="number" id="mcFla" min="0" step="any" placeholder="e.g. 62"></div>
+      <div class="est-field"><label for="mcSf">Service factor</label><select id="mcSf"><option value="125" selected>1.15 or more, or 40&deg;C rise</option><option value="115">Other motors</option></select></div>
+      <div class="est-field"><button type="button" id="mcBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="mcResult"></div>
+  </div>

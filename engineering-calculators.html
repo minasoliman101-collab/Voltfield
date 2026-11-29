@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>43 Free Engineering Calculators | Voltfield</title>
+<title>47 Free Engineering Calculators | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/engineering-calculators.html">
 <meta property="og:url" content="https://voltfield.org/engineering-calculators.html">
 <script>
@@ -12,7 +12,7 @@
    A fragment never reaches the server, so this cannot be a redirect rule. */
 (function(){var m={"voltage-drop":"calculators/voltage-drop.html","vdCalc":"calculators/voltage-drop.html","ampacity":"calculators/ampacity.html","ampCalc":"calculators/ampacity.html","fillCalc":"calculators/conduit-fill.html","conduit-fill":"calculators/conduit-fill.html","transformer-sizing":"calculators/transformer-sizing.html","xfCalc":"calculators/transformer-sizing.html","inrush":"calculators/inrush.html","inrushCalc":"calculators/inrush.html","bess-sizing":"calculators/bess-sizing.html","bessCalc":"calculators/bess-sizing.html","solar-string":"calculators/solar-string.html","strCalc":"calculators/solar-string.html","fault-current":"calculators/fault-current.html","faultCalc":"calculators/fault-current.html","motor-start":"calculators/motor-start.html","motorCalc":"calculators/motor-start.html","arc-flash":"calculators/arc-flash.html","afCalc":"calculators/arc-flash.html","grounding":"calculators/grounding.html","groundCalc":"calculators/grounding.html","power-factor":"calculators/power-factor.html","pfCalc":"calculators/power-factor.html","generator-runtime":"calculators/generator-runtime.html","genCalc":"calculators/generator-runtime.html","unit-converter":"calculators/reference-tables.html#unit-converter","convCalc":"calculators/kva-to-kw.html","kva-to-kw":"calculators/kva-to-kw.html","awgCalc":"calculators/awg-to-mm2.html","awg-to-mm2":"calculators/awg-to-mm2.html","standards-crossref":"calculators/reference-tables.html#standards-crossref","external-data":"calculators/reference-tables.html#external-data","hs-codes":"calculators/reference-tables.html#hs-codes","compliance-marks":"calculators/reference-tables.html#compliance-marks","transformer-tco":"calculators/project-finance.html#transformer-tco","tcoCalc":"calculators/project-finance.html#transformer-tco","macrs-depreciation":"calculators/project-finance.html#macrs-depreciation","macrsCalc":"calculators/project-finance.html#macrs-depreciation","payback":"calculators/project-finance.html#payback","paybackCalc":"calculators/project-finance.html#payback","landed-cost":"calculators/project-finance.html#landed-cost","landedCalc":"calculators/project-finance.html#landed-cost"};var t=m[location.hash.slice(1)];if(t)location.replace(t);})();
 </script>
-<meta name="description" content="43 free engineering calculators: voltage drop, cable ampacity, transformer sizing, fault current, arc-flash incident energy and more. No signup.">
+<meta name="description" content="47 free engineering calculators: voltage drop, cable ampacity, transformer sizing, fault current, arc-flash incident energy and more. No signup.">
 <meta name="keywords" content="voltage drop calculator, transformer sizing calculator, BESS sizing calculator, solar string sizing calculator, fault current calculator, arc flash incident energy calculator, arc flash boundary calculator, Lee equation arc flash, Doughty equation arc flash, power factor correction calculator, transformer TCO calculator, MACRS depreciation calculator, landed cost calculator, generator runtime calculator, HS code lookup, UL vs. ETL vs. CSA, AWG to mm2 converter, NEMA to IP rating">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
@@ -73,7 +73,7 @@
             <span class="navdrop-grp">Calculate</span>
             <a href="engineering-calculators.html" class="on"><b>Engineering calculators</b><em>23 tools, method shown for each</em></a>
             <a href="specification-checklist.html"><b>Specification checklist</b><em>What a complete equipment spec has to carry</em></a>
-            <a href="templates.html"><b>Templates</b><em>Purchase order, bill of lading, proof of delivery</em></a>
+            <a href="templates.html"><b>Templates</b><em>RFQ, PO, data sheets, commissioning checklists</em></a>
           </div>
           <div class="tp-col">
             <span class="navdrop-grp">Design &amp; practice</span>
@@ -122,6 +122,7 @@
     <a class="gdcard has-thumb" href="calculators/wire-size.html"><span class="gd-thumb is-badge" aria-hidden="true">AWG</span><h3>Wire Size Calculator</h3><p>What size wire for a given load: the termination limit and the derating check, both run.</p></a>
     <a class="gdcard has-thumb" href="calculators/ampacity.html"><span class="gd-thumb" aria-hidden="true"><picture><source srcset="images/parts/mro-conduit-raceway-fittings.webp" type="image/webp"><img src="images/parts/mro-conduit-raceway-fittings.jpg" width="340" height="340" alt="" decoding="async"></picture></span><h3>Cable Ampacity &amp; Conduit Fill Calculator</h3><p>Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors.</p></a>
     <a class="gdcard has-thumb" href="calculators/wire-resistance.html"><span class="gd-thumb is-badge" aria-hidden="true">&Omega;</span><h3>Wire Resistance Calculator</h3><p>Resistance of a copper or aluminum conductor from its size and length.</p></a>
+    <a class="gdcard has-thumb" href="calculators/box-fill.html"><span class="gd-thumb is-badge" aria-hidden="true">in³</span><h3>Box Fill Calculator</h3><p>NEC 314.16 volume check for conductors, devices, clamps and grounding conductors against the box.</p></a>
   </div>
 
   <h2 class="gsec">Equipment sizing</h2>
@@ -138,6 +139,9 @@
   <h2 class="gsec">Protection &amp; power quality</h2>
   <div class="gdgrid">
     <a class="gdcard has-thumb" href="calculators/fault-current.html"><span class="gd-thumb" aria-hidden="true"><picture><source srcset="images/parts/dc-air-circuit-breakers.webp" type="image/webp"><img src="images/parts/dc-air-circuit-breakers.jpg" width="340" height="340" alt="" decoding="async"></picture></span><h3>Available Fault Current Calculator</h3><p>Estimate available symmetrical fault current at a transformer secondary from kVA, voltage and %Z, and check equipment withstand ratings.</p></a>
+    <a class="gdcard has-thumb" href="calculators/point-to-point-fault-current.html"><span class="gd-thumb is-badge" aria-hidden="true">kA</span><h3>Point-to-Point Fault Current Calculator</h3><p>Available fault current at the end of a feeder, from the source fault current and the cable impedance.</p></a>
+    <a class="gdcard has-thumb" href="calculators/transformer-protection.html"><span class="gd-thumb is-badge" aria-hidden="true">450.3</span><h3>Transformer Protection Calculator</h3><p>Primary and secondary fuse and breaker sizes for transformers of 1,000 V and below, from NEC Table 450.3(B).</p></a>
+    <a class="gdcard has-thumb" href="calculators/motor-circuit.html"><span class="gd-thumb is-badge" aria-hidden="true">Motor</span><h3>Motor Branch Circuit Calculator</h3><p>NEC 430 sizing for one motor: conductors, breaker or fuse, overload and disconnect, from the full-load current tables.</p></a>
     <a class="gdcard has-thumb" href="calculators/arc-flash.html"><span class="gd-thumb" aria-hidden="true"><picture><source srcset="images/parts/mro-head-eye-face-protection.webp" type="image/webp"><img src="images/parts/mro-head-eye-face-protection.jpg" width="340" height="340" alt="" decoding="async"></picture></span><h3>Arc-Flash Incident Energy Calculator</h3><p>Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study.</p></a>
     <a class="gdcard has-thumb" href="calculators/inrush.html"><span class="gd-thumb" aria-hidden="true"><picture><source srcset="images/parts/dc-dry-type-cast-resin-transformers.webp" type="image/webp"><img src="images/parts/dc-dry-type-cast-resin-transformers.jpg" width="340" height="340" alt="" decoding="async"></picture></span><h3>Transformer Inrush Current Calculator</h3><p>Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection.</p></a>
     <a class="gdcard has-thumb" href="calculators/motor-start.html"><span class="gd-thumb" aria-hidden="true"><picture><source srcset="images/parts/mro-ac-motors.webp" type="image/webp"><img src="images/parts/mro-ac-motors.jpg" width="340" height="340" alt="" decoding="async"></picture></span><h3>Motor Starting Voltage Dip Calculator</h3><p>Estimate bus voltage dip when a large motor starts across the line, using locked-rotor kVA against source short-circuit kVA.</p></a>

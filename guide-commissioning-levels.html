@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Center Commissioning Levels (L1 to L5) | Voltfield</title>
+<link rel="canonical" href="https://voltfield.org/guide-commissioning-levels.html">
+<meta property="og:url" content="https://voltfield.org/guide-commissioning-levels.html">
+<meta name="description" content="Data center commissioning levels explained: L1 factory testing, L2 delivery and installation, L3 pre-functional checks and start-up, L4 functional performance testing and L5 integrated systems testing.">
+<meta name="keywords" content="commissioning levels, data center commissioning, level 1 to level 5 commissioning, L5 integrated systems test, IST, functional performance test, pre-functional checklist, commissioning agent">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltfield">
+<meta property="og:title" content="Commissioning Levels L1 to L5">
+<meta property="og:description" content="What happens at each commissioning level, who runs it, what it proves and what has to be finished before the next one starts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://voltfield.org/social/social-generic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://voltfield.org/social/social-generic.jpg">
+<meta name="twitter:title" content="Commissioning Levels L1 to L5">
+<meta name="twitter:description" content="What happens at each commissioning level, who runs it, what it proves and what has to be finished before the next one starts.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://voltfield.org/guides.html"},{"@type":"ListItem","position":3,"name":"Commissioning Levels L1 to L5","item":"https://voltfield.org/guide-commissioning-levels.html"}]},{"@type":"Article","headline":"Commissioning Levels 1 to 5: From the Factory Test to Integrated Systems Testing","description":"Data center commissioning levels explained: L1 factory testing, L2 delivery and installation, L3 pre-functional checks and start-up, L4 functional performance testing and L5 integrated systems testing.","image":"https://voltfield.org/social/social-generic.jpg","author":{"@type":"Organization","name":"Voltfield Editorial Team","url":"https://voltfield.org/methodology.html"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-11-30T00:00:00-05:00","dateModified":"2026-11-30T00:00:00-05:00","url":"https://voltfield.org/guide-commissioning-levels.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the five levels of data center commissioning?","acceptedAnswer":{"@type":"Answer","text":"Level 1 is factory acceptance testing, Level 2 is delivery, receipt and installation inspection, Level 3 is pre-functional checks and start-up, Level 4 is functional performance testing of each system, and Level 5 is integrated systems testing of the whole facility under load and simulated failures."}},{"@type":"Question","name":"What is an integrated systems test (IST)?","acceptedAnswer":{"@type":"Answer","text":"The final commissioning level, where all power and cooling systems are tested together at design load, usually with load banks, through utility failure, equipment failures and maintenance scenarios, to prove the facility works as designed."}},{"@type":"Question","name":"What is the difference between Level 4 and Level 5 commissioning?","acceptedAnswer":{"@type":"Answer","text":"Level 4 tests each system on its own through its operating modes. Level 5 tests all systems together, so it proves the interactions between them, such as generators, transfer switches, UPS systems and cooling responding correctly to a utility failure."}},{"@type":"Question","name":"Who performs data center commissioning?","acceptedAnswer":{"@type":"Answer","text":"A commissioning agent or authority leads it, usually independent of the installing contractors. Contractors and equipment manufacturers operate and start up the equipment, and the owner’s operations staff take part, especially in Level 5."}}]}]}
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101B2D">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VOLTFIELD">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="voltfield-fonts.css">
+<link rel="alternate" type="application/rss+xml" title="VOLTFIELD Insights &amp; Guides" href="feed.xml">
+<link rel="stylesheet" href="voltfield-core.css">
+<link rel="stylesheet" href="voltfield-dark-mode.css">
+<script>(function(){try{var t=localStorage.getItem('vf_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <a class="logo" href="/" aria-label="Voltfield home">
+    <span class="bolt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#101B2D"/></svg></span>
+    <span class="wordmark">Voltfield<small>Power &amp; cooling engineering reference</small></span>
+  </a>
+      <nav class="hnav">
+    <a href="/">Home</a>
+    <div class="navdrop" id="toolsDrop">
+      <button class="navdrop-btn" type="button">Tools <svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5"/></svg></button>
+      <div class="navdrop-menu toolpane">
+        <div class="tp-grid">
+          <div class="tp-col">
+            <span class="navdrop-grp">Calculate</span>
+            <a href="engineering-calculators.html"><b>Engineering calculators</b><em>47 tools, electrical and cooling</em></a>
+            <a href="reference-charts.html"><b>Reference charts</b><em>Printable tables: wire, breakers, cooling load</em></a>
+            <a href="specification-checklist.html"><b>Specification checklist</b><em>What a complete equipment spec has to carry</em></a>
+            <a href="templates.html"><b>Templates</b><em>RFQ, PO, data sheets, commissioning checklists</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Design &amp; practice</span>
+            <a href="voltfield-sandbox.html"><b>One-line sandbox</b><em>Build a one-line and have it checked</em></a>
+            <a href="voltfield-pod-designer.html"><b>POD &amp; skid designer</b><em>Lay out a packaged power module</em></a>
+            <a href="voltfield-rack-builder.html"><b>Rack elevation builder</b><em>Plan an elevation against load and weight</em></a>
+            <a href="practice-questions.html"><b>Practice questions</b><em>64 questions with worked solutions</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Look it up</span>
+            <a href="glossary.html"><b>Glossary</b><em>56 terms, defined plainly</em></a>
+            <a href="formulas.html"><b>Formulas</b><em>Power, generation, storage and cooling</em></a>
+            <a href="drawings.html"><b>Drawings</b><em>Typical single-line diagrams and symbols</em></a>
+            <a href="voltfield-identify.html"><b>Identify a part</b><em>Work back from a nameplate</em></a>
+            <a href="guides.html"><b>Engineering guides</b><em>Plain-English explainers with worked examples</em></a>
+          </div>
+        </div>
+        <a class="tp-all" href="free-tools.html">All free tools &rarr;</a>
+      </div>
+    </div>
+    <a href="guides.html">Guides</a>
+    <a href="engineering-calculators.html">Calculators</a>
+    <a href="glossary.html">Glossary</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="site-search.html">Search</a>
+  </nav>
+  <div class="headright">
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="artban">
+  <div class="artban-in">
+      <nav aria-label="Breadcrumb" class="crumbnav" style="font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:12px"><a href="/" style="color:var(--slate);text-decoration:none">Home</a> / <a href="guides.html" style="color:var(--slate);text-decoration:none">Guides</a> / <span style="color:var(--ink)">Commissioning Levels L1 to L5</span></nav>
+      <div class="eyebrow">Data center commissioning</div>
+      <h1>Data Center Commissioning Levels L1 to L5, Explained</h1>
+      <p class="dek">Data center commissioning is usually run in five levels, each one a gate for the next: factory testing, delivery and installation, pre-functional checks and start-up, functional testing of each system, and finally integrated testing of everything together under failure.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--slate);margin-top:14px"><span>By <b style="color:var(--ink);font-weight:600">Voltfield Editorial Team</b></span><span>&middot;</span><span>Published November 30, 2026</span><span>&middot;</span><a href="methodology.html" style="color:var(--slate);text-decoration:underline;display:inline-block;min-height:24px;padding-block:4px;line-height:16px">How we source &amp; verify this</a></div>
+  </div>
+</section>
+<div class="artwrap">
+  <section class="takeaways" aria-labelledby="tk-h">
+    <h2 id="tk-h">Key takeaways</h2>
+    <ul>
+      <li>Level 1 is the factory acceptance test; Level 2 is delivery, receipt and installation; Level 3 is pre-functional checks and start-up; Level 4 is functional testing of each system; Level 5 is integrated systems testing of the whole facility.</li>
+      <li>Each level is a gate. Equipment should not move to the next level with open issues from the last one.</li>
+      <li>Level 5 tests the facility the way it will fail: utility loss, equipment failures and maintenance modes, with the data halls loaded by load banks.</li>
+      <li>The exact definitions vary between owners and commissioning firms. Agree them in the commissioning plan before the project starts.</li>
+    </ul>
+  </section>
+  <details class="pagetoc"><summary>On this page &middot; 8 sections</summary>
+    <ol>
+      <li><a href="#what-commissioning-is">What commissioning is for</a></li>
+      <li><a href="#the-five-levels">The five levels</a></li>
+      <li><a href="#levels-1-to-3">Levels 1 to 3: getting to energization</a></li>
+      <li><a href="#level-4">Level 4: each system on its own</a></li>
+      <li><a href="#level-5">Level 5: integrated systems testing</a></li>
+      <li><a href="#issues">Issues, retests and handover</a></li>
+      <li><a href="#common-mistakes">Common mistakes</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol>
+  </details>
+  <h2 id="what-commissioning-is">What commissioning is for</h2>
+  <p><b>Commissioning is the process of proving that a facility does what its owner asked for, by testing it against the design intent before it is handed over.</b> In a data center that means proving that the power and cooling systems carry the load, switch between sources, and survive the failures and maintenance activities the design says they will, before any customer equipment depends on them.</p>
+  <p>The process is led by a commissioning agent or authority, often independent of the contractors, working from the owner&rsquo;s project requirements and the design team&rsquo;s basis of design. ASHRAE Guideline 0 and Standard 202 describe the general process. Data center projects add the leveled structure below, because the systems are tested in a sequence where each step depends on the last.</p>
+  <h2 id="the-five-levels">The five levels</h2>
+  <table class="reftable">
+    <tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">Led by</th><th scope="col">Typical evidence</th></tr>
+    <tr><td><b>L1 &mdash; Factory testing</b></td><td>Major equipment is tested at the manufacturer against the specification before it ships</td><td>Manufacturer, witnessed by owner or agent</td><td>Factory test reports, witnessed test records, release for shipment</td></tr>
+    <tr><td><b>L2 &mdash; Delivery and installation</b></td><td>Equipment is received, inspected for damage and checked against submittals; installation is inspected</td><td>Contractor, verified by agent</td><td>Receiving inspection, installation checklists, photographs</td></tr>
+    <tr><td><b>L3 &mdash; Pre-functional and start-up</b></td><td>Pre-functional checklists, electrical acceptance tests, manufacturer start-up and energization</td><td>Contractor and manufacturers, spot-checked by agent</td><td>Completed pre-functional checklists, acceptance test reports, start-up reports</td></tr>
+    <tr><td><b>L4 &mdash; Functional performance testing</b></td><td>Each system is tested through all its operating modes on its own: UPS transfers, generator load tests, transfer switch operations, cooling sequences</td><td>Commissioning agent, with contractors operating</td><td>Executed test scripts with recorded results</td></tr>
+    <tr><td><b>L5 &mdash; Integrated systems testing</b></td><td>All systems together, at design load, through utility failure, equipment failures and maintenance scenarios</td><td>Commissioning agent, with owner and operations staff</td><td>Integrated test report, trend data, final commissioning report</td></tr>
+  </table>
+  <p>Some owners add a Level 0 for design review, and some split Level 2 or Level 3 differently. What matters is that the commissioning plan defines each level, its entry and exit criteria, and who signs it off.</p>
+  <div class="ad-unit" data-ad="incontent"></div>
+  <h2 id="levels-1-to-3">Levels 1 to 3: getting to energization</h2>
+  <p>The first three levels are about the equipment itself. <b>Level 1</b> catches manufacturing problems while they can still be fixed in the factory; it is covered in <a class="inline" href="guide-fat-vs-sat.html">FAT vs. SAT</a>. <b>Level 2</b> catches shipping damage and installation errors before anything is energized, and the receiving checks are in the <a class="inline" href="templates/proof-of-delivery.html">proof of delivery template</a>.</p>
+  <p><b>Level 3</b> is where most of the paperwork is. Each piece of equipment gets a pre-functional checklist covering installation, connections and the tests needed to start it safely, the electrical gear gets its acceptance tests, and the manufacturers start up their equipment. A system is ready for Level 4 when every checklist line is complete and every issue is closed. Checklists for <a class="inline" href="templates/transformer-prefunctional-checklist.html">transformers</a>, <a class="inline" href="templates/switchgear-prefunctional-checklist.html">switchgear</a>, <a class="inline" href="templates/ups-prefunctional-checklist.html">UPS systems</a> and <a class="inline" href="templates/generator-prefunctional-checklist.html">generators</a> are free to download.</p>
+  <h2 id="level-4">Level 4: each system on its own</h2>
+  <p>Functional performance testing proves that each system does everything its sequence of operation says it will. The agent writes a test script for each system, step by step, with the expected result for each step, and the contractors operate the equipment while the agent records what actually happens.</p>
+  <ul>
+    <li><b>Generators:</b> start on loss of utility, accept load in the designed steps, run on a load bank for the specified time, and shut down and cool down correctly.</li>
+    <li><b>Transfer switches:</b> transfer and retransfer with the right time delays, in every mode, including test and bypass.</li>
+    <li><b>UPS systems:</b> transfers to battery, to static bypass and to maintenance bypass, battery runtime under load, and alarms to the monitoring system.</li>
+    <li><b>Switchgear and protection:</b> breaker operations, interlocks, automatic throw-over schemes and trips from the protective relays.</li>
+    <li><b>Cooling:</b> each unit and plant sequence, including restart after a power loss and failover between redundant units.</li>
+  </ul>
+  <h2 id="level-5">Level 5: integrated systems testing</h2>
+  <p>Integrated systems testing proves the facility works as a whole. Load banks are placed in the data halls to draw the design IT load and produce the matching heat, and then the facility is put through the events it was designed to survive:</p>
+  <ul>
+    <li>loss of utility, with generators starting, transfer switches operating, UPS systems carrying the load and cooling restarting, and the reverse when utility returns;</li>
+    <li>failure of a single component or path, to prove the redundancy claimed, such as N+1 or 2N (see <a class="inline" href="guide-n-plus-1-vs-2n-redundancy.html">N+1 vs. 2N</a>);</li>
+    <li>maintenance scenarios, taking each component out of service as operations will, to prove concurrent maintainability where the design claims it (see <a class="inline" href="guide-uptime-institute-tiers.html">Uptime Institute tiers</a>);</li>
+    <li>temperature and humidity in the halls held within limits throughout, with trend data recorded.</li>
+  </ul>
+  <p>Level 5 is also where operations staff learn the facility. Having them operate the equipment during testing is the best training they will get before it carries live load.</p>
+  <h2 id="issues">Issues, retests and handover</h2>
+  <p>Every failed step becomes an entry in the issues log, with an owner and a date. It is fixed and then retested, and the retest is recorded. The agent should not let a system move to the next level with open issues that affect it, which is the main reason commissioning schedules slip: a Level 3 problem found during Level 5 costs far more time than it would have at Level 3.</p>
+  <p>The process closes with a commissioning report, the systems manual, training records and the record of every test. For a facility seeking certification, such as an Uptime Institute Tier Certification of the constructed facility, the integrated testing is also what the certifier observes.</p>
+  <h2 id="common-mistakes">Common mistakes</h2>
+  <ul>
+    <li><b>Starting Level 4 with Level 3 incomplete.</b> Functional tests then find installation problems, and every retest repeats the whole script.</li>
+    <li><b>Not defining the levels in the commissioning plan.</b> Contractors and agents then argue about what was supposed to be finished.</li>
+    <li><b>Running Level 5 without enough load.</b> A facility tested at a fraction of design load has not proved its cooling or its generators.</li>
+    <li><b>Writing test scripts late.</b> Scripts written during construction miss sequences; they should be reviewed against the design well before testing.</li>
+    <li><b>Leaving operations staff out</b> until handover.</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What are the five levels of data center commissioning?</summary>
+    <p style="margin-top:10px">Level 1 is factory acceptance testing, Level 2 is delivery, receipt and installation inspection, Level 3 is pre-functional checks and start-up, Level 4 is functional performance testing of each system, and Level 5 is integrated systems testing of the whole facility under load and simulated failures.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is an integrated systems test (IST)?</summary>
+    <p style="margin-top:10px">The final commissioning level, where all power and cooling systems are tested together at design load, usually with load banks, through utility failure, equipment failures and maintenance scenarios, to prove the facility works as designed.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the difference between Level 4 and Level 5 commissioning?</summary>
+    <p style="margin-top:10px">Level 4 tests each system on its own through its operating modes. Level 5 tests all systems together, so it proves the interactions between them, such as generators, transfer switches, UPS systems and cooling responding correctly to a utility failure.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Who performs data center commissioning?</summary>
+    <p style="margin-top:10px">A commissioning agent or authority leads it, usually independent of the installing contractors. Contractors and equipment manufacturers operate and start up the equipment, and the owner&rsquo;s operations staff take part, especially in Level 5.</p>
+  </details>
+  <section class="nextsteps" aria-labelledby="next-h">
+    <h2 id="next-h">Next steps</h2>
+    <p class="ns-intro">The checklists and plans for each level are free to fill in, print or download as Word and Excel.</p>
+    <div class="ns-grid">
+      <div class="ns-col">
+      <h3 id="calcLinks">Use the templates</h3>
+      <ul class="catlink">
+        <li><a href="templates/inspection-test-plan.html">Inspection and Test Plan Template</a>Level 1: hold, witness and review points at the factory.</li>
+        <li><a href="templates/proof-of-delivery.html">Proof of Delivery Template</a>Level 2: receiving inspection at the truck.</li>
+        <li><a href="templates/switchgear-prefunctional-checklist.html">Switchgear Pre-Functional Checklist</a>Level 3: checks before energization.</li>
+      </ul>
+      </div>
+      <div class="ns-col">
+      <h3 id="relatedGuides">Read next</h3>
+      <ul>
+        <li><a href="guide-fat-vs-sat.html">FAT vs. SAT</a></li>
+        <li><a href="guide-n-plus-1-vs-2n-redundancy.html">N+1 vs. 2N Redundancy</a></li>
+        <li><a href="guide-uptime-institute-tiers.html">Uptime Institute Tiers</a></li>
+        <li><a href="guide-generator-sizing.html">Generator Sizing</a></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="guide-foot">
+  <div class="sharebar" id="shareBar">
+    <span class="sharebar-lbl">Share this guide:</span>
+    <button type="button" class="sharebtn" id="shareNativeBtn" style="display:none">Share &rarr;</button>
+    <a class="sharebtn" id="shareLinkedIn" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="sharebtn" id="shareTwitter" target="_blank" rel="noopener">X</a>
+    <a class="sharebtn" id="shareEmail">Email</a>
+    <button type="button" class="sharebtn" id="shareCopyBtn">Copy link</button>
+  </div>
+  <details class="gf-cite" id="citeThis"><summary>Cite or link to this guide</summary>
+    <p>Free to quote with attribution. Suggested citation: Voltfield Editorial Team, &ldquo;Data Center Commissioning Levels L1 to L5, Explained,&rdquo; <i>Voltfield</i>, updated November 30, 2026. https://voltfield.org/guide-commissioning-levels.html</p>
+  </details>
+  <div class="vf-updates">
+    <p class="vfu-h"><b>Get new guides by email</b></p>
+    <p class="vfu-p">One short email when a new guide or calculator is published, at most once a month. Your address is used for nothing else.</p>
+    <form class="vfu-form" name="site-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="site-updates">
+      <input type="hidden" name="source" value="/guide-commissioning-levels.html">
+      <p class="vfu-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="vfu-sr" for="vfu-email">Email address</label>
+      <input id="vfu-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email">
+      <button type="submit">Subscribe</button>
+      <p class="vfu-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  </div>
+</div>
+<div class="ad-unit" data-ad="footer"></div>
+
+
+<aside class="provenance" aria-labelledby="prov-h">
+  <details>
+    <summary><h2 id="prov-h">Scope &amp; sources</h2><span class="prov-meta">Published November 30, 2026.</span></summary>
+    <dl>
+      <dt>What this covers</dt>
+      <dd>What data center commissioning is for, the five commissioning levels from factory testing to integrated systems testing, what happens at each, who leads it and what it produces, issues and retests, and handover.</dd>
+      <dt>Based on</dt>
+      <dd><ul><li>ASHRAE Guideline 0 &mdash; the commissioning process</li><li>ASHRAE Standard 202 &mdash; commissioning process for buildings and systems</li><li>ANSI/NETA ATS &mdash; acceptance testing specifications for electrical power equipment</li><li>Common data center commissioning practice for leveled commissioning plans</li></ul></dd>
+      <dt>What it is not</dt>
+      <dd>A commissioning plan or a set of test scripts for a particular facility. Level definitions, scope and acceptance criteria are set in each project&rsquo;s commissioning plan.</dd>
+      <dt>Provenance</dt>
+      <dd>Published November 30, 2026. Written and maintained by the Voltfield editorial team against the sources above. Worked figures in the text are arithmetic the reader can check; nothing here states a measured value.</dd>
+    </dl>
+  </details>
+  </aside>
+</main>
+
+
+<footer>
+  <div class="in">
+    <div>
+      <h2>Voltfield</h2>
+      <p>An independent reference for power generation, data center and energy storage projects, for the people who specify, buy and ship the equipment. Nothing on this site is for sale, and nothing is sourced, quoted or supplied through it. Calculators and practice tools are teaching aids, not a substitute for a licensed engineer's study.</p>
+    </div>
+    <div><h2>Sectors</h2><ul>
+      <li><a href="data-centers.html">Grid &amp; Data Center Power</a></li>
+      <li><a href="renewables.html">Solar / Wind BOS</a></li>
+      <li><a href="battery-storage.html">Storage Systems</a></li>
+      <li><a href="power-generation.html">Power Generation &amp; Grid</a></li>
+    </ul></div>
+    <div><h2>Compliance</h2><ul><li>UL · IEEE · ANSI C57</li><li>NFPA 855 · UL 9540A</li><li>Buy America / FEOC screening</li></ul></div>
+  </div>
+  <nav class="foot-legal" aria-label="About this site">
+    <a href="/about.html">About</a>
+    <a href="/methodology.html">Methodology</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy-policy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+  </nav>
+</footer>
+<script src="voltfield-site-config.js"></script>
+<script src="voltfield-updates.js" defer></script>
+<script>
+</script>
+<script>
+(function(){
+  const bar=document.getElementById('shareBar');
+  if(!bar)return;
+  const url=location.href;
+  const title=document.title.replace(/\s*\|\s*VOLTFIELD.*$/,'');
+  const li=document.getElementById('shareLinkedIn'), tw=document.getElementById('shareTwitter'), em=document.getElementById('shareEmail');
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+  if(tw)tw.href='https://twitter.com/intent/tweet?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+  if(em)em.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(title+'\n\n'+url);
+  const nativeBtn=document.getElementById('shareNativeBtn');
+  if(navigator.share&&nativeBtn){
+    nativeBtn.style.display='';
+    [li,tw].forEach(el=>{if(el)el.style.display='none';});
+    nativeBtn.addEventListener('click',()=>{navigator.share({title,url}).catch(()=>{});});
+  }
+  const copyBtn=document.getElementById('shareCopyBtn');
+  if(copyBtn)copyBtn.addEventListener('click',()=>{
+    const orig=copyBtn.textContent;
+    navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>{
+      copyBtn.textContent='Copied!';setTimeout(()=>copyBtn.textContent=orig,1600);
+    },()=>{copyBtn.textContent='Copy failed';setTimeout(()=>copyBtn.textContent=orig,1600);});
+  });
+})();
+</script>
+<script>(function(){var b=document.getElementById("navToggle");if(b)b.addEventListener("click",function(){var n=document.querySelector(".hnav");if(!n)return;var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
+<script>(function(){var d=document.getElementById("toolsDrop");if(!d)return;var b=d.querySelector(".navdrop-btn");b.addEventListener("click",function(e){e.stopPropagation();d.classList.toggle("open");});document.addEventListener("click",function(){d.classList.remove("open");});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.classList.remove("open");});})();</script>
+</body>
+</html>

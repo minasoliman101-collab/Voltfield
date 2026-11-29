@@ -1322,3 +1322,127 @@ Dividing the spread between highest and lowest reading by the average, which ove
 /guide-harmonics-ieee-519.html :: Harmonics &amp; IEEE 519 Limits
 /calculators/motor-start.html :: Motor Starting Voltage Dip Calculator
 /guide-delta-vs-wye.html :: Delta vs. Wye
+
+===motor-circuit|motor-circuit|Motor Branch Circuit Calculator|Motor Circuit Calculator: Wire, Breaker and Overload Sizing (NEC 430)|Size a motor branch circuit to NEC Article 430: full-load current from the code tables, 125% conductors, Table 430.52 breaker or fuse, overload and disconnect. Free.
+--intro
+<b>A motor circuit is sized in four separate steps, and only one of them uses the nameplate.</b> The conductors, the short-circuit and ground-fault protection and the disconnect are all sized from the full-load current in the NEC tables for the motor's horsepower and voltage. The overload protection, which protects the motor itself, is sized from the nameplate current of that particular motor.
+The breaker or fuse on a motor circuit is deliberately much larger than the running current, because it has to let the motor start. Overload protection is what trips on a sustained overcurrent, so the two jobs are done by different devices with different ratings.
+--formula
+Conductor ampacity &ge; 1.25 &times; FLC  [430.22]
+Short-circuit device &le; FLC &times; Table 430.52 percentage, next standard size up permitted  [430.52]
+Overload trip &le; 1.25 or 1.15 &times; nameplate current  [430.32]
+Disconnect rating &ge; 1.15 &times; FLC, horsepower-rated  [430.110]
+--vars
+FLC :: Full-load current from NEC Table 430.250 (three-phase) or 430.248 (single-phase), by horsepower and voltage
+Table 430.52 percentage :: 250% for an inverse-time breaker, 175% for a dual-element fuse, 300% for a non-time-delay fuse, 800% for an instantaneous-trip breaker, for design B and similar motors
+Nameplate current :: The full-load current marked on the motor, used only for overload protection
+1.25 or 1.15 :: 1.25 for motors with a service factor of 1.15 or more or a temperature rise of 40&deg;C or less; 1.15 for others
+--example
+A 50 hp, 460 V three-phase motor with a nameplate current of 62 A and a service factor of 1.15, on an inverse-time breaker:
+FLC from Table 430.250: 65 A. Conductors: 65 &times; 1.25 = 81.3 A, so 4 AWG copper (85 A at 75&deg;C).
+Breaker: 65 &times; 2.50 = 162.5 A. That is not a standard size, so the next one up, 175 A, is permitted.
+Overload: 62 &times; 1.25 = 77.5 A maximum trip rating. Disconnect: at least 65 &times; 1.15 = 74.8 A, horsepower-rated.
+--standard
+NEC Article 430: 430.6(A) requires the table currents for conductors and protection, 430.22 sets the 125 percent conductor rule, 430.32 the overload sizing, 430.52 and Table 430.52 the short-circuit and ground-fault protection, and 430.110 the disconnecting means. Tables 430.248 and 430.250 give the full-load currents. The values in this tool are typed from those tables; check them against the edition adopted where the work is done.
+--limits
+One motor on its own branch circuit. It does not size feeders for several motors (430.24 and 430.62), motors with a design letter or code letter that changes the Table 430.52 percentage, wound-rotor or DC motors, or the derating of the conductor for ambient temperature or bundling. Where the next standard size up will not let the motor start, 430.52(C)(1) Exception 2 allows a larger device within limits; that is not modeled.
+--mistakes
+Sizing the conductors or the breaker from the nameplate current instead of the table. Using the nameplate current for everything and leaving the motor without proper overload protection. Applying 240.4(D) small-conductor limits to a motor circuit, where Article 430 governs. Choosing the breaker at 125 percent of running current, so the motor trips on every start.
+--related
+/charts/motor-full-load-current-chart.html :: Motor Full-Load Current Chart
+/guide-nec-430-250-motor-fla.html :: NEC 430.250 Motor Full-Load Current
+/calculators/hp-to-kw.html :: Motor HP to kW Calculator
+/calculators/motor-start.html :: Motor Starting Voltage Dip Calculator
+/guide-vfd-vs-soft-starter.html :: VFD vs. Soft Starter
+/calculators/wire-size.html :: Wire Size Calculator
+
+===box-fill|box-fill|Box Fill Calculator|Box Fill Calculator (NEC 314.16): Conductors, Devices and Box Size|Check electrical box fill to NEC 314.16: volume allowances for conductors, clamps, support fittings, devices and grounding conductors against the box volume. Free.
+--intro
+<b>Box fill is a volume check: every conductor, device, clamp and grounding conductor in a box takes an allowance of cubic inches, and the total must not exceed the volume of the box.</b> The allowance depends on conductor size, from 2.00 in³ for 14 AWG to 5.00 in³ for 6 AWG.
+Devices and fittings are counted in terms of conductors. A device on a yoke counts as two conductors of the largest size connected to it; internal cable clamps count as one; all the equipment grounding conductors together count as one, with a quarter allowance for each beyond four.
+--formula
+Required volume = &Sigma; (conductor count &times; allowance) + clamps + support fittings + 2 per device yoke + grounding conductors
+Allowances (in³): 14 AWG 2.00, 12 AWG 2.25, 10 AWG 2.50, 8 AWG 3.00, 6 AWG 5.00
+--vars
+Conductors :: Each conductor that enters from outside the box counts once; a conductor that passes through without a splice counts once; a short pigtail that stays inside the box does not count
+Device yoke :: A switch or receptacle on one strap counts as two conductors, sized to the largest conductor connected to it
+Internal clamps :: One allowance in total, at the largest conductor in the box
+Support fittings :: One allowance for each type, such as a fixture stud or hickey
+Grounding conductors :: Up to four count as one allowance at the largest grounding conductor, plus a quarter allowance for each additional one
+--example
+A 4 in. square box, 2-1/8 in. deep (30.3 in³), with six 12 AWG conductors, one receptacle, internal clamps and three grounding conductors:
+Conductors: 6 &times; 2.25 = 13.50 in³. Device: 2 &times; 2.25 = 4.50 in³. Clamps: 2.25 in³. Grounding conductors: 2.25 in³.
+Total: 22.50 in³, which fits in 30.3 in³ with 7.80 in³ to spare.
+--standard
+NEC 314.16 sets the method. Table 314.16(A) lists the volumes of standard metal boxes and Table 314.16(B) the volume allowance per conductor. Boxes not in the table, including most nonmetallic boxes, are rated by the volume marked on them. The box volumes and allowances in this tool are typed from those tables; check them against the edition adopted where the work is done.
+--limits
+Conductors from 14 to 6 AWG. Larger conductors are governed by the pull and junction box sizing rules of 314.28, not by box fill. The tool takes device, clamp and grounding allowances at the largest conductor in the box, which is conservative where a device connects to a smaller one. It does not add the volume of plaster rings, extension rings or raised covers, which may be counted where they are marked with their volume.
+--mistakes
+Forgetting the device yoke, which counts as two conductors. Counting each grounding conductor separately, or not counting them at all. Counting pigtails that never leave the box. Using the trade size of a nonmetallic box instead of its marked volume.
+--related
+/calculators/conduit-fill.html :: Conduit Fill Calculator
+/calculators/wire-size.html :: Wire Size Calculator
+/calculators/ampacity.html :: Wire Ampacity Calculator
+/guide-grounding-bonding-basics.html :: Grounding and Bonding Basics
+
+===point-to-point-fault-current|point-to-point-fault-current|Point-to-Point Fault Current Calculator|Point-to-Point Fault Current Calculator (Available Fault Current)|Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.
+--intro
+<b>The fault current available at a piece of equipment is lower than at the transformer, because the feeder between them adds impedance.</b> The point-to-point method takes the fault current at the source and reduces it by the ratio of the source impedance to the total, so each downstream point can be worked out from the one before it.
+The figure matters for two checks: every overcurrent device must have an interrupting rating at least equal to the fault current at its line terminals, and every assembly a short-circuit current rating at least equal to the fault current where it is installed. It also feeds arc flash calculations, where a lower current can mean a longer clearing time.
+--formula
+Z<sub>source</sub> = V &divide; (1.732 &times; I<sub>source</sub>)  [three-phase]
+Z<sub>cable</sub> = &radic;(R&sup2; + X&sup2;) &times; L &divide; 1000 &divide; sets
+I<sub>end</sub> = V &divide; (1.732 &times; (Z<sub>source</sub> + Z<sub>cable</sub>))
+M = Z<sub>source</sub> &divide; (Z<sub>source</sub> + Z<sub>cable</sub>) &nbsp; I<sub>end</sub> = M &times; I<sub>source</sub>
+--vars
+I<sub>source</sub> :: Available symmetrical fault current at the start of the feeder, in amperes
+V :: Line-to-line voltage
+R :: Conductor resistance per 1,000 ft, K &times; 1000 &divide; circular mils, with K = 12.9 for copper and 21.2 for aluminum
+X :: Conductor reactance per 1,000 ft: about 0.05 &Omega; in steel conduit and 0.04 &Omega; in nonmagnetic conduit, typical values
+L :: One-way length of the feeder in feet; for single-phase the cable impedance is doubled for the return path
+--example
+A 1,000 kVA, 480 V, 5.75% transformer can deliver about 20,919 A at its terminals. A feeder of two sets of 500 kcmil copper, 100 ft long, runs in steel conduit:
+R = 12.9 &times; 1000 &divide; 500,000 = 0.0258 &Omega;; Z = &radic;(0.0258&sup2; + 0.05&sup2;) = 0.0563 &Omega; per 1,000 ft.
+Z<sub>cable</sub> = 0.0563 &times; 100 &divide; 1000 &divide; 2 = 0.00281 &Omega;. Z<sub>source</sub> = 480 &divide; (1.732 &times; 20,919) = 0.01325 &Omega;.
+I<sub>end</sub> = 480 &divide; (1.732 &times; 0.01606) = about 17,255 A, so M = 0.825.
+--standard
+NEC 110.9 requires interrupting ratings at least equal to the available fault current at the line terminals, and 110.10 relates short-circuit current ratings to it. 110.24 requires service equipment in other than dwelling units to be field-marked with the available fault current. The point-to-point method is a published simplification of the full short-circuit calculation described in IEEE 551.
+--limits
+A simplified method. It adds impedance magnitudes instead of resistance and reactance separately, uses typical reactance values, takes conductor resistance at about 75&deg;C, and leaves out motor contribution, which can add several times the motor full-load current during the first cycles. For equipment ratings near the limit, a short-circuit study with the actual conductor data governs.
+--mistakes
+Using the transformer terminal figure for equipment far downstream, or the reverse. Forgetting that parallel sets lower the cable impedance. Ignoring motor contribution on a bus with large motors. Taking the source as infinite without saying so, when the utility's available fault current is known.
+--related
+/calculators/fault-current.html :: Transformer Fault Current Calculator
+/guide-interrupting-rating-vs-sccr.html :: Interrupting Rating vs. SCCR
+/guide-short-circuit-studies-breaker-coordination.html :: Short-Circuit Studies and Breaker Coordination
+/calculators/arc-flash.html :: Arc Flash Calculator
+/guide-transformer-impedance.html :: Transformer Impedance
+
+===transformer-protection|transformer-protection|Transformer Protection Calculator|Transformer Protection Calculator: Fuse and Breaker Sizes (NEC 450.3)|Size primary and secondary overcurrent protection for transformers of 1,000 V and below to NEC Table 450.3(B): 125%, 167%, 250% and 300% rules. Free.
+--intro
+<b>A transformer of 1,000 V and below can be protected on the primary alone, or on both primary and secondary, and the allowed device sizes differ.</b> With primary-only protection the primary device is limited to 125 percent of the primary current. With protection on both sides, the primary device can go up to 250 percent, and the secondary device is limited to 125 percent of the secondary current.
+These limits protect the transformer. The conductors on either side still need their own protection at their ampacity, and the secondary conductors are covered by the tap rules in 240.21(C).
+--formula
+Primary only: I<sub>primary</sub> &ge; 9 A &rarr; 125%; 2 to 9 A &rarr; 167%; below 2 A &rarr; 300%
+Primary and secondary: primary &le; 250%; secondary &ge; 9 A &rarr; 125%; below 9 A &rarr; 167%
+Where 125% is not a standard rating, the next standard size up is permitted
+--vars
+I<sub>primary</sub> :: Rated primary current, kVA &times; 1000 &divide; (1.732 &times; V) for three-phase
+I<sub>secondary</sub> :: Rated secondary current, worked out the same way at the secondary voltage
+Standard ratings :: The ampere ratings in NEC 240.6(A), with 1, 3, 6 and 10 A available for fuses
+--example
+A 75 kVA three-phase transformer, 480 V to 208 V. Primary current 90.2 A, secondary 208.2 A.
+Primary only: 90.2 &times; 1.25 = 112.8 A, and the next standard size up is 125 A.
+Primary and secondary: primary up to 90.2 &times; 2.50 = 225.5 A, so 225 A or less; secondary 208.2 &times; 1.25 = 260.2 A, next size up 300 A.
+--standard
+NEC 450.3(B) and Table 450.3(B) for transformers of 1,000 V and below, with the note permitting the next higher standard rating where 125 percent does not correspond to one. Transformers over 1,000 V are protected under Table 450.3(A), which sets limits by impedance and by whether the location is supervised. 240.21(C) covers secondary conductors. The percentages in this tool are typed from the table; check them against the edition adopted where the work is done.
+--limits
+Transformers of 1,000 V and below only. It sizes the transformer protection, not the conductors, and it does not check the device against transformer inrush, which is what usually sets the minimum primary rating. Motor-control circuit transformers and autotransformers have rules of their own.
+--mistakes
+Using the 250 percent primary limit without secondary protection. Sizing the secondary device to the transformer and forgetting the secondary conductors' own ampacity. Picking the next size up where the rule is 167 or 250 percent, which do not allow it. Choosing a primary breaker so close to rated current that inrush trips it on energization.
+--related
+/calculators/kva-to-amps.html :: kVA to Amps Calculator
+/calculators/transformer-sizing.html :: Transformer Sizing Calculator
+/calculators/inrush.html :: Transformer Inrush Calculator
+/calculators/breaker-size.html :: Breaker Size Calculator
+/guide-transformer-nameplate.html :: How to Read a Transformer Nameplate

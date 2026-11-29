@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point-to-Point Fault Current Calculator (Available Fault Current) | Voltfield</title>
+<link rel="canonical" href="https://voltfield.org/calculators/point-to-point-fault-current.html">
+<meta name="description" content="Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltfield">
+<meta property="og:title" content="Point-to-Point Fault Current Calculator (Available Fault Current)">
+<meta property="og:description" content="Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://voltfield.org/calculators/point-to-point-fault-current.html">
+<meta property="og:image" content="https://voltfield.org/social/social-point-to-point-fault-current.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://voltfield.org/social/social-point-to-point-fault-current.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Point-to-Point Fault Current Calculator",
+     "item": "https://voltfield.org/calculators/point-to-point-fault-current.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Point-to-Point Fault Current Calculator",
+   "description": "Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.",
+   "url": "https://voltfield.org/calculators/point-to-point-fault-current.html",
+   "dateModified": "2026-11-29",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Point-to-Point Fault Current Calculator",
+   "description": "Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.",
+   "url": "https://voltfield.org/calculators/point-to-point-fault-current.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Point-to-Point Fault Current calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The fault current available at a piece of equipment is lower than at the transformer, because the feeder between them adds impedance. The point-to-point method takes the fault current at the source and reduces it by the ratio of the source impedance to the total, so each downstream point can be worked out from the one before it. The figure matters for two checks: every overcurrent device must have an interrupting rating at least equal to the fault current at its line terminals, and every assembly a short-circuit current rating at least equal to the fault current where it is installed. It also feeds arc flash calculations, where a lower current can mean a longer clearing time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A simplified method. It adds impedance magnitudes instead of resistance and reactance separately, uses typical reactance values, takes conductor resistance at about 75°C, and leaves out motor contribution, which can add several times the motor full-load current during the first cycles. For equipment ratings near the limit, a short-circuit study with the actual conductor data governs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate fault current at the end of a cable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Work out the source impedance from the fault current available at the start, add the cable impedance for its length and number of sets, and divide the voltage by the total. The point-to-point method expresses the same thing as a multiplier, M = Zsource ÷ (Zsource + Zcable)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does fault current go down along a feeder?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every foot of conductor adds impedance, so fault current falls with distance from the source, quickly on small conductors and slowly on large or paralleled ones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the point-to-point method?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A simplified way of calculating three-phase and single-phase short-circuit current at successive points in a system, starting from the source and reducing the current at each point by the impedance of the conductors in between."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#101B2D">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VOLTFIELD">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/voltfield-fonts.css">
+<link rel="stylesheet" href="/voltfield-core.css">
+<link rel="stylesheet" href="/voltfield-calculators.css">
+<link rel="stylesheet" href="/voltfield-dark-mode.css">
+<script>(function(){try{var t=localStorage.getItem('vf_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/voltfield-parts.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <a class="logo" href="/" aria-label="Voltfield home">
+    <span class="bolt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#101B2D"/></svg></span>
+    <span class="wordmark">Voltfield<small>Power &amp; cooling engineering reference</small></span>
+  </a>
+    <nav class="hnav">
+    <a href="/">Home</a>
+    <div class="navdrop" id="toolsDrop">
+      <button class="navdrop-btn" type="button">Tools <svg aria-hidden="true" class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5L5 6.5L8 3.5"/></svg></button>
+      <div class="navdrop-menu toolpane">
+        <div class="tp-grid">
+          <div class="tp-col">
+            <span class="navdrop-grp">Calculate</span>
+            <a href="/engineering-calculators.html"><b>Engineering calculators</b><em>47 tools, electrical and cooling</em></a>
+            <a href="/reference-charts.html"><b>Reference charts</b><em>Printable tables: wire, breakers, cooling load</em></a>
+            <a href="/specification-checklist.html"><b>Specification checklist</b><em>What a complete equipment spec has to carry</em></a>
+            <a href="/templates.html"><b>Templates</b><em>RFQ, PO, data sheets, commissioning checklists</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Design &amp; practice</span>
+            <a href="/voltfield-sandbox.html"><b>One-line sandbox</b><em>Build a one-line and have it checked</em></a>
+            <a href="/voltfield-pod-designer.html"><b>POD &amp; skid designer</b><em>Lay out a packaged power module</em></a>
+            <a href="/voltfield-rack-builder.html"><b>Rack elevation builder</b><em>Plan an elevation against load and weight</em></a>
+            <a href="/practice-questions.html"><b>Practice questions</b><em>64 questions with worked solutions</em></a>
+          </div>
+          <div class="tp-col">
+            <span class="navdrop-grp">Look it up</span>
+            <a href="/glossary.html"><b>Glossary</b><em>56 terms, defined plainly</em></a>
+            <a href="/formulas.html"><b>Formulas</b><em>Power, generation, storage and cooling</em></a>
+            <a href="/drawings.html"><b>Drawings</b><em>Typical single-line diagrams and symbols</em></a>
+            <a href="/voltfield-identify.html"><b>Identify a part</b><em>Work back from a nameplate</em></a>
+            <a href="/guides.html"><b>Engineering guides</b><em>Plain-English explainers with worked examples</em></a>
+          </div>
+        </div>
+        <a class="tp-all" href="/free-tools.html">All free tools &rarr;</a>
+      </div>
+    </div>
+    <a href="/guides.html">Guides</a>
+    <a href="/engineering-calculators.html">Calculators</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/whats-new.html">What's new</a>
+    <a href="/site-search.html">Search</a>
+  </nav>
+  <div class="headright">
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="artban">
+  <div class="artban-in">
+    <nav aria-label="Breadcrumb" class="crumbnav" style="font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:12px"><a href="/" style="color:var(--slate);text-decoration:none">Home</a> / <a href="/engineering-calculators.html" style="color:var(--slate);text-decoration:none">Calculators</a> / <span style="color:var(--ink)">Point-to-Point Fault Current Calculator</span></nav>
+    <div class="eyebrow">Free Calculator &middot; No Signup</div>
+    <h1>Point-to-Point Fault Current Calculator</h1>
+    <p class="dek">Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.</p>
+  </div>
+</section>
+
+<div class="artwrap">
+  <section class="calc-tool" id="calculator" aria-label="Point-to-Point Fault Current Calculator">
+  <div class="estimator" id="ptpCalc">
+    <h2>Point-to-Point Fault Current</h2>
+    <div class="sub">Available fault current at the end of a feeder, from the fault current at its source and the cable impedance. Reactance is a typical value by raceway; resistance uses the same K factors as the voltage drop calculator.</div>
+    <div class="est-row">
+      <div class="est-field"><label for="ptpIsc">Fault current at source (A)</label><input type="number" id="ptpIsc" min="0" step="any" placeholder="e.g. 20919"></div>
+      <div class="est-field"><label for="ptpV">Voltage, line to line (V)</label><input type="number" id="ptpV" min="0" step="1" placeholder="e.g. 480"></div>
+      <div class="est-field"><label for="ptpPhase">Phase</label><select id="ptpPhase"><option value="3" selected>Three-phase</option><option value="1">Single-phase</option></select></div>
+      <div class="est-field"><label for="ptpL">One-way length (ft)</label><input type="number" id="ptpL" min="0" step="1" placeholder="e.g. 100"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="ptpSize">Conductor size</label><select id="ptpSize"></select></div>
+      <div class="est-field"><label for="ptpMat">Conductor</label><select id="ptpMat"><option value="12.9" selected>Copper</option><option value="21.2">Aluminum</option></select></div>
+      <div class="est-field"><label for="ptpSets">Sets per phase</label><input type="number" id="ptpSets" min="1" step="1" placeholder="e.g. 2"></div>
+      <div class="est-field"><label for="ptpRace">Raceway</label><select id="ptpRace"><option value="0.05" selected>Steel conduit (X about 0.05 &Omega;/1000 ft)</option><option value="0.04">PVC or aluminum (X about 0.04)</option><option value="0">Ignore reactance (higher result)</option></select></div>
+      <div class="est-field"><button type="button" id="ptpBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="ptpResult"></div>
+  </div>
+  </section>
+
+  <p><b>The fault current available at a piece of equipment is lower than at the transformer, because the feeder between them adds impedance.</b> The point-to-point method takes the fault current at the source and reduces it by the ratio of the source impedance to the total, so each downstream point can be worked out from the one before it.</p>
+  <p>The figure matters for two checks: every overcurrent device must have an interrupting rating at least equal to the fault current at its line terminals, and every assembly a short-circuit current rating at least equal to the fault current where it is installed. It also feeds arc flash calculations, where a lower current can mean a longer clearing time.</p>
+
+  <h2>The formula</h2>
+    <div class="formula">Z<sub>source</sub> = V &divide; (1.732 &times; I<sub>source</sub>)  [three-phase]<br>Z<sub>cable</sub> = &radic;(R&sup2; + X&sup2;) &times; L &divide; 1000 &divide; sets<br>I<sub>end</sub> = V &divide; (1.732 &times; (Z<sub>source</sub> + Z<sub>cable</sub>))<br>M = Z<sub>source</sub> &divide; (Z<sub>source</sub> + Z<sub>cable</sub>) &nbsp; I<sub>end</sub> = M &times; I<sub>source</sub></div>
+    <div class="tblwrap"><table class="famtable"><tbody>
+      <tr><td class="num"><b>I<sub>source</sub></b></td><td>Available symmetrical fault current at the start of the feeder, in amperes</td></tr>
+      <tr><td class="num"><b>V</b></td><td>Line-to-line voltage</td></tr>
+      <tr><td class="num"><b>R</b></td><td>Conductor resistance per 1,000 ft, K &times; 1000 &divide; circular mils, with K = 12.9 for copper and 21.2 for aluminum</td></tr>
+      <tr><td class="num"><b>X</b></td><td>Conductor reactance per 1,000 ft: about 0.05 &Omega; in steel conduit and 0.04 &Omega; in nonmagnetic conduit, typical values</td></tr>
+      <tr><td class="num"><b>L</b></td><td>One-way length of the feeder in feet; for single-phase the cable impedance is doubled for the return path</td></tr>
+    </tbody></table></div>
+
+  <h2>Worked example</h2>
+  <p>A 1,000 kVA, 480 V, 5.75% transformer can deliver about 20,919 A at its terminals. A feeder of two sets of 500 kcmil copper, 100 ft long, runs in steel conduit:</p>
+  <p>R = 12.9 &times; 1000 &divide; 500,000 = 0.0258 &Omega;; Z = &radic;(0.0258&sup2; + 0.05&sup2;) = 0.0563 &Omega; per 1,000 ft.</p>
+  <p>Z<sub>cable</sub> = 0.0563 &times; 100 &divide; 1000 &divide; 2 = 0.00281 &Omega;. Z<sub>source</sub> = 480 &divide; (1.732 &times; 20,919) = 0.01325 &Omega;.</p>
+  <p>I<sub>end</sub> = 480 &divide; (1.732 &times; 0.01606) = about 17,255 A, so M = 0.825.</p>
+
+  <h2>Which standard governs this</h2>
+  <p>NEC 110.9 requires interrupting ratings at least equal to the available fault current at the line terminals, and 110.10 relates short-circuit current ratings to it. 110.24 requires service equipment in other than dwelling units to be field-marked with the available fault current. The point-to-point method is a published simplification of the full short-circuit calculation described in IEEE 551.</p>
+
+  <h2>What this calculation does not account for</h2>
+  <p>A simplified method. It adds impedance magnitudes instead of resistance and reactance separately, uses typical reactance values, takes conductor resistance at about 75&deg;C, and leaves out motor contribution, which can add several times the motor full-load current during the first cycles. For equipment ratings near the limit, a short-circuit study with the actual conductor data governs.</p>
+    <div class="callout"><b>This is a screening estimate.</b> It is here to get you to the right order of magnitude and the right conversation — not to replace a stamped calculation by a qualified engineer.</div>
+
+  <h2>Common mistakes</h2>
+  <p>Using the transformer terminal figure for equipment far downstream, or the reverse. Forgetting that parallel sets lower the cable impedance. Ignoring motor contribution on a bus with large motors. Taking the source as infinite without saying so, when the utility's available fault current is known.</p>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate fault current at the end of a cable?</summary>
+    <p style="margin-top:10px">Work out the source impedance from the fault current available at the start, add the cable impedance for its length and number of sets, and divide the voltage by the total. The point-to-point method expresses the same thing as a multiplier, M = Z<sub>source</sub> &divide; (Z<sub>source</sub> + Z<sub>cable</sub>).</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Does fault current go down along a feeder?</summary>
+    <p style="margin-top:10px">Yes. Every foot of conductor adds impedance, so fault current falls with distance from the source, quickly on small conductors and slowly on large or paralleled ones.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the point-to-point method?</summary>
+    <p style="margin-top:10px">A simplified way of calculating three-phase and single-phase short-circuit current at successive points in a system, starting from the source and reducing the current at each point by the impedance of the conductors in between.</p>
+  </details>
+
+  <h2 id="embed">Embed this calculator</h2>
+  <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>
+    <div class="vf-embed code-only">
+      <div class="vf-embed-code">
+        <pre id="embedSnippet" tabindex="0">&lt;div class="vf-calc-widget" data-calc="point-to-point-fault-current"&gt;
+  &lt;a href="https://voltfield.org/calculators/point-to-point-fault-current.html"&gt;Point-to-Point Fault Current Calculator&lt;/a&gt; by Voltfield
+&lt;/div&gt;
+&lt;script src="https://voltfield.org/embed/calculator-widget.js" async&gt;&lt;/script&gt;</pre>
+        <button type="button" id="copyEmbedBtn">Copy snippet</button>
+        <p class="vf-embed-note">Add <code>data-theme="dark"</code> for a dark page, or <code>data-units="metric"</code> to open in metric where the calculator has both.</p>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var b=document.getElementById('copyEmbedBtn');
+      b.addEventListener('click',function(){
+        var t=document.getElementById('embedSnippet').textContent;
+        (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
+          b.textContent='Copied';setTimeout(function(){b.textContent='Copy snippet';},1800);
+          if(window.vfGtag)window.vfGtag('event','embed_copy',{calc:'point-to-point-fault-current'});
+        },function(){b.textContent='Select the text to copy';setTimeout(function(){b.textContent='Copy snippet';},2200);});
+      });
+    })();
+    </script>
+
+  <h2>Related</h2>
+    <div class="rel">
+      <a href="/calculators/fault-current.html">Transformer Fault Current Calculator</a>
+      <a href="/guide-interrupting-rating-vs-sccr.html">Interrupting Rating vs. SCCR</a>
+      <a href="/guide-short-circuit-studies-breaker-coordination.html">Short-Circuit Studies and Breaker Coordination</a>
+      <a href="/calculators/arc-flash.html">Arc Flash Calculator</a>
+      <a href="/guide-transformer-impedance.html">Transformer Impedance</a>
+      <a href="/engineering-calculators.html">All calculators</a>
+    </div>
+
+  <div class="vf-updates">
+    <p class="vfu-h"><b>Get new calculators and guides by email</b></p>
+    <p class="vfu-p">One short email when a new guide or calculator is published, at most once a month. Your address is used for nothing else.</p>
+    <form class="vfu-form" name="site-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="site-updates">
+      <input type="hidden" name="source" value="/calculators/point-to-point-fault-current.html">
+      <p class="vfu-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="vfu-sr" for="vfu-email">Email address</label>
+      <input id="vfu-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email">
+      <button type="submit">Subscribe</button>
+      <p class="vfu-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <aside class="provenance" aria-labelledby="prov-h">
+    <h2 id="prov-h">Scope &amp; sources</h2>
+    <dl>
+      <dt>What this covers</dt>
+      <dd>Calculate available fault current downstream of a transformer or panel: source fault current plus cable impedance, with copper or aluminum, parallel sets and raceway. Free.</dd>
+      <dt>Based on</dt>
+      <dd><ul><li>NEC 110.9 requires interrupting ratings at least equal to the available fault current at the line terminals, and 110.10 relates short-circuit current ratings to it. 110.24 requires service equipment in other than dwelling units to be field-marked with the available fault current. The point-to-point method is a published simplification of the full short-circuit calculation described in IEEE 551.</li></ul></dd>
+      <dt>What it is not</dt>
+      <dd>A simplified method. It adds impedance magnitudes instead of resistance and reactance separately, uses typical reactance values, takes conductor resistance at about 75&deg;C, and leaves out motor contribution, which can add several times the motor full-load current during the first cycles. For equipment ratings near the limit, a short-circuit study with the actual conductor data governs. This is a screening estimate, not a stamped calculation.</dd>
+      <dt>Provenance</dt>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team &mdash; a small team rather than a named author, which is why estimates are attributed to Voltfield and labelled as estimates. Worked examples are arithmetic you can reproduce against the <a href="#calculator">calculator at the top of this page</a>. See the <a href="/methodology.html">methodology page</a>.</dd>
+    </dl>
+  </aside>
+
+</div>
+<div class="ad-unit" data-ad="footer"></div>
+</main>
+<footer>
+  <div class="in">
+    <div>
+      <h2>Voltfield</h2>
+      <p>An independent reference for power generation, data center and energy storage projects, for the people who specify, buy and ship the equipment. Nothing on this site is for sale. Price ranges are indicative market benchmarks (North America), published as reference data — actual figures vary with configuration, quantity and manufacturer.</p>
+    </div>
+    <div><h2>Sectors</h2><ul>
+      <li><a href="/data-centers.html">Grid &amp; Data Center Power</a></li>
+      <li><a href="/renewables.html">Solar / Wind BOS</a></li>
+      <li><a href="/battery-storage.html">Storage Systems</a></li>
+      <li><a href="/power-generation.html">Power Generation &amp; Grid</a></li>
+    </ul></div>
+    <div><h2>Compliance</h2><ul><li>UL · IEEE · ANSI C57</li><li>NFPA 855 · UL 9540A</li><li>Buy America / FEOC screening</li></ul></div>
+  </div>
+  <nav class="foot-legal" aria-label="About this site">
+    <a href="/about.html">About</a>
+    <a href="/methodology.html">Methodology</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy-policy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+  </nav>
+</footer>
+<script src="/voltfield-calculators.js" defer></script>
+<script src="/voltfield-site-config.js"></script>
+<script src="/voltfield-updates.js" defer></script>
+<script>
+</script>
+<script>(function(){var b=document.getElementById("navToggle");if(b)b.addEventListener("click",function(){var n=document.querySelector(".hnav");if(!n)return;var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
+<script>(function(){var d=document.getElementById("toolsDrop");if(!d)return;var b=d.querySelector(".navdrop-btn");b.addEventListener("click",function(e){e.stopPropagation();d.classList.toggle("open");});document.addEventListener("click",function(){d.classList.remove("open");});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.classList.remove("open");});})();</script>
+</body>
+</html>

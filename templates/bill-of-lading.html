@@ -45,10 +45,10 @@
         <div class="tp-grid">
           <div class="tp-col">
             <span class="navdrop-grp">Calculate</span>
-            <a href="/engineering-calculators.html"><b>Engineering calculators</b><em>43 tools, electrical and cooling</em></a>
+            <a href="/engineering-calculators.html"><b>Engineering calculators</b><em>47 tools, electrical and cooling</em></a>
             <a href="/reference-charts.html"><b>Reference charts</b><em>Printable tables: wire, breakers, cooling load</em></a>
             <a href="/specification-checklist.html"><b>Specification checklist</b><em>What a complete equipment spec has to carry</em></a>
-            <a href="/templates.html"><b>Templates</b><em>Purchase order, bill of lading, proof of delivery</em></a>
+            <a href="/templates.html"><b>Templates</b><em>RFQ, PO, data sheets, commissioning checklists</em></a>
           </div>
           <div class="tp-col">
             <span class="navdrop-grp">Design &amp; practice</span>
@@ -96,10 +96,12 @@
   <div class="tpl-actions web-only" role="group" aria-label="Template actions">
     <button type="button" class="btn btn-primary" data-act="print">Print or save as PDF</button>
     <button type="button" class="btn btn-ghost" data-act="example">Fill with an example</button>
-    <button type="button" class="btn btn-ghost" data-act="csv">Download lines as CSV</button>
+    <a class="btn btn-ghost" href="/templates/files/bill-of-lading.docx" download>Download Word</a>
+    <a class="btn btn-ghost" href="/templates/files/bill-of-lading.xlsx" download>Download Excel</a>
+    <button type="button" class="btn btn-ghost" data-act="csv">Lines as CSV</button>
     <button type="button" class="btn btn-ghost" data-act="clear">Clear</button>
   </div>
-  <p class="tpl-hint web-only" id="tplStatus" role="status">Printing an empty form gives you a blank template. What you type stays in this browser and is not sent anywhere.</p>
+  <p class="tpl-hint web-only" id="tplStatus" role="status">Printing an empty form gives you a blank template, and the Word and Excel files are blank copies to keep and edit. What you type here stays in this browser and is not sent anywhere.</p>
 
   <form class="tpl-doc" id="tplDoc" data-key="bol" data-name="bill-of-lading" autocomplete="off" onsubmit="return false">
     <div class="tdoc-head">

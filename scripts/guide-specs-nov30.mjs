@@ -176,4 +176,93 @@ export const NOV30 = [
   basedOn: ['IEEE C57.12.00 and C57.12.01 &mdash; general requirements for liquid-immersed and dry-type transformers', 'NFPA 70 (NEC), Article 450 &mdash; transformers and transformer vaults', 'IEC 60076-11 &mdash; dry-type power transformers', 'FM Global property loss prevention data sheets on transformers'],
   notThis: 'An installation design or a code interpretation for a particular site. Placement rules depend on the adopted code edition, the fluid listing, local fire codes and the insurer.',
 },
+{
+  slug: 'guide-commissioning-levels',
+  date: DATE,
+  eyebrow: 'Data center commissioning',
+  crumb: 'Commissioning Levels L1 to L5',
+  h1: 'Data Center Commissioning Levels L1 to L5, Explained',
+  title: 'Data Center Commissioning Levels (L1 to L5)',
+  headline: 'Commissioning Levels 1 to 5: From the Factory Test to Integrated Systems Testing',
+  dek: 'Data center commissioning is usually run in five levels, each one a gate for the next: factory testing, delivery and installation, pre-functional checks and start-up, functional testing of each system, and finally integrated testing of everything together under failure.',
+  description: 'Data center commissioning levels explained: L1 factory testing, L2 delivery and installation, L3 pre-functional checks and start-up, L4 functional performance testing and L5 integrated systems testing.',
+  ogDesc: 'What happens at each commissioning level, who runs it, what it proves and what has to be finished before the next one starts.',
+  keywords: 'commissioning levels, data center commissioning, level 1 to level 5 commissioning, L5 integrated systems test, IST, functional performance test, pre-functional checklist, commissioning agent',
+  photo: null,
+  takeaways: [
+    'Level 1 is the factory acceptance test; Level 2 is delivery, receipt and installation; Level 3 is pre-functional checks and start-up; Level 4 is functional testing of each system; Level 5 is integrated systems testing of the whole facility.',
+    'Each level is a gate. Equipment should not move to the next level with open issues from the last one.',
+    'Level 5 tests the facility the way it will fail: utility loss, equipment failures and maintenance modes, with the data halls loaded by load banks.',
+    'The exact definitions vary between owners and commissioning firms. Agree them in the commissioning plan before the project starts.',
+  ],
+  sections: [
+    { id: 'what-commissioning-is', h2: 'What commissioning is for', html: `
+  <p><b>Commissioning is the process of proving that a facility does what its owner asked for, by testing it against the design intent before it is handed over.</b> In a data center that means proving that the power and cooling systems carry the load, switch between sources, and survive the failures and maintenance activities the design says they will, before any customer equipment depends on them.</p>
+  <p>The process is led by a commissioning agent or authority, often independent of the contractors, working from the owner&rsquo;s project requirements and the design team&rsquo;s basis of design. ASHRAE Guideline 0 and Standard 202 describe the general process. Data center projects add the leveled structure below, because the systems are tested in a sequence where each step depends on the last.</p>` },
+    { id: 'the-five-levels', h2: 'The five levels', html: `
+  <table class="reftable">
+    <tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">Led by</th><th scope="col">Typical evidence</th></tr>
+    <tr><td><b>L1 &mdash; Factory testing</b></td><td>Major equipment is tested at the manufacturer against the specification before it ships</td><td>Manufacturer, witnessed by owner or agent</td><td>Factory test reports, witnessed test records, release for shipment</td></tr>
+    <tr><td><b>L2 &mdash; Delivery and installation</b></td><td>Equipment is received, inspected for damage and checked against submittals; installation is inspected</td><td>Contractor, verified by agent</td><td>Receiving inspection, installation checklists, photographs</td></tr>
+    <tr><td><b>L3 &mdash; Pre-functional and start-up</b></td><td>Pre-functional checklists, electrical acceptance tests, manufacturer start-up and energization</td><td>Contractor and manufacturers, spot-checked by agent</td><td>Completed pre-functional checklists, acceptance test reports, start-up reports</td></tr>
+    <tr><td><b>L4 &mdash; Functional performance testing</b></td><td>Each system is tested through all its operating modes on its own: UPS transfers, generator load tests, transfer switch operations, cooling sequences</td><td>Commissioning agent, with contractors operating</td><td>Executed test scripts with recorded results</td></tr>
+    <tr><td><b>L5 &mdash; Integrated systems testing</b></td><td>All systems together, at design load, through utility failure, equipment failures and maintenance scenarios</td><td>Commissioning agent, with owner and operations staff</td><td>Integrated test report, trend data, final commissioning report</td></tr>
+  </table>
+  <p>Some owners add a Level 0 for design review, and some split Level 2 or Level 3 differently. What matters is that the commissioning plan defines each level, its entry and exit criteria, and who signs it off.</p>` },
+    { id: 'levels-1-to-3', h2: 'Levels 1 to 3: getting to energization', html: `
+  <p>The first three levels are about the equipment itself. <b>Level 1</b> catches manufacturing problems while they can still be fixed in the factory; it is covered in <a class="inline" href="guide-fat-vs-sat.html">FAT vs. SAT</a>. <b>Level 2</b> catches shipping damage and installation errors before anything is energized, and the receiving checks are in the <a class="inline" href="templates/proof-of-delivery.html">proof of delivery template</a>.</p>
+  <p><b>Level 3</b> is where most of the paperwork is. Each piece of equipment gets a pre-functional checklist covering installation, connections and the tests needed to start it safely, the electrical gear gets its acceptance tests, and the manufacturers start up their equipment. A system is ready for Level 4 when every checklist line is complete and every issue is closed. Checklists for <a class="inline" href="templates/transformer-prefunctional-checklist.html">transformers</a>, <a class="inline" href="templates/switchgear-prefunctional-checklist.html">switchgear</a>, <a class="inline" href="templates/ups-prefunctional-checklist.html">UPS systems</a> and <a class="inline" href="templates/generator-prefunctional-checklist.html">generators</a> are free to download.</p>` },
+    { id: 'level-4', h2: 'Level 4: each system on its own', html: `
+  <p>Functional performance testing proves that each system does everything its sequence of operation says it will. The agent writes a test script for each system, step by step, with the expected result for each step, and the contractors operate the equipment while the agent records what actually happens.</p>
+  <ul>
+    <li><b>Generators:</b> start on loss of utility, accept load in the designed steps, run on a load bank for the specified time, and shut down and cool down correctly.</li>
+    <li><b>Transfer switches:</b> transfer and retransfer with the right time delays, in every mode, including test and bypass.</li>
+    <li><b>UPS systems:</b> transfers to battery, to static bypass and to maintenance bypass, battery runtime under load, and alarms to the monitoring system.</li>
+    <li><b>Switchgear and protection:</b> breaker operations, interlocks, automatic throw-over schemes and trips from the protective relays.</li>
+    <li><b>Cooling:</b> each unit and plant sequence, including restart after a power loss and failover between redundant units.</li>
+  </ul>` },
+    { id: 'level-5', h2: 'Level 5: integrated systems testing', html: `
+  <p>Integrated systems testing proves the facility works as a whole. Load banks are placed in the data halls to draw the design IT load and produce the matching heat, and then the facility is put through the events it was designed to survive:</p>
+  <ul>
+    <li>loss of utility, with generators starting, transfer switches operating, UPS systems carrying the load and cooling restarting, and the reverse when utility returns;</li>
+    <li>failure of a single component or path, to prove the redundancy claimed, such as N+1 or 2N (see <a class="inline" href="guide-n-plus-1-vs-2n-redundancy.html">N+1 vs. 2N</a>);</li>
+    <li>maintenance scenarios, taking each component out of service as operations will, to prove concurrent maintainability where the design claims it (see <a class="inline" href="guide-uptime-institute-tiers.html">Uptime Institute tiers</a>);</li>
+    <li>temperature and humidity in the halls held within limits throughout, with trend data recorded.</li>
+  </ul>
+  <p>Level 5 is also where operations staff learn the facility. Having them operate the equipment during testing is the best training they will get before it carries live load.</p>` },
+    { id: 'issues', h2: 'Issues, retests and handover', html: `
+  <p>Every failed step becomes an entry in the issues log, with an owner and a date. It is fixed and then retested, and the retest is recorded. The agent should not let a system move to the next level with open issues that affect it, which is the main reason commissioning schedules slip: a Level 3 problem found during Level 5 costs far more time than it would have at Level 3.</p>
+  <p>The process closes with a commissioning report, the systems manual, training records and the record of every test. For a facility seeking certification, such as an Uptime Institute Tier Certification of the constructed facility, the integrated testing is also what the certifier observes.</p>` },
+    { id: 'common-mistakes', h2: 'Common mistakes', html: `
+  <ul>
+    <li><b>Starting Level 4 with Level 3 incomplete.</b> Functional tests then find installation problems, and every retest repeats the whole script.</li>
+    <li><b>Not defining the levels in the commissioning plan.</b> Contractors and agents then argue about what was supposed to be finished.</li>
+    <li><b>Running Level 5 without enough load.</b> A facility tested at a fraction of design load has not proved its cooling or its generators.</li>
+    <li><b>Writing test scripts late.</b> Scripts written during construction miss sequences; they should be reviewed against the design well before testing.</li>
+    <li><b>Leaving operations staff out</b> until handover.</li>
+  </ul>` },
+  ],
+  faqs: [
+    { q: 'What are the five levels of data center commissioning?', a: 'Level 1 is factory acceptance testing, Level 2 is delivery, receipt and installation inspection, Level 3 is pre-functional checks and start-up, Level 4 is functional performance testing of each system, and Level 5 is integrated systems testing of the whole facility under load and simulated failures.' },
+    { q: 'What is an integrated systems test (IST)?', a: 'The final commissioning level, where all power and cooling systems are tested together at design load, usually with load banks, through utility failure, equipment failures and maintenance scenarios, to prove the facility works as designed.' },
+    { q: 'What is the difference between Level 4 and Level 5 commissioning?', a: 'Level 4 tests each system on its own through its operating modes. Level 5 tests all systems together, so it proves the interactions between them, such as generators, transfer switches, UPS systems and cooling responding correctly to a utility failure.' },
+    { q: 'Who performs data center commissioning?', a: 'A commissioning agent or authority leads it, usually independent of the installing contractors. Contractors and equipment manufacturers operate and start up the equipment, and the owner&rsquo;s operations staff take part, especially in Level 5.' },
+  ],
+  nextIntro: 'The checklists and plans for each level are free to fill in, print or download as Word and Excel.',
+  calcsHead: 'Use the templates',
+  calcs: [
+    ['templates/inspection-test-plan.html', 'Inspection and Test Plan Template', 'Level 1: hold, witness and review points at the factory.'],
+    ['templates/proof-of-delivery.html', 'Proof of Delivery Template', 'Level 2: receiving inspection at the truck.'],
+    ['templates/switchgear-prefunctional-checklist.html', 'Switchgear Pre-Functional Checklist', 'Level 3: checks before energization.'],
+  ],
+  guides: [
+    ['guide-fat-vs-sat.html', 'FAT vs. SAT'],
+    ['guide-n-plus-1-vs-2n-redundancy.html', 'N+1 vs. 2N Redundancy'],
+    ['guide-uptime-institute-tiers.html', 'Uptime Institute Tiers'],
+    ['guide-generator-sizing.html', 'Generator Sizing'],
+  ],
+  covers: 'What data center commissioning is for, the five commissioning levels from factory testing to integrated systems testing, what happens at each, who leads it and what it produces, issues and retests, and handover.',
+  basedOn: ['ASHRAE Guideline 0 &mdash; the commissioning process', 'ASHRAE Standard 202 &mdash; commissioning process for buildings and systems', 'ANSI/NETA ATS &mdash; acceptance testing specifications for electrical power equipment', 'Common data center commissioning practice for leveled commissioning plans'],
+  notThis: 'A commissioning plan or a set of test scripts for a particular facility. Level definitions, scope and acceptance criteria are set in each project&rsquo;s commissioning plan.',
+},
 ];

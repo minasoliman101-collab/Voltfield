@@ -1,0 +1,19 @@
+<!-- Live calculator for calculators/point-to-point-fault-current.html. Logic: voltfield-calculators.js. -->
+  <div class="estimator" id="ptpCalc">
+    <h2>Point-to-Point Fault Current</h2>
+    <div class="sub">Available fault current at the end of a feeder, from the fault current at its source and the cable impedance. Reactance is a typical value by raceway; resistance uses the same K factors as the voltage drop calculator.</div>
+    <div class="est-row">
+      <div class="est-field"><label for="ptpIsc">Fault current at source (A)</label><input type="number" id="ptpIsc" min="0" step="any" placeholder="e.g. 20919"></div>
+      <div class="est-field"><label for="ptpV">Voltage, line to line (V)</label><input type="number" id="ptpV" min="0" step="1" placeholder="e.g. 480"></div>
+      <div class="est-field"><label for="ptpPhase">Phase</label><select id="ptpPhase"><option value="3" selected>Three-phase</option><option value="1">Single-phase</option></select></div>
+      <div class="est-field"><label for="ptpL">One-way length (ft)</label><input type="number" id="ptpL" min="0" step="1" placeholder="e.g. 100"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="ptpSize">Conductor size</label><select id="ptpSize"></select></div>
+      <div class="est-field"><label for="ptpMat">Conductor</label><select id="ptpMat"><option value="12.9" selected>Copper</option><option value="21.2">Aluminum</option></select></div>
+      <div class="est-field"><label for="ptpSets">Sets per phase</label><input type="number" id="ptpSets" min="1" step="1" placeholder="e.g. 2"></div>
+      <div class="est-field"><label for="ptpRace">Raceway</label><select id="ptpRace"><option value="0.05" selected>Steel conduit (X about 0.05 &Omega;/1000 ft)</option><option value="0.04">PVC or aluminum (X about 0.04)</option><option value="0">Ignore reactance (higher result)</option></select></div>
+      <div class="est-field"><button type="button" id="ptpBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="ptpResult"></div>
+  </div>

@@ -1247,6 +1247,141 @@
     show(r,msg,warn);
   });
 
+  /* ================= Dec 2026: motor circuit, box fill, point-to-point, transformer protection =================
+     Four code-driven calculators. The tables they use are NEC values typed in
+     (motor full-load current, box volumes, conductor volume allowances), the
+     same way the two code-table charts carry theirs; each page says so and asks
+     for a check against the adopted edition. FLC3/FLC1 match scripts/gen-charts.mjs. */
+  const FLC3=[[0.5,[2.4,2.2,1.1,0.9]],[0.75,[3.5,3.2,1.6,1.3]],[1,[4.6,4.2,2.1,1.7]],[1.5,[6.6,6.0,3.0,2.4]],[2,[7.5,6.8,3.4,2.7]],
+    [3,[10.6,9.6,4.8,3.9]],[5,[16.7,15.2,7.6,6.1]],[7.5,[24.2,22,11,9]],[10,[30.8,28,14,11]],[15,[46.2,42,21,17]],
+    [20,[59.4,54,27,22]],[25,[74.8,68,34,27]],[30,[88,80,40,32]],[40,[114,104,52,41]],[50,[143,130,65,52]],
+    [60,[169,154,77,62]],[75,[211,192,96,77]],[100,[273,248,124,99]],[125,[343,312,156,125]],[150,[396,360,180,144]],
+    [200,[528,480,240,192]],[250,[null,null,302,242]],[300,[null,null,361,289]],[350,[null,null,414,336]],[400,[null,null,477,382]],
+    [450,[null,null,515,412]],[500,[null,null,590,472]]];
+  const FLC1=[['1/6',[4.4,2.2]],['1/4',[5.8,2.9]],['1/3',[7.2,3.6]],['1/2',[9.8,4.9]],['3/4',[13.8,6.9]],['1',[16,8]],['1-1/2',[20,10]],['2',[24,12]],['3',[34,17]],['5',[56,28]],['7-1/2',[80,40]],['10',[100,50]]];
+  const V3=[208,230,460,575], V1=[115,230];
+  /* Table 430.52 maximum ratings, percent of full-load current (design B and similar) */
+  const MC_DEV={tdf:[175,'dual-element (time-delay) fuse'],ntdf:[300,'non-time-delay fuse'],itb:[250,'inverse-time breaker'],inst:[800,'instantaneous-trip breaker']};
+  const mcSys=document.getElementById('mcSys'), mcHp=document.getElementById('mcHp');
+  function mcFillHp(){
+    if(!mcSys||!mcHp)return;
+    const s=mcSys.value, three=s.charAt(0)==='3', vi=(three?V3:V1).indexOf(+s.slice(2));
+    const keep=mcHp.value;
+    mcHp.innerHTML=(three?FLC3:FLC1).filter(function(r){return r[1][vi]!=null;}).map(function(r){const l=three?String(r[0]).replace('0.5','1/2').replace('0.75','3/4').replace('1.5','1-1/2').replace('7.5','7-1/2'):r[0];return '<option value="'+r[0]+'">'+l+' hp</option>';}).join('');
+    if([].some.call(mcHp.options,function(o){return o.value===keep;}))mcHp.value=keep;
+    else{const d=[].find.call(mcHp.options,function(o){return o.value==='50'||o.value==='5';});if(d)mcHp.value=d.value;}
+  }
+  if(mcSys){mcFillHp();mcSys.addEventListener('change',mcFillHp);}
+  const mcBtn=document.getElementById('mcBtn');
+  if(mcBtn)mcBtn.addEventListener('click',function(){
+    const r=document.getElementById('mcResult');
+    const s=mcSys.value, three=s.charAt(0)==='3', V=+s.slice(2), vi=(three?V3:V1).indexOf(V);
+    const row=(three?FLC3:FLC1).find(function(x){return String(x[0])===mcHp.value;});
+    if(!row){ask(r,'Choose the motor size.');return;}
+    const flc=row[1][vi], mat=document.getElementById('mcMat').value;
+    const dev=MC_DEV[document.getElementById('mcDev').value];
+    const fla=nv('mcFla'), sf=document.getElementById('mcSf').value==='125'?1.25:1.15;
+    const cAmp=flc*1.25;
+    /* motor circuits: 240.4(G) sends small-conductor protection to Article 430, so the plain 75 C table value applies */
+    const cond=NEC_AMPACITY.find(function(x){return x[mat][75]!=null&&x[mat][75]>=cAmp-1e-9;});
+    const maxDev=flc*dev[0]/100;
+    const devStd=dev[0]===800?null:STD_OCPD.find(function(a){return a>=maxDev-1e-9;});
+    let msg='Full-load current (NEC '+(three?'Table 430.250':'Table 430.248')+'): <b>'+fmt(flc,1)+' A</b> for '+mcHp.options[mcHp.selectedIndex].text+' at '+V+' V '+(three?'three-phase':'single-phase')+'.'
+      +'<br>Branch-circuit conductors (125%, 430.22): at least <b>'+fmt(cAmp,1)+' A</b>'+(cond?' &rarr; <b>'+cond.n+' '+(mat==='Cu'?'copper':'aluminum')+'</b> at 75&deg;C, before any derating.':', which is beyond this table.')
+      +'<br>Short-circuit and ground-fault protection (Table 430.52, '+dev[1]+'): maximum '+dev[0]+'% = '+fmt(maxDev,1)+' A'
+      +(devStd?' &rarr; <b>'+devStd+' A</b>, the next standard size up, which 430.52(C)(1) Exception 1 permits.':'; for an instantaneous-trip breaker this is the maximum setting, and it must be part of a listed combination motor controller.')
+      +'<br>Disconnecting means (430.110): rated at least <b>'+fmt(flc*1.15,1)+' A</b>, and horsepower-rated for the motor.';
+    if(fla>0) msg+='<br>Overload protection (430.32): trip rating no more than <b>'+fmt(fla*sf,1)+' A</b>, '+(sf===1.25?'125':'115')+'% of the '+fmt(fla,1)+' A nameplate current.';
+    else msg+='<br>Enter the nameplate current to size the overload protection, which is the one thing set from the nameplate.';
+    show(r,msg);
+  });
+
+  /* Box fill, NEC 314.16. Volumes from Table 314.16(A), allowances from 314.16(B). */
+  const BOXES=[['4r150','4 in. round/octagonal × 1-1/2 in.',15.5],['4r218','4 in. round/octagonal × 2-1/8 in.',21.5],
+    ['4s125','4 in. square × 1-1/4 in.',18.0],['4s150','4 in. square × 1-1/2 in.',21.0],['4s218','4 in. square × 2-1/8 in.',30.3],
+    ['411s125','4-11/16 in. square × 1-1/4 in.',25.5],['411s150','4-11/16 in. square × 1-1/2 in.',29.5],['411s218','4-11/16 in. square × 2-1/8 in.',42.0],
+    ['d225','3 × 2 in. device box × 2-1/4 in.',10.5],['d250','3 × 2 in. device box × 2-1/2 in.',12.5],['d275','3 × 2 in. device box × 2-3/4 in.',14.0],['d350','3 × 2 in. device box × 3-1/2 in.',18.0],
+    ['custom','Other (enter the marked volume)',0]];
+  const BF_ALLOW={14:2.00,12:2.25,10:2.50,8:3.00,6:5.00};
+  const bfBox=document.getElementById('bfBox');
+  if(bfBox&&!bfBox.options.length){
+    bfBox.innerHTML=BOXES.map(function(b){return '<option value="'+b[0]+'"'+(b[0]==='4s218'?' selected':'')+'>'+b[1]+(b[2]?' ('+fmt(b[2],1)+' in³)':'')+'</option>';}).join('');
+    bfBox.addEventListener('change',function(){const w=document.getElementById('bfVolWrap');if(w)w.hidden=bfBox.value!=='custom';});
+  }
+  const bfBtn=document.getElementById('bfBtn');
+  if(bfBtn)bfBtn.addEventListener('click',function(){
+    const r=document.getElementById('bfResult');
+    const b=BOXES.find(function(x){return x[0]===bfBox.value;});
+    const vol=b[0]==='custom'?nv('bfVol'):b[2];
+    if(!(vol>0)){ask(r,'Enter the volume marked on the box, in cubic inches.');return;}
+    const sizes=[14,12,10,8,6], n={};let largest=null, condVol=0, count=0;
+    sizes.forEach(function(sz){const c=Math.max(0,Math.round(nv('bf'+sz)||0));n[sz]=c;count+=c;condVol+=c*BF_ALLOW[sz];if(c>0)largest=sz;});
+    if(!count){ask(r,'Enter the number of conductors of at least one size.');return;}
+    const big=BF_ALLOW[largest];
+    const yokes=Math.max(0,Math.round(nv('bfDev')||0)), fits=Math.max(0,Math.round(nv('bfFit')||0)), egc=Math.max(0,Math.round(nv('bfEgc')||0));
+    const clamps=document.getElementById('bfClamp').value==='1';
+    const egcCount=egc>0?1+Math.max(0,egc-4)*0.25:0;
+    const parts=[['Conductors',condVol]];
+    if(clamps)parts.push(['Internal cable clamps (1 allowance)',big]);
+    if(fits)parts.push(['Support fittings ('+fits+' &times; 1 allowance)',fits*big]);
+    if(yokes)parts.push(['Devices ('+yokes+' yoke'+(yokes>1?'s':'')+' &times; 2 allowances)',yokes*2*big]);
+    if(egc)parts.push(['Equipment grounding conductors ('+egc+')',egcCount*big]);
+    const need=parts.reduce(function(a,p){return a+p[1];},0), ok=need<=vol+1e-9;
+    let msg='Required: <b>'+fmt(need,2)+' in³</b> &middot; box: <b>'+fmt(vol,1)+' in³</b> &rarr; '+(ok?'<b>fits</b>, with '+fmt(vol-need,2)+' in³ to spare.':'<b>overfilled</b> by '+fmt(need-vol,2)+' in³. Use a larger box or a box extension.')
+      +'<br>'+parts.map(function(p){return p[0]+': '+fmt(p[1],2)+' in³';}).join(' &middot; ')
+      +'<br>Clamp, fitting, device and grounding allowances are taken at the largest conductor present, '+largest+' AWG ('+fmt(big,2)+' in³ each).';
+    show(r,msg,!ok);
+  });
+
+  /* Point-to-point fault current: source impedance from the available fault
+     current, plus the feeder, with resistance from the same K factors as the
+     voltage drop tool and a typical reactance by raceway. */
+  const ptpSize=document.getElementById('ptpSize');
+  if(ptpSize) ptpSize.innerHTML=AWG.map(function(a,i){return '<option value="'+i+'"'+(a.n==='500 kcmil'?' selected':'')+'>'+a.n+'</option>';}).join('');
+  const ptpBtn=document.getElementById('ptpBtn');
+  if(ptpBtn)ptpBtn.addEventListener('click',function(){
+    const r=document.getElementById('ptpResult');
+    const isc=nv('ptpIsc'), V=nv('ptpV'), L=nv('ptpL'), sets=Math.max(1,Math.round(nv('ptpSets')||1));
+    const three=document.getElementById('ptpPhase').value==='3', K=parseFloat(document.getElementById('ptpMat').value), X=parseFloat(document.getElementById('ptpRace').value);
+    if(!(isc>0)||!(V>0)||!(L>0)){ask(r,'Enter the fault current at the source, the voltage and the length of the run.');return;}
+    const a=AWG[+ptpSize.value];
+    const R=K*1000/a.cm, Z=Math.sqrt(R*R+X*X);                 /* ohms per 1000 ft */
+    const Zc=Z*L/1000/sets*(three?1:2);
+    const Zs=three?V/(R3*isc):V/isc;
+    const Ie=three?V/(R3*(Zs+Zc)):V/(Zs+Zc);
+    const M=Zs/(Zs+Zc), f=Zc/Zs;
+    show(r,'Fault current at the end of the run: <b>'+fmt(Ie,0)+' A</b> ('+fmt(Ie/1000,1)+' kA), '+fmt((1-M)*100,1)+'% below the '+fmt(isc/1000,1)+' kA at the source.'
+      +'<br>'+lenFt(L)+' of '+a.n+(sets>1?', '+sets+' sets per phase':'')+', '+(K<15?'copper':'aluminum')+'; conductor impedance '+fmt(Z,4)+' &Omega; per 1,000 ft'+(X>0?' (resistance '+fmt(R,4)+', reactance '+fmt(X,3)+')':', resistance only')+'.'
+      +'<br>Point-to-point factors: f = '+fmt(f,4)+', M = '+fmt(M,4)+'. Motor contribution is not included; add it where large motors run on the bus.');
+  });
+
+  /* Transformer overcurrent protection, NEC 450.3(B) (1000 V and below) */
+  const XP_STD=[1,3,6,10].concat(STD_OCPD);
+  const xpBtn=document.getElementById('xpBtn');
+  if(xpBtn)xpBtn.addEventListener('click',function(){
+    const r=document.getElementById('xpResult');
+    const kva=nv('xpKva'), Vp=nv('xpVp'), Vs=nv('xpVs'), three=document.getElementById('xpPhase').value==='3';
+    const both=document.getElementById('xpScheme').value==='both';
+    if(!(kva>0)||!(Vp>0)||!(Vs>0)){ask(r,'Enter the kVA rating and both voltages.');return;}
+    if(Vp>1000||Vs>1000){show(r,'One of the voltages is above 1,000 V. Table 450.3(B) covers 1,000 V and below; transformers over 1,000 V are protected under Table 450.3(A), which sets limits by impedance and location.',true);return;}
+    const Ip=kva*1000/((three?R3:1)*Vp), Is=kva*1000/((three?R3:1)*Vs);
+    const up=function(x){return XP_STD.find(function(a){return a>=x-1e-9;});};
+    const down=function(x){let b=null;XP_STD.forEach(function(a){if(a<=x+1e-9)b=a;});return b;};
+    let msg='Primary current: <b>'+fmt(Ip,1)+' A</b> &middot; secondary current: <b>'+fmt(Is,1)+' A</b>.';
+    if(!both){
+      let pct,dev;
+      if(Ip>=9){pct=125;dev=up(Ip*1.25);msg+='<br>Primary-only protection: '+pct+'% = '+fmt(Ip*1.25,1)+' A &rarr; <b>'+dev+' A</b> (where 125% is not a standard size, the next size up is permitted).';}
+      else{pct=Ip>=2?167:300;dev=down(Ip*pct/100);msg+='<br>Primary-only protection: '+pct+'% = '+fmt(Ip*pct/100,2)+' A, and no next-size-up allowance at this current &rarr; <b>'+(dev?dev+' A':'a rating below 1 A')+'</b>.';}
+      msg+=' This assumes the secondary conductors are protected in their own right; see 240.21(C).';
+    } else {
+      const pMax=Ip*2.5, pDev=down(pMax);
+      msg+='<br>Primary (with secondary protection): up to 250% = '+fmt(pMax,1)+' A &rarr; <b>'+pDev+' A</b> or less.';
+      if(Is>=9) msg+='<br>Secondary: 125% = '+fmt(Is*1.25,1)+' A &rarr; <b>'+up(Is*1.25)+' A</b> (next size up permitted).';
+      else msg+='<br>Secondary: 167% = '+fmt(Is*1.67,2)+' A &rarr; <b>'+down(Is*1.67)+' A</b> or less.';
+      msg+=' The secondary conductors must also be protected at their ampacity under 240.21(C).';
+    }
+    show(r,msg);
+  });
 
   /* ================= metric units =================
      Every handler above does its arithmetic in the units its formula is
@@ -1283,7 +1418,7 @@
   const UNIT_FIELDS={
     vdD:['ft',45], wrLen:['ft',30], cfmDt:['dF',11], chwDt:['dF',5.5],
     ppGpm:['gpm',30], ppHead:['ft',24], pvGpm:['gpm',15], pvId:['in',102.3],
-    afDist:['in',457], gndLen:['ft',3], genTank:['gal',1900], genRate:['galh',83]
+    afDist:['in',457], gndLen:['ft',3], genTank:['gal',1900], genRate:['galh',83], ptpL:['ft',30]
   };
   function rnd(x,d){const p=Math.pow(10,d);return Math.round(x*p)/p;}
   function toUS(id,x){const k=UNIT_KIND[UNIT_FIELDS[id][0]];return x/k[0];}

@@ -1,0 +1,24 @@
+<!-- Live calculator for calculators/box-fill.html. Logic: voltfield-calculators.js. -->
+  <div class="estimator" id="bfCalc">
+    <h2>Box Fill</h2>
+    <div class="sub">NEC 314.16: volume allowances for conductors, clamps, fittings, devices and grounding conductors against the box volume. Code-table values: check them against the edition adopted where you work.</div>
+    <div class="est-row">
+      <div class="est-field" style="grid-column:span 2"><label for="bfBox">Box</label><select id="bfBox"></select></div>
+      <div class="est-field" id="bfVolWrap" hidden><label for="bfVol">Box volume (in³)</label><input type="number" id="bfVol" min="0" step="any" placeholder="e.g. 30.3"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="bf14">14 AWG conductors</label><input type="number" id="bf14" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf12">12 AWG conductors</label><input type="number" id="bf12" min="0" step="1" placeholder="e.g. 6"></div>
+      <div class="est-field"><label for="bf10">10 AWG conductors</label><input type="number" id="bf10" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf8">8 AWG conductors</label><input type="number" id="bf8" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><label for="bf6">6 AWG conductors</label><input type="number" id="bf6" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="est-row">
+      <div class="est-field"><label for="bfDev">Devices (yokes)</label><input type="number" id="bfDev" min="0" step="1" placeholder="e.g. 1"></div>
+      <div class="est-field"><label for="bfEgc">Grounding conductors</label><input type="number" id="bfEgc" min="0" step="1" placeholder="e.g. 3"></div>
+      <div class="est-field"><label for="bfClamp">Internal cable clamps</label><select id="bfClamp"><option value="1" selected>Yes</option><option value="0">No</option></select></div>
+      <div class="est-field"><label for="bfFit">Support fittings</label><input type="number" id="bfFit" min="0" step="1" placeholder="0"></div>
+      <div class="est-field"><button type="button" id="bfBtn">Calculate</button></div>
+    </div>
+    <div class="est-result" id="bfResult"></div>
+  </div>
