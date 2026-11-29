@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Derating: Definition | Voltfield</title>
+<title>Derating: Meaning, Derating Factors and Conductor Derating Tables | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/derating.html">
-<meta name="description" content="Reducing a component's allowable rating for the conditions it actually operates in — ambient temperature, altitude, conductor bundling, duty cycle.">
+<meta name="description" content="What derating means, how derating factors work, the NEC adjustment factors for more than three conductors and the ambient temperature correction factors, with a worked example.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Derating">
-<meta property="og:description" content="Reducing a component's allowable rating for the conditions it actually operates in — ambient temperature, altitude, conductor bundling, duty cycle.">
+<meta property="og:description" content="What derating means, how derating factors work, the NEC adjustment factors for more than three conductors and the ambient temperature correction factors, with a worked example.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/derating.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"Derating","item":"https://voltfield.org/glossary/derating.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/derating.html#term","name":"Derating","description":"Reducing a component's allowable rating for the conditions it actually operates in — ambient temperature, altitude, conductor bundling, duty cycle. Nameplate ratings assume reference conditions that a real installation rarely matches, so derating is the normal case rather than the exception.","url":"https://voltfield.org/glossary/derating.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"Derating: Definition","description":"Reducing a component's allowable rating for the conditions it actually operates in — ambient temperature, altitude, conductor bundling, duty cycle.","url":"https://voltfield.org/glossary/derating.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/derating.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"Derating","item":"https://voltfield.org/glossary/derating.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/derating.html#term","name":"Derating","description":"Reducing a component's allowable rating for the conditions it actually operates in — ambient temperature, altitude, conductor bundling, duty cycle. Nameplate ratings assume reference conditions that a real installation rarely matches, so derating is the normal case rather than the exception.","url":"https://voltfield.org/glossary/derating.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"Derating: Meaning, Derating Factors and Conductor Derating Tables","description":"What derating means, how derating factors work, the NEC adjustment factors for more than three conductors and the ambient temperature correction factors, with a worked example.","url":"https://voltfield.org/glossary/derating.html","dateModified":"2026-11-29","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/derating.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does derating mean?","acceptedAnswer":{"@type":"Answer","text":"Operating a component below its nameplate rating because conditions are harsher than those it was rated for: higher temperature, more conductors bundled together, higher altitude, or harmonic current."}},{"@type":"Question","name":"What is a derating factor?","acceptedAnswer":{"@type":"Answer","text":"The multiplier applied to a rating to allow for those conditions. A 0.80 adjustment factor on a 225 A conductor gives 180 A."}},{"@type":"Question","name":"How do you derate wire for more than three conductors?","acceptedAnswer":{"@type":"Answer","text":"Multiply the table ampacity by 80% for 4 to 6 current-carrying conductors, 70% for 7 to 9, 50% for 10 to 20, and lower beyond that, per NEC 310.15(C)(1). Apply the ambient correction as well if the temperature is above 30°C."}},{"@type":"Question","name":"Can you use the 90°C column for derating?","acceptedAnswer":{"@type":"Answer","text":"Yes, as the starting value for derating 90°C-rated conductors such as THHN. The result must still not exceed the ampacity in the column matching the lowest-rated termination, usually 75°C."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,59 @@
   <p>Every rating is a statement about test conditions. A conductor's ampacity assumes a certain ambient temperature and a certain number of neighbours. A transformer's kVA assumes an altitude and an ambient. A generator's output assumes air at a given temperature and density. Install the equipment anywhere else and the true capability is lower, and derating is the arithmetic that finds it.</p>
   <p>The factors multiply. A cable in a hot space with several others in the same raceway takes a temperature correction and a bundling adjustment, one applied on top of the other, and can end up carrying little more than half its table value. This is the usual reason an installed conductor is larger than a quick lookup suggests.</p>
 
+  <h2 id="conductors">Derating conductors: the two NEC factors</h2>
+  <p>A conductor&rsquo;s table ampacity assumes no more than three current-carrying conductors together and a 30&deg;C (86&deg;F) ambient. Two factors reduce it when conditions are worse, and they multiply.</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable"><caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">More than three current-carrying conductors in a raceway or cable, NEC 310.15(C)(1)</caption>
+    <tr><th scope="col">Current-carrying conductors</th><th scope="col">Adjustment factor</th></tr>
+    <tr><td><b>4 to 6</b></td><td>80%</td></tr>
+    <tr><td><b>7 to 9</b></td><td>70%</td></tr>
+    <tr><td><b>10 to 20</b></td><td>50%</td></tr>
+    <tr><td><b>21 to 30</b></td><td>45%</td></tr>
+    <tr><td><b>31 to 40</b></td><td>40%</td></tr>
+    <tr><td><b>41 and above</b></td><td>35%</td></tr>
+  </table></div>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable"><caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Ambient temperature correction, 30&deg;C base, NEC 310.15(B)(1)</caption>
+    <tr><th scope="col">Ambient</th><th scope="col">75&deg;C conductor</th><th scope="col">90&deg;C conductor</th></tr>
+    <tr><td><b>31 to 35&deg;C</b></td><td>0.94</td><td>0.96</td></tr>
+    <tr><td><b>36 to 40&deg;C</b></td><td>0.88</td><td>0.91</td></tr>
+    <tr><td><b>41 to 45&deg;C</b></td><td>0.82</td><td>0.87</td></tr>
+    <tr><td><b>46 to 50&deg;C</b></td><td>0.75</td><td>0.82</td></tr>
+  </table></div>
+  <p>Neutrals that carry only unbalanced current do not count as current-carrying, but a neutral serving mostly nonlinear load, such as IT power supplies, does. See <a class="inline" href="/guide-cable-ampacity-derating.html">cable ampacity derating</a>.</p>
+
+  <h2 id="worked-example">Worked example</h2>
+  <p>3/0 AWG copper THHN, six current-carrying conductors in one conduit, 40&deg;C ambient, 75&deg;C terminations.</p>
+  <ul>
+    <li>Start from the 90&deg;C column: 225 A.</li>
+    <li>Adjust for six conductors: 225 &times; 0.80 = 180 A.</li>
+    <li>Correct for 40&deg;C: 180 &times; 0.91 = <b>163.8 A</b>.</li>
+    <li>Check against the 75&deg;C termination limit, 200 A: the derated 163.8 A is lower, so it governs.</li>
+  </ul>
+  <p>The conductor can carry 163.8 A in these conditions. The <a class="inline" href="/calculators/wire-size.html">wire size calculator</a> does both checks.</p>
+
+  <h2 id="equipment">Derating equipment</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Equipment</th><th scope="col">Derated for</th><th scope="col">Where the figures come from</th></tr>
+    <tr><td><b>Transformers, switchgear</b></td><td>Altitude above about 1,000 m (3,300 ft), high ambient</td><td>IEEE and IEC standards and the manufacturer</td></tr>
+    <tr><td><b>Circuit breakers</b></td><td>Ambient above the calibration temperature, usually 40&deg;C</td><td>Manufacturer&rsquo;s temperature curves</td></tr>
+    <tr><td><b>Generators</b></td><td>Altitude and inlet air temperature</td><td>Manufacturer&rsquo;s derate tables</td></tr>
+    <tr><td><b>Solar modules and inverters</b></td><td>Cell and ambient temperature</td><td>Module temperature coefficients and inverter curves</td></tr>
+    <tr><td><b>Batteries</b></td><td>Temperature and discharge rate</td><td>Manufacturer&rsquo;s capacity tables</td></tr>
+    <tr><td><b>Motors</b></td><td>Voltage unbalance, altitude, ambient</td><td>NEMA MG 1</td></tr>
+  </table></div>
+  <p>Thin air cools less and insulates less, which is why altitude appears so often. Above roughly 1,000 m most electrical equipment loses some current rating, some dielectric strength, or both.</p>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>Derating can be for the environment (heat, altitude), for the installation (bundling, enclosure) or for the load (harmonics, duty cycle).</li>
     <li>It is not the same as a safety margin. It restores the equipment to the conditions its rating assumed.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What does derating mean?</summary><p style="margin-top:10px">Operating a component below its nameplate rating because conditions are harsher than those it was rated for: higher temperature, more conductors bundled together, higher altitude, or harmonic current.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is a derating factor?</summary><p style="margin-top:10px">The multiplier applied to a rating to allow for those conditions. A 0.80 adjustment factor on a 225 A conductor gives 180 A.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">How do you derate wire for more than three conductors?</summary><p style="margin-top:10px">Multiply the table ampacity by 80% for 4 to 6 current-carrying conductors, 70% for 7 to 9, 50% for 10 to 20, and lower beyond that, per NEC 310.15(C)(1). Apply the ambient correction as well if the temperature is above 30&deg;C.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">Can you use the 90°C column for derating?</summary><p style="margin-top:10px">Yes, as the starting value for derating 90&deg;C-rated conductors such as THHN. The result must still not exceed the ampacity in the column matching the lowest-rated termination, usually 75&deg;C.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -138,11 +186,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What Derating means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What Derating means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#derating">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#derating">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 

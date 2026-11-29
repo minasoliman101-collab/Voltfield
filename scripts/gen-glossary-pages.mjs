@@ -18,6 +18,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { TERMS } from './glossary-terms.mjs';
+/* Deep-reference additions for the most-searched terms (title, sections, FAQ). */
+import { DEEP } from './glossary-deep.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 process.chdir(root);
@@ -72,7 +74,8 @@ const STYLE = `<style>
 .gt-back{font-family:var(--mono);font-size:12px;margin-top:26px}
 </style>`;
 
-function mainHTML(e, t, def) {
+function mainHTML(e, t, def, d) {
+  const longDate = d && d.date ? new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : DATE_LONG;
   const first = sentences(plain(def))[0];
   const see = (t.see || []).filter(id => TERMS[id] && byId[id]);
   return `<main id="main" tabindex="-1">
@@ -93,12 +96,15 @@ function mainHTML(e, t, def) {
   <h2 id="in-practice">In practice</h2>
 ${t.more.map(p => `  <p>${p}</p>`).join('\n')}
 
-  <h2 id="worth-knowing">Worth knowing</h2>
+${d ? d.sections.map(x => `  <h2 id="${x.id}">${x.h2}</h2>${x.html}\n`).join('\n') + '\n' : ''}  <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
 ${t.points.map(p => `    <li>${p}</li>`).join('\n')}
   </ul>
 
-  <div class="ad-unit" data-ad="incontent"></div>
+${d && d.faq ? `  <h2 id="questions">Common questions</h2>
+${d.faq.map(([q, a]) => `  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">${q}</summary><p style="margin-top:10px">${a}</p></details>`).join('\n')}
+
+` : ''}  <div class="ad-unit" data-ad="incontent"></div>
 
   <h2 id="go-further">Tools and guides</h2>
     <div class="rel">
@@ -116,11 +122,11 @@ ${see.map(id => `      <a href="/glossary/${id}.html">${byId[id].name}</a>`).joi
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What ${plain(e.name)} means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>${d ? `What ${plain(e.name)} means, how it is rated, built and specified, and the questions people most often ask about it.` : `What ${plain(e.name)} means, how the term is used in practice, and where it is covered in more depth on Voltfield.`}</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed ${DATE_LONG}. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#${e.id}">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed ${longDate}. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#${e.id}">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 
@@ -155,8 +161,10 @@ fs.mkdirSync('glossary', { recursive: true });
 const report = [];
 for (const e of paged) {
   const t = TERMS[e.id], def = defFor(e), file = `glossary/${e.id}.html`, url = BASE + file;
-  const title = t.t || `${plain(e.name)}: Definition`;
-  const desc = metaDesc(plain(def));
+  const d = DEEP[e.id];
+  const title = (d && d.title) || t.t || `${plain(e.name)}: Definition`;
+  const desc = (d && d.desc) || metaDesc(plain(def));
+  const dIso = (d && d.date) || DATE_ISO;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
@@ -164,10 +172,11 @@ for (const e of paged) {
       { '@type': 'ListItem', position: 3, name: plain(e.name), item: url } ] },
     { '@type': 'DefinedTerm', '@id': url + '#term', name: plain(e.name), description: plain(def), url,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Voltfield Glossary', url: BASE + 'glossary.html' } },
-    { '@type': 'WebPage', name: plain(title), description: desc, url, dateModified: DATE_ISO, inLanguage: 'en-US', mainEntity: { '@id': url + '#term' },
+    { '@type': 'WebPage', name: plain(title), description: desc, url, dateModified: dIso, inLanguage: 'en-US', mainEntity: { '@id': url + '#term' },
       isPartOf: { '@type': 'WebSite', name: 'Voltfield', url: BASE }, publisher: { '@type': 'Organization', name: 'Voltfield', url: BASE } },
   ] };
-  const main = mainHTML(e, t, def);
+  if (d && d.faq) ld['@graph'].push({ '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+  const main = mainHTML(e, t, def, d);
   fs.writeFileSync(file, stamp(tpl, { file, title, desc, h1: e.name, ld, main }));
   report.push([e.id, (title + ' | Voltfield').length, desc.length, plain(main).split(' ').length]);
 }

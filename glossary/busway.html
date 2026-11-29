@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Busway (Bus Duct): Definition | Voltfield</title>
+<title>Busway (Bus Duct): Types, Ratings, and Busway vs. Cable | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/busway.html">
-<meta name="description" content="Enclosed overhead conductors replacing large conduit runs. Plug-in sections let taps be added or moved without a shutdown, which suits halls that get…">
+<meta name="description" content="What busway (bus duct) is, feeder, plug-in and track busway, ratings from 225 A to 5000 A, busway vs. cable and conduit, how it feeds data center racks, and what to specify.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Busway (bus duct)">
-<meta property="og:description" content="Enclosed overhead conductors replacing large conduit runs. Plug-in sections let taps be added or moved without a shutdown, which suits halls that get…">
+<meta property="og:description" content="What busway (bus duct) is, feeder, plug-in and track busway, ratings from 225 A to 5000 A, busway vs. cable and conduit, how it feeds data center racks, and what to specify.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/busway.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"Busway (bus duct)","item":"https://voltfield.org/glossary/busway.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/busway.html#term","name":"Busway (bus duct)","description":"Enclosed overhead conductors replacing large conduit runs. Plug-in sections let taps be added or moved without a shutdown, which suits halls that get reconfigured; feeder sections simply move current between two points.","url":"https://voltfield.org/glossary/busway.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"Busway (Bus Duct): Definition","description":"Enclosed overhead conductors replacing large conduit runs. Plug-in sections let taps be added or moved without a shutdown, which suits halls that get…","url":"https://voltfield.org/glossary/busway.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/busway.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"Busway (bus duct)","item":"https://voltfield.org/glossary/busway.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/busway.html#term","name":"Busway (bus duct)","description":"Enclosed overhead conductors replacing large conduit runs. Plug-in sections let taps be added or moved without a shutdown, which suits halls that get reconfigured; feeder sections simply move current between two points.","url":"https://voltfield.org/glossary/busway.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"Busway (Bus Duct): Types, Ratings, and Busway vs. Cable","description":"What busway (bus duct) is, feeder, plug-in and track busway, ratings from 225 A to 5000 A, busway vs. cable and conduit, how it feeds data center racks, and what to specify.","url":"https://voltfield.org/glossary/busway.html","dateModified":"2026-11-29","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/busway.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is busway in electrical systems?","acceptedAnswer":{"@type":"Answer","text":"A prefabricated assembly of copper or aluminum bars in a grounded metal housing, delivered in sections that bolt together. It carries large currents in place of multiple cables and, in plug-in types, lets loads be connected anywhere along its length."}},{"@type":"Question","name":"Is bus duct the same as busway?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bus duct, busway and busbar trunking (the usual British and IEC term) refer to the same kind of equipment."}},{"@type":"Question","name":"When is busway better than cable?","acceptedAnswer":{"@type":"Answer","text":"At high currents, usually above about 800 to 1000 A, where it is more compact and has lower voltage drop, and anywhere loads are added or moved often, because a tap-off is quicker than a new circuit."}},{"@type":"Question","name":"What NEC article covers busway?","acceptedAnswer":{"@type":"Answer","text":"Article 368, Busways. It covers where busway may be installed, support, overcurrent protection, and the conditions under which the rating of a run can be reduced."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,53 @@
   <p>Busway is a factory-made assembly of copper or aluminum bars inside a grounded metal housing, supplied in sections that bolt together. It does the job of a set of large cables in conduit, and above a few hundred amps it is usually more compact and has a lower voltage drop for the same current.</p>
   <p>In a data hall the plug-in type is run above the rows of racks. Each rack is fed from a tap-off box that plugs into the busway and carries its own breaker, so adding or moving a rack means fitting a tap-off and not pulling a new circuit from a distant panel. That flexibility is the reason overhead busway has replaced underfloor cabling in many facilities.</p>
 
+  <h2 id="types">Types of busway</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Typical use</th></tr>
+    <tr><td><b>Feeder busway</b></td><td>Carries power from one point to another with no taps along the run.</td><td>Transformer to switchboard, switchboard to a distant panel or riser</td></tr>
+    <tr><td><b>Plug-in busway</b></td><td>Has openings along its length where plug-in units (tap-off boxes with a breaker or fused switch) connect.</td><td>Industrial floors and vertical risers feeding loads along the route</td></tr>
+    <tr><td><b>Track or overhead power busway</b></td><td>Low-to-medium ampacity busway designed for frequent, tool-free tap-off changes.</td><td>Data center rows, labs and light manufacturing</td></tr>
+  </table></div>
+  <p>Ratings for feeder and plug-in busway commonly run from about 225 A to 5000 A, in copper or aluminum. Track busway for data halls typically runs from about 100 A to 1200 A. In the United States busway is built to UL 857 and installed under NEC Article 368.</p>
+
+  <h2 id="vs-cable">Busway vs. cable and conduit</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col"></th><th scope="col">Busway</th><th scope="col">Cable in conduit or tray</th></tr>
+    <tr><td><b>Space</b></td><td>Compact at high current: one housing instead of several parallel sets</td><td>Several parallel sets above a few hundred amps</td></tr>
+    <tr><td><b>Voltage drop</b></td><td>Low and published per 100 ft at rated current</td><td>Depends on size, sets and spacing</td></tr>
+    <tr><td><b>Changes</b></td><td>Taps added or moved without new runs</td><td>New circuit pulled for each change</td></tr>
+    <tr><td><b>Installed cost</b></td><td>Higher material cost, faster installation at high current</td><td>Lower at low current and short runs</td></tr>
+    <tr><td><b>Maintenance</b></td><td>Joint torque checks and infrared scans</td><td>Terminations only</td></tr>
+    <tr><td><b>Lead time</b></td><td>Made to order in measured lengths</td><td>Usually stock material</td></tr>
+  </table></div>
+  <p>The crossover is usually somewhere above 800 to 1000 A, or wherever loads move often. Below that, cable is normally cheaper. For long feeders, check the drop with the <a class="inline" href="/calculators/voltage-drop.html">voltage drop calculator</a> or the manufacturer&rsquo;s published figure.</p>
+
+  <h2 id="data-centers">Busway in data centers</h2>
+  <p>Overhead busway has largely replaced under-floor whips from remote power panels in new data halls. Each row has one or two runs, often an A and a B feed from separate sources, and each rack takes power from tap-off boxes plugged into them. The tap-off carries the rack&rsquo;s own breaker and often its metering, and a new rack is powered by fitting a tap-off, not by pulling a circuit back to a panel.</p>
+  <p>Two details matter at the rack. Busway serving server power supplies carries harmonic current on the neutral, so neutrals are commonly specified at 200% of phase capacity. And each run needs an overcurrent device and a short-circuit rating that suits the fault current at its point of supply. See <a class="inline" href="/guide-rack-power-density.html">rack power density</a> and <a class="inline" href="/guide-415v-vs-480v-distribution.html">415 V vs. 480 V</a>.</p>
+
+  <h2 id="specifying">What to specify</h2>
+  <ul>
+    <li>Type (feeder, plug-in or track), voltage, phases and current rating.</li>
+    <li>Conductor material, copper or aluminum, and the temperature rise rating.</li>
+    <li>Neutral capacity (none, 100% or 200%) and the ground path: housing only, or an internal ground bar.</li>
+    <li>Short-circuit withstand rating, at least the available fault current where it is installed.</li>
+    <li>Enclosure rating for indoor, outdoor or sprinklered spaces.</li>
+    <li>Layout: measured lengths, elbows, tees, expansion fittings, fire barriers where it passes through rated walls and floors, and hangers.</li>
+    <li>For plug-in and track types: opening spacing and the tap-off units, their breakers or fuses, and metering.</li>
+  </ul>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>Busway has a short-circuit rating as an assembly, which has to exceed the available fault current where it is installed.</li>
     <li>Voltage drop is published per 100 ft at rated current and should be checked on long runs.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is busway in electrical systems?</summary><p style="margin-top:10px">A prefabricated assembly of copper or aluminum bars in a grounded metal housing, delivered in sections that bolt together. It carries large currents in place of multiple cables and, in plug-in types, lets loads be connected anywhere along its length.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">Is bus duct the same as busway?</summary><p style="margin-top:10px">Yes. Bus duct, busway and busbar trunking (the usual British and IEC term) refer to the same kind of equipment.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">When is busway better than cable?</summary><p style="margin-top:10px">At high currents, usually above about 800 to 1000 A, where it is more compact and has lower voltage drop, and anywhere loads are added or moved often, because a tap-off is quicker than a new circuit.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What NEC article covers busway?</summary><p style="margin-top:10px">Article 368, Busways. It covers where busway may be installed, support, overcurrent protection, and the conditions under which the rating of a run can be reduced.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -138,11 +180,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What Busway (bus duct) means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What Busway (bus duct) means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#busway">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#busway">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 

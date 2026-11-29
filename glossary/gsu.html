@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GSU Transformer (Generator Step-Up) | Voltfield</title>
+<title>GSU Transformer (Generator Step-Up): How It Works and What to Specify | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/gsu.html">
-<meta name="description" content="Steps up voltage from a generator to transmission-line levels — used at power plants, substations, and utility-scale renewable sites.">
+<meta name="description" content="What a generator step-up (GSU) transformer is, its delta-wye connection, impedance and cooling, how it differs from pad-mount and substation transformers, and what to specify.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="GSU transformer (Generator Step-Up)">
-<meta property="og:description" content="Steps up voltage from a generator to transmission-line levels — used at power plants, substations, and utility-scale renewable sites.">
+<meta property="og:description" content="What a generator step-up (GSU) transformer is, its delta-wye connection, impedance and cooling, how it differs from pad-mount and substation transformers, and what to specify.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/gsu.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"GSU transformer (Generator Step-Up)","item":"https://voltfield.org/glossary/gsu.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/gsu.html#term","name":"GSU transformer (Generator Step-Up)","description":"Steps up voltage from a generator to transmission-line levels — used at power plants, substations, and utility-scale renewable sites.","url":"https://voltfield.org/glossary/gsu.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"GSU Transformer (Generator Step-Up)","description":"Steps up voltage from a generator to transmission-line levels — used at power plants, substations, and utility-scale renewable sites.","url":"https://voltfield.org/glossary/gsu.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/gsu.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"GSU transformer (Generator Step-Up)","item":"https://voltfield.org/glossary/gsu.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/gsu.html#term","name":"GSU transformer (Generator Step-Up)","description":"Steps up voltage from a generator to transmission-line levels — used at power plants, substations, and utility-scale renewable sites.","url":"https://voltfield.org/glossary/gsu.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"GSU Transformer (Generator Step-Up): How It Works and What to Specify","description":"What a generator step-up (GSU) transformer is, its delta-wye connection, impedance and cooling, how it differs from pad-mount and substation transformers, and what to specify.","url":"https://voltfield.org/glossary/gsu.html","dateModified":"2026-11-29","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/gsu.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a GSU transformer?","acceptedAnswer":{"@type":"Answer","text":"A generator step-up transformer: the transformer that raises a power plant generator’s output voltage to the transmission voltage of the grid it connects to."}},{"@type":"Question","name":"Why is the generator side of a GSU connected in delta?","acceptedAnswer":{"@type":"Answer","text":"The delta winding blocks zero-sequence current, isolating the generator from ground faults on the transmission system, and keeps third-harmonic currents circulating inside the transformer."}},{"@type":"Question","name":"What is the difference between a GSU and a step-up transformer?","acceptedAnswer":{"@type":"Answer","text":"A GSU is a step-up transformer dedicated to a generator. The term emphasizes its duty: matched to one machine, loaded continuously, with protection for conditions such as overexcitation during start-up."}},{"@type":"Question","name":"What is the typical impedance of a GSU transformer?","acceptedAnswer":{"@type":"Answer","text":"Commonly around 8 to 15%, higher than distribution transformers, to limit fault current. The value is set by the system studies for the plant."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,55 @@
   <p>Generators and inverters produce power at a few hundred volts to a few tens of kilovolts. Sending it any distance at that voltage would need enormous conductors, so it is stepped up first. The generator step-up transformer does this, taking the output of a generator, or the collected output of a solar or storage plant, up to the voltage of the transmission line.</p>
   <p>It is usually the largest and longest-lead single item on a generating site, and everything the plant produces passes through it. On a renewable plant it stands in the project substation, fed at collection voltage, commonly 34.5 kV in North America, and connected on its high side to the utility. Its impedance, tap range and winding connection are set largely by the interconnection requirements.</p>
 
+  <h2 id="how-it-works">How a GSU fits into a plant</h2>
+  <p>A generator produces power at a voltage set by its design, commonly 13.8 to 25 kV for large machines. Transmission runs at 115 kV and above. The GSU sits between them, rated to match its generator, and it runs at or near full load for as long as the generator does.</p>
+  <p>In solar, wind and battery plants the same role is played by the <b>main power transformer</b> in the collector substation, which steps the 34.5 kV collector system up to transmission voltage. Small pad-mounted transformers at each inverter do the first step up from low voltage. See <a class="inline" href="/drawings/solar-plant-single-line.html">the solar plant single-line</a>.</p>
+
+  <h2 id="design">Design features</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Feature</th><th scope="col">Typical choice</th><th scope="col">Why</th></tr>
+    <tr><td><b>Connection</b></td><td>Delta on the generator side, grounded wye on the high-voltage side (for example YNd1 or YNd11)</td><td>The delta blocks zero-sequence current, so a ground fault on the transmission side does not feed the generator, and triplen harmonics stay inside the delta</td></tr>
+    <tr><td><b>Impedance</b></td><td>Higher than a distribution transformer, commonly around 8 to 15%</td><td>Limits the fault current the generator and grid feed into each other</td></tr>
+    <tr><td><b>Cooling</b></td><td>Oil-immersed with fans and often pumps: ONAN/ONAF or OFAF stages</td><td>Continuous high loading</td></tr>
+    <tr><td><b>Taps</b></td><td>Often off-circuit taps, with the generator&rsquo;s voltage regulator controlling voltage</td><td>Fewer moving parts; on-load tap changers are used where the grid requires</td></tr>
+    <tr><td><b>Construction</b></td><td>Very large ratings as three single-phase units, sometimes with a spare</td><td>Shipping limits and faster replacement</td></tr>
+  </table></div>
+  <p>Because a GSU carries near-rated load continuously, its load losses cost real money over its life and are usually capitalized in the bid evaluation. See <a class="inline" href="/guide-how-to-compare-equipment-bids.html">how to compare equipment bids</a>.</p>
+
+  <h2 id="vs-others">GSU vs. pad-mount vs. substation transformer</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col"></th><th scope="col">GSU</th><th scope="col">Substation (step-down)</th><th scope="col">Pad-mount</th></tr>
+    <tr><td><b>Power flow</b></td><td>Generator to grid</td><td>Grid to distribution</td><td>Distribution to load, or inverter to collector</td></tr>
+    <tr><td><b>Typical rating</b></td><td>Tens to hundreds of MVA</td><td>Several to tens of MVA</td><td>Up to a few MVA</td></tr>
+    <tr><td><b>Loading</b></td><td>Near full load whenever the generator runs</td><td>Varies with demand</td><td>Varies with load or irradiance</td></tr>
+    <tr><td><b>Low-voltage winding</b></td><td>Delta, connected to the generator</td><td>Usually wye, grounded</td><td>Delta or wye to suit</td></tr>
+    <tr><td><b>Protection emphasis</b></td><td>Overexcitation (V/Hz), differential, sudden pressure</td><td>Differential, overcurrent</td><td>Fuses, overcurrent</td></tr>
+  </table></div>
+  <p>More in <a class="inline" href="/guide-pad-mount-vs-gsu-transformers.html">pad-mount vs. GSU transformers</a>.</p>
+
+  <h2 id="specifying">What to specify</h2>
+  <ul>
+    <li>MVA rating at each cooling stage, and the generator rating it must match, including any uprate.</li>
+    <li>Voltages, the tap range and whether taps are off-circuit or on-load.</li>
+    <li>Vector group and the grounding of the high-voltage neutral.</li>
+    <li>Impedance with tolerance, set with the system study.</li>
+    <li>Guaranteed no-load and load losses, and the loss evaluation factors.</li>
+    <li>BIL for each winding, sound level, and the overexcitation capability.</li>
+    <li>Monitoring: dissolved gas, temperature and bushing monitoring.</li>
+    <li>Shipping limits on weight and dimensions for the route to site. GSUs are among the longest-lead items on a project; see <a class="inline" href="/guide-transformer-lead-times.html">transformer lead times</a>.</li>
+  </ul>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>A GSU on a solar or storage plant sees power flow in both directions and a daily load cycle, unlike a conventional station unit.</li>
     <li>Loss evaluation matters more than on most transformers, because every kilowatt lost is a kilowatt not sold.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is a GSU transformer?</summary><p style="margin-top:10px">A generator step-up transformer: the transformer that raises a power plant generator&rsquo;s output voltage to the transmission voltage of the grid it connects to.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">Why is the generator side of a GSU connected in delta?</summary><p style="margin-top:10px">The delta winding blocks zero-sequence current, isolating the generator from ground faults on the transmission system, and keeps third-harmonic currents circulating inside the transformer.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is the difference between a GSU and a step-up transformer?</summary><p style="margin-top:10px">A GSU is a step-up transformer dedicated to a generator. The term emphasizes its duty: matched to one machine, loaded continuously, with protection for conditions such as overexcitation during start-up.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is the typical impedance of a GSU transformer?</summary><p style="margin-top:10px">Commonly around 8 to 15%, higher than distribution transformers, to limit fault current. The value is set by the system studies for the plant.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -139,11 +183,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What GSU transformer (Generator Step-Up) means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What GSU transformer (Generator Step-Up) means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#gsu">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#gsu">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCCB (Molded-Case Circuit Breaker) | Voltfield</title>
+<title>MCCB (Molded Case Circuit Breaker): Ratings, Trip Units and How to Specify | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/mccb.html">
-<meta name="description" content="An overcurrent protection device typically rated up to about 2,500 A, sitting between miniature breakers and large power breakers.">
+<meta name="description" content="What a molded case circuit breaker (MCCB) is, frame and trip ratings, interrupting ratings, thermal-magnetic vs electronic LSIG trip units, MCB vs MCCB vs power breaker, and what to specify.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="MCCB (Molded-Case Circuit Breaker)">
-<meta property="og:description" content="An overcurrent protection device typically rated up to about 2,500 A, sitting between miniature breakers and large power breakers.">
+<meta property="og:description" content="What a molded case circuit breaker (MCCB) is, frame and trip ratings, interrupting ratings, thermal-magnetic vs electronic LSIG trip units, MCB vs MCCB vs power breaker, and what to specify.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/mccb.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"MCCB (Molded-Case Circuit Breaker)","item":"https://voltfield.org/glossary/mccb.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/mccb.html#term","name":"MCCB (Molded-Case Circuit Breaker)","description":"An overcurrent protection device typically rated up to about 2,500 A, sitting between miniature breakers and large power breakers.","url":"https://voltfield.org/glossary/mccb.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"MCCB (Molded-Case Circuit Breaker)","description":"An overcurrent protection device typically rated up to about 2,500 A, sitting between miniature breakers and large power breakers.","url":"https://voltfield.org/glossary/mccb.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/mccb.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"MCCB (Molded-Case Circuit Breaker)","item":"https://voltfield.org/glossary/mccb.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/mccb.html#term","name":"MCCB (Molded-Case Circuit Breaker)","description":"An overcurrent protection device typically rated up to about 2,500 A, sitting between miniature breakers and large power breakers.","url":"https://voltfield.org/glossary/mccb.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"MCCB (Molded Case Circuit Breaker): Ratings, Trip Units and How to Specify","description":"What a molded case circuit breaker (MCCB) is, frame and trip ratings, interrupting ratings, thermal-magnetic vs electronic LSIG trip units, MCB vs MCCB vs power breaker, and what to specify.","url":"https://voltfield.org/glossary/mccb.html","dateModified":"2026-11-29","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/mccb.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an MCCB?","acceptedAnswer":{"@type":"Answer","text":"A molded case circuit breaker: a circuit breaker whose contacts, mechanism and trip unit are housed in a sealed, molded insulating case. It protects feeders and equipment from about 15 A to around 2500 A and is the standard breaker in panelboards and switchboards."}},{"@type":"Question","name":"What is the difference between an MCB and an MCCB?","acceptedAnswer":{"@type":"Answer","text":"An MCB (miniature circuit breaker) is a small, fixed-trip breaker for branch circuits up to about 125 A. An MCCB covers higher currents, has higher interrupting ratings and can have an adjustable electronic trip unit."}},{"@type":"Question","name":"What does LSIG mean on a breaker?","acceptedAnswer":{"@type":"Answer","text":"The four protection functions of an electronic trip unit: long-time (overload), short-time (delayed fault protection for coordination), instantaneous (heavy faults) and ground fault."}},{"@type":"Question","name":"What sizes do molded case circuit breakers come in?","acceptedAnswer":{"@type":"Answer","text":"Frames commonly run 100, 125, 150, 250, 400, 600, 800 and 1200 A, with some manufacturers going to 2500 A or more. Within a frame the trip rating can be any standard rating up to the frame size."}},{"@type":"Question","name":"Can an MCCB carry 100% of its rating?","acceptedAnswer":{"@type":"Answer","text":"Only if it is listed and marked for 100% continuous operation and installed as that listing requires. Otherwise a continuous load is limited to 80% of the rating."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,65 @@
   <p>A molded-case breaker has its contacts, mechanism and trip unit sealed inside an insulating case. It is the breaker found in panelboards and switchboards and feeding most equipment in a commercial or industrial building. It sits between the miniature breakers used on small branch circuits and the large drawout power breakers used in switchgear.</p>
   <p>The trip unit decides how it behaves. A thermal-magnetic unit has a bimetal element for overloads and a magnetic element for short circuits, with little adjustment. An electronic unit measures the current and applies adjustable long-time, short-time, instantaneous and ground-fault settings, which is what makes it possible to coordinate one breaker with those above and below it.</p>
 
+  <h2 id="ratings">Frame, trip and interrupting ratings</h2>
+  <p>An MCCB carries three ratings that are easy to confuse, and a specification has to state each one.</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Rating</th><th scope="col">What it means</th><th scope="col">Typical values</th></tr>
+    <tr><td><b>Frame size</b></td><td>The largest continuous current the breaker body is built for. It sets the physical size, the lugs and the interrupting ratings available.</td><td>100, 125, 150, 250, 400, 600, 800, 1200 A and up to about 2500 A</td></tr>
+    <tr><td><b>Trip rating</b></td><td>The current the breaker is set to carry: fixed on a thermal-magnetic unit, or set by a rating plug and dial on an electronic one. A 400 A frame can be fitted or set at 250 A.</td><td>Any standard rating at or below the frame</td></tr>
+    <tr><td><b>Interrupting rating</b></td><td>The largest fault current it can safely interrupt at its rated voltage. NEC 110.9 requires it to be at least the fault current available at its line terminals.</td><td>14 to 200 kA, lower at 480 V than at 240 V for the same breaker</td></tr>
+    <tr><td><b>Voltage</b></td><td>The maximum system voltage. A slash rating such as 480Y/277 V is only for solidly grounded wye systems.</td><td>240, 480Y/277, 480, 600 V AC</td></tr>
+  </table></div>
+  <p>In North America MCCBs are built and listed to UL 489. Elsewhere the equivalent standard is IEC 60947-2, which states breaking capacity as Icu (ultimate) and Ics (service), so a figure from one system cannot be compared directly with the other.</p>
+
+  <h2 id="trip-units">Trip units: thermal-magnetic and electronic</h2>
+  <p>The trip unit decides when the breaker opens. <b>Thermal-magnetic</b> units use a bimetal strip that bends with sustained overcurrent and a magnetic coil that trips instantly on a short circuit. They are simple and cheap, and offer little adjustment beyond the instantaneous pickup on larger frames.</p>
+  <p><b>Electronic</b> trip units measure the current with sensors and apply adjustable functions, usually named by their initials:</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Function</th><th scope="col">Protects against</th><th scope="col">What it allows</th></tr>
+    <tr><td><b>L &mdash; long-time</b></td><td>Overload</td><td>Pickup and delay set to match the conductor and load</td></tr>
+    <tr><td><b>S &mdash; short-time</b></td><td>Moderate faults</td><td>A deliberate delay so a downstream breaker clears first, for selective coordination</td></tr>
+    <tr><td><b>I &mdash; instantaneous</b></td><td>Heavy faults</td><td>Pickup set above inrush and coordination limits</td></tr>
+    <tr><td><b>G &mdash; ground fault</b></td><td>Arcing ground faults</td><td>Required on many 1000 A and larger services (NEC 230.95)</td></tr>
+  </table></div>
+  <p>A breaker described as &ldquo;LSIG&rdquo; has all four. Electronic units add metering and communication options, and they are how the arc energy reduction that NEC 240.87 requires on 1200 A and larger devices is usually provided, through a maintenance switch or zone-selective interlocking.</p>
+
+  <h2 id="mcb-mccb-power">MCB vs. MCCB vs. power circuit breaker</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col"></th><th scope="col">Miniature (MCB)</th><th scope="col">Molded case (MCCB)</th><th scope="col">Insulated case / power breaker</th></tr>
+    <tr><td><b>Typical range</b></td><td>Up to about 125 A</td><td>About 15 to 2500 A</td><td>About 800 to 6000 A</td></tr>
+    <tr><td><b>Standard (US)</b></td><td>UL 489</td><td>UL 489</td><td>UL 489 (insulated case); UL 1066 / ANSI C37.13 (low-voltage power)</td></tr>
+    <tr><td><b>Trip unit</b></td><td>Fixed thermal-magnetic</td><td>Fixed or electronic</td><td>Electronic, fully adjustable</td></tr>
+    <tr><td><b>Maintenance</b></td><td>Replace</td><td>Sealed: test and replace, not repaired</td><td>Designed to be inspected and serviced</td></tr>
+    <tr><td><b>Short-time rating</b></td><td>None</td><td>Limited</td><td>High, so it can hold through a fault for coordination</td></tr>
+    <tr><td><b>Mounting</b></td><td>DIN rail or plug-in</td><td>Bolt-on or plug-in; some draw-out</td><td>Usually draw-out</td></tr>
+  </table></div>
+  <p>The practical dividing line is coordination and maintenance. Where a main must ride through a downstream fault so only the feeder trips, or must be racked out and serviced, a power breaker is the usual choice. For feeders and equipment disconnects, MCCBs do the job at a fraction of the size and cost. See <a class="inline" href="/guide-panelboard-vs-switchboard-vs-switchgear.html">panelboard vs. switchboard vs. switchgear</a>.</p>
+
+  <h2 id="specifying">What to specify</h2>
+  <ul>
+    <li>Voltage, number of poles and frequency.</li>
+    <li>Frame size and trip rating, and whether the breaker is listed for 100% continuous duty or the standard 80%.</li>
+    <li>Interrupting rating at the system voltage, at least the available fault current. If a series combination rating is intended, name the tested upstream device. See <a class="inline" href="/guide-fully-rated-vs-series-rated.html">fully rated vs. series rated</a>.</li>
+    <li>Trip unit type and functions (LSI, LSIG), and any metering or communication.</li>
+    <li>Arc energy reduction method if the rating is 1200 A or more.</li>
+    <li>Accessories: shunt trip, undervoltage release, auxiliary and alarm contacts, motor operator, padlock provisions.</li>
+    <li>Lugs: conductor size range, number per pole, copper or aluminum, and a 75&deg;C rating.</li>
+    <li>Mounting: bolt-on, plug-in or draw-out, and the panelboard or switchboard it goes into.</li>
+  </ul>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>An MCCB is sealed and not meant to be opened or maintained internally; a power breaker is.</li>
     <li>Unless marked as 100 percent rated, it may carry only 80 percent of its rating continuously.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is an MCCB?</summary><p style="margin-top:10px">A molded case circuit breaker: a circuit breaker whose contacts, mechanism and trip unit are housed in a sealed, molded insulating case. It protects feeders and equipment from about 15 A to around 2500 A and is the standard breaker in panelboards and switchboards.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is the difference between an MCB and an MCCB?</summary><p style="margin-top:10px">An MCB (miniature circuit breaker) is a small, fixed-trip breaker for branch circuits up to about 125 A. An MCCB covers higher currents, has higher interrupting ratings and can have an adjustable electronic trip unit.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What does LSIG mean on a breaker?</summary><p style="margin-top:10px">The four protection functions of an electronic trip unit: long-time (overload), short-time (delayed fault protection for coordination), instantaneous (heavy faults) and ground fault.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What sizes do molded case circuit breakers come in?</summary><p style="margin-top:10px">Frames commonly run 100, 125, 150, 250, 400, 600, 800 and 1200 A, with some manufacturers going to 2500 A or more. Within a frame the trip rating can be any standard rating up to the frame size.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">Can an MCCB carry 100% of its rating?</summary><p style="margin-top:10px">Only if it is listed and marked for 100% continuous operation and installed as that listing requires. Otherwise a continuous load is limited to 80% of the rating.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -139,11 +193,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What MCCB (Molded-Case Circuit Breaker) means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What MCCB (Molded-Case Circuit Breaker) means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#mccb">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#mccb">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 

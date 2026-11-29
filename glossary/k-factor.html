@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K-Factor Transformer: Definition | Voltfield</title>
+<title>K-Factor Transformer: What K-4, K-13 and K-20 Mean and How to Size | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/k-factor.html">
-<meta name="description" content="A rating stating how much additional eddy-current heating from harmonic load a transformer can absorb. K-4 through K-20 units appear wherever switch-mode…">
+<meta name="description" content="What a K-factor transformer is, how the K-factor of a load is calculated from its harmonics, what K-4, K-9, K-13 and K-20 mean, when a K-rated transformer is needed, and how to size one.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="K-factor">
-<meta property="og:description" content="A rating stating how much additional eddy-current heating from harmonic load a transformer can absorb. K-4 through K-20 units appear wherever switch-mode…">
+<meta property="og:description" content="What a K-factor transformer is, how the K-factor of a load is calculated from its harmonics, what K-4, K-9, K-13 and K-20 mean, when a K-rated transformer is needed, and how to size one.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/k-factor.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"K-factor","item":"https://voltfield.org/glossary/k-factor.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/k-factor.html#term","name":"K-factor","description":"A rating stating how much additional eddy-current heating from harmonic load a transformer can absorb. K-4 through K-20 units appear wherever switch-mode power supplies and variable-frequency drives dominate the connected load. See Harmonics & IEEE 519 Explained, and K-rated transformers.","url":"https://voltfield.org/glossary/k-factor.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"K-Factor Transformer: Definition","description":"A rating stating how much additional eddy-current heating from harmonic load a transformer can absorb. K-4 through K-20 units appear wherever switch-mode…","url":"https://voltfield.org/glossary/k-factor.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/k-factor.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"K-factor","item":"https://voltfield.org/glossary/k-factor.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/k-factor.html#term","name":"K-factor","description":"A rating stating how much additional eddy-current heating from harmonic load a transformer can absorb. K-4 through K-20 units appear wherever switch-mode power supplies and variable-frequency drives dominate the connected load. See Harmonics & IEEE 519 Explained, and K-rated transformers.","url":"https://voltfield.org/glossary/k-factor.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"K-Factor Transformer: What K-4, K-13 and K-20 Mean and How to Size","description":"What a K-factor transformer is, how the K-factor of a load is calculated from its harmonics, what K-4, K-9, K-13 and K-20 mean, when a K-rated transformer is needed, and how to size one.","url":"https://voltfield.org/glossary/k-factor.html","dateModified":"2026-11-29","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/k-factor.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a K-factor transformer?","acceptedAnswer":{"@type":"Answer","text":"A transformer designed and listed to supply loads that draw harmonic current, such as computers and drives, at its full rating without overheating. The K number states how much harmonic heating it can tolerate."}},{"@type":"Question","name":"How do you calculate K-factor?","acceptedAnswer":{"@type":"Answer","text":"Square each harmonic current, multiply by the square of its harmonic number, add the results, and divide by the sum of the squared currents. A load with no harmonics has K = 1."}},{"@type":"Question","name":"What is the difference between K-4 and K-13?","acceptedAnswer":{"@type":"Answer","text":"K-13 is built to tolerate more than three times the harmonic heating of K-4. K-4 suits mixed commercial loads; K-13 was the usual choice for rooms full of computer power supplies."}},{"@type":"Question","name":"Do I need a K-rated transformer?","acceptedAnswer":{"@type":"Answer","text":"If the load is mostly electronic and its measured K-factor is above about 4, a K-rated or harmonic mitigating transformer, or a standard transformer derated per IEEE C57.110, is the safe choice. Measure before paying for a high K rating."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,57 @@
   <p>Loads such as computer power supplies and variable speed drives draw current in pulses, and that current contains harmonics: components at multiples of the supply frequency. Eddy-current losses in transformer windings rise with the square of frequency, so harmonic current heats a transformer far more than the same rms current at 60 Hz would.</p>
   <p>The K-factor puts a number on that. It is calculated from the harmonic spectrum of the load, weighting each harmonic by the square of its order, and a K-rated transformer is built to carry a load of that K-factor at full nameplate current without overheating. A K-1 unit is an ordinary transformer; K-4, K-13 and K-20 are progressively more tolerant. They also have an oversized neutral, because third-order harmonics add in it.</p>
 
+  <h2 id="what-k-measures">What the K-factor measures</h2>
+  <p>Harmonic currents heat a transformer more than their share of the total current suggests, because the eddy-current losses in the windings rise roughly with the square of the frequency. The K-factor puts a number on that extra heating:</p>
+  <div class="formula">K = &Sigma; (I<sub>h</sub>&sup2; &times; h&sup2;) &divide; &Sigma; I<sub>h</sub>&sup2;</div>
+  <p>where h is the harmonic number and I<sub>h</sub> the current at that harmonic. A purely linear load, with no harmonics, has K = 1. The more current a load draws at higher harmonics, the higher its K.</p>
+  <p>A <b>K-rated transformer</b> is one built and tested to carry a load with that K-factor at its full nameplate rating without overheating. K-rated transformers are listed to UL 1561 (dry-type, general purpose) and UL 1562.</p>
+
+  <h2 id="worked-example">Worked example</h2>
+  <p>A load with this harmonic spectrum, each current given as a fraction of the fundamental:</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Harmonic h</th><th scope="col">I<sub>h</sub></th><th scope="col">I<sub>h</sub>&sup2;</th><th scope="col">I<sub>h</sub>&sup2; &times; h&sup2;</th></tr>
+    <tr><td><b>1</b></td><td>1.00</td><td>1.0000</td><td>1.000</td></tr>
+    <tr><td><b>3</b></td><td>0.50</td><td>0.2500</td><td>2.250</td></tr>
+    <tr><td><b>5</b></td><td>0.30</td><td>0.0900</td><td>2.250</td></tr>
+    <tr><td><b>7</b></td><td>0.20</td><td>0.0400</td><td>1.960</td></tr>
+    <tr><td><b>9</b></td><td>0.10</td><td>0.0100</td><td>0.810</td></tr>
+    <tr><td><b>Sum</b></td><td></td><td>1.3900</td><td>8.270</td></tr>
+  </table></div>
+  <p>K = 8.270 &divide; 1.3900 = <b>5.95</b>. The next standard rating is <b>K-9</b>.</p>
+
+  <h2 id="ratings">K-4, K-13 and the other ratings</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Rating</th><th scope="col">Typical load</th></tr>
+    <tr><td><b>K-1</b></td><td>Linear loads: motors without drives, resistance heating, incandescent lighting</td></tr>
+    <tr><td><b>K-4</b></td><td>Mixed commercial loads with some electronic equipment and lighting ballasts or drivers</td></tr>
+    <tr><td><b>K-9</b></td><td>Higher share of electronic load</td></tr>
+    <tr><td><b>K-13</b></td><td>Loads dominated by single-phase switch-mode power supplies: older computer rooms, call centres, schools</td></tr>
+    <tr><td><b>K-20 and above</b></td><td>Heavily nonlinear loads, such as large drive systems or test equipment</td></tr>
+  </table></div>
+  <p>The table is a guide only. The K-factor of an actual installation is best measured with a power quality analyser at the panel. Modern IT power supplies with active power factor correction draw far less harmonic current than the supplies these rules of thumb were written for, so a measured K-factor in a new data hall is often well below 13.</p>
+
+  <h2 id="how-built">How a K-rated transformer differs</h2>
+  <ul>
+    <li><b>Windings</b> built from smaller parallel conductors or foil to limit eddy-current loss.</li>
+    <li><b>Lower core flux density</b>, so the core runs cooler.</li>
+    <li><b>Neutral terminal</b> rated for 200% of phase current, because triplen harmonics add in the neutral.</li>
+    <li>Often an <b>electrostatic shield</b> between windings.</li>
+  </ul>
+  <p>The alternative to a K-rated unit is to derate a standard transformer for the harmonic load, using the method in IEEE C57.110, or to use a harmonic mitigating (phase-shifting) transformer that cancels some harmonics instead of just tolerating them. See <a class="inline" href="/guide-harmonics-ieee-519.html">harmonics and IEEE 519</a>.</p>
+  <p>Do not confuse the UL K-factor with &ldquo;factor K&rdquo; used in European practice (BS 7821, IEC 61378), which is a derating factor for a standard transformer and a different number.</p>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>A K-rated transformer withstands harmonics. It does not remove them from the system.</li>
     <li>The alternative is to derate a standard transformer, which works but gives up capacity.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is a K-factor transformer?</summary><p style="margin-top:10px">A transformer designed and listed to supply loads that draw harmonic current, such as computers and drives, at its full rating without overheating. The K number states how much harmonic heating it can tolerate.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">How do you calculate K-factor?</summary><p style="margin-top:10px">Square each harmonic current, multiply by the square of its harmonic number, add the results, and divide by the sum of the squared currents. A load with no harmonics has K = 1.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is the difference between K-4 and K-13?</summary><p style="margin-top:10px">K-13 is built to tolerate more than three times the harmonic heating of K-4. K-4 suits mixed commercial loads; K-13 was the usual choice for rooms full of computer power supplies.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">Do I need a K-rated transformer?</summary><p style="margin-top:10px">If the load is mostly electronic and its measured K-factor is above about 4, a K-rated or harmonic mitigating transformer, or a standard transformer derated per IEEE C57.110, is the safe choice. Measure before paying for a high K rating.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -138,11 +184,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What K-factor means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What K-factor means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#k-factor">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 29, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#k-factor">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 
