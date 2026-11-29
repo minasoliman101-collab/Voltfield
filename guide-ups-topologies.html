@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPS Topologies: Double Conversion vs. Eco Mode | Voltfield</title>
+<title>UPS Eco Mode vs Double Conversion: UPS Topologies Explained | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/guide-ups-topologies.html">
 <meta property="og:url" content="https://voltfield.org/guide-ups-topologies.html">
-<meta name="description" content="UPS topologies explained: IEC 62040-3 VFI, VI and VFD classes, double conversion vs. eco mode efficiency, line-interactive, transfer tolerance, and rotary UPS.">
+<meta name="description" content="UPS eco mode vs double conversion: how eco mode works, efficiency and transfer time, when it is safe, plus IEC 62040-3 VFI, VI and VFD classes, line-interactive and rotary UPS.">
 <meta name="keywords" content="UPS topologies, double conversion vs eco mode, VFI VI VFD UPS, IEC 62040-3 classification, line interactive vs online UPS, UPS eco mode efficiency, flywheel UPS">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="UPS Topologies: Double Conversion vs. Eco Mode">
-<meta property="og:description" content="The IEC 62040-3 classes, what eco mode saves and what it exposes, and how the other topologies compare.">
+<meta property="og:title" content="UPS Eco Mode vs Double Conversion: UPS Topologies Explained">
+<meta property="og:description" content="UPS eco mode vs double conversion: how eco mode works, efficiency and transfer time, when it is safe, plus IEC 62040-3 VFI, VI and VFD classes, line-interactive and rotary UPS.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-guide-ups-topologies.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-guide-ups-topologies.jpg">
-<meta name="twitter:title" content="UPS Topologies: Double Conversion vs. Eco Mode">
-<meta name="twitter:description" content="The IEC 62040-3 classes, what eco mode saves and what it exposes, and how the other topologies compare.">
+<meta name="twitter:title" content="UPS Eco Mode vs Double Conversion: UPS Topologies Explained">
+<meta name="twitter:description" content="UPS eco mode vs double conversion: how eco mode works, efficiency and transfer time, when it is safe, plus IEC 62040-3 VFI, VI and VFD classes, line-interactive and rotary UPS.">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltfield.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://voltfield.org/guides.html"}, {"@type": "ListItem", "position": 3, "name": "UPS Topologies: Double Conversion vs. Eco Mode", "item": "https://voltfield.org/guide-ups-topologies.html"}]}, {"@type": "Article", "headline": "UPS Topologies Explained: Double Conversion, Eco Mode, Line-Interactive and Standby", "description": "UPS topologies explained: IEC 62040-3 VFI, VI and VFD classes, double conversion vs. eco mode efficiency, line-interactive, transfer tolerance, and rotary UPS.", "image": "https://voltfield.org/social/social-guide-ups-topologies.jpg", "author": {"@type": "Organization", "name": "Voltfield Editorial Team", "url": "https://voltfield.org/methodology.html"}, "publisher": {"@type": "Organization", "name": "Voltfield"}, "datePublished": "2026-09-29T00:00:00-05:00", "dateModified": "2026-09-29T00:00:00-05:00", "url": "https://voltfield.org/guide-ups-topologies.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between VFI, VI and VFD UPS?", "acceptedAnswer": {"@type": "Answer", "text": "They are the IEC 62040-3 classes. VFI (double conversion) output is independent of input voltage and frequency; VI (line-interactive) output regulates voltage but follows input frequency; VFD (standby) output follows the input until the UPS transfers to battery."}}, {"@type": "Question", "name": "What is UPS eco mode?", "acceptedAnswer": {"@type": "Answer", "text": "A mode in which a double-conversion UPS runs the load on its static bypass from the utility, with the inverter on standby, transferring to the inverter within a few milliseconds when the input goes out of tolerance. It raises efficiency to around 99% but exposes the load to utility disturbances until the transfer."}}, {"@type": "Question", "name": "Is double conversion always better?", "acceptedAnswer": {"@type": "Answer", "text": "It gives the most protection, isolating the load from utility voltage and frequency disturbances with no transfer on an outage, but it costs a few percent in losses. Whether that is worth it depends on the load, the utility and the value of the energy."}}, {"@type": "Question", "name": "Can servers ride through a UPS transfer?", "acceptedAnswer": {"@type": "Answer", "text": "Usually. Server power supplies store energy for short interruptions, and the ITIC curve allows a complete loss of voltage for up to 20 ms, longer than a typical transfer. Motors, drives and some controls may be less tolerant."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://voltfield.org/guides.html"},{"@type":"ListItem","position":3,"name":"UPS Topologies: Double Conversion vs. Eco Mode","item":"https://voltfield.org/guide-ups-topologies.html"}]},{"@type":"Article","headline":"UPS Topologies Explained: Double Conversion, Eco Mode, Line-Interactive and Standby","description":"UPS topologies explained: IEC 62040-3 VFI, VI and VFD classes, double conversion vs. eco mode efficiency, line-interactive, transfer tolerance, and rotary UPS.","image":"https://voltfield.org/social/social-guide-ups-topologies.jpg","author":{"@type":"Organization","name":"Voltfield Editorial Team","url":"https://voltfield.org/methodology.html"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-09-29T00:00:00-05:00","dateModified":"2026-11-29T00:00:00-05:00","url":"https://voltfield.org/guide-ups-topologies.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between VFI, VI and VFD UPS?","acceptedAnswer":{"@type":"Answer","text":"They are the IEC 62040-3 classes. VFI (double conversion) output is independent of input voltage and frequency; VI (line-interactive) output regulates voltage but follows input frequency; VFD (standby) output follows the input until the UPS transfers to battery."}},{"@type":"Question","name":"What is UPS eco mode?","acceptedAnswer":{"@type":"Answer","text":"A mode in which a double-conversion UPS runs the load on its static bypass from the utility, with the inverter on standby, transferring to the inverter within a few milliseconds when the input goes out of tolerance. It raises efficiency to around 99% but exposes the load to utility disturbances until the transfer."}},{"@type":"Question","name":"Is double conversion always better?","acceptedAnswer":{"@type":"Answer","text":"It gives the most protection, isolating the load from utility voltage and frequency disturbances with no transfer on an outage, but it costs a few percent in losses. Whether that is worth it depends on the load, the utility and the value of the energy."}},{"@type":"Question","name":"Can servers ride through a UPS transfer?","acceptedAnswer":{"@type":"Answer","text":"Usually. Server power supplies store energy for short interruptions, and the ITIC curve allows a complete loss of voltage for up to 20 ms, longer than a typical transfer. Motors, drives and some controls may be less tolerant."}},{"@type":"Question","name":"How much more efficient is eco mode?","acceptedAnswer":{"@type":"Answer","text":"Typically around 99%, against roughly 94 to 97% for the same unit in double conversion. On 1 MW of IT load a three-point gain is about 30 kW less loss, before the cooling energy saved. The manufacturer’s efficiency curve at your actual load is the number to use."}},{"@type":"Question","name":"How fast does a UPS transfer out of eco mode?","acceptedAnswer":{"@type":"Answer","text":"Within a few milliseconds on most current designs. Whether that is fast enough depends on the load: most IT power supplies ride through a short interruption, but the guarantee comes from the power supply’s hold-up time and the UPS’s detection and transfer time together, so check both."}},{"@type":"Question","name":"Is eco mode safe for a data center?","acceptedAnswer":{"@type":"Answer","text":"Many large operators use it, usually with the UPS set to return to double conversion on any disturbance and with the risk assessed for the site’s utility quality. The trade-off is that while on bypass the load sees utility disturbances until the transfer, and the UPS no longer isolates the load’s harmonics from the upstream system. Some sites run eco mode only when the grid is stable and switch it off during storms or generator testing."}},{"@type":"Question","name":"What is a double-conversion UPS?","acceptedAnswer":{"@type":"Answer","text":"One that converts all incoming AC to DC and back to AC continuously, so the load is always fed from the inverter and isolated from the utility’s voltage and frequency. It is classified VFI (voltage and frequency independent) in IEC 62040-3, and is the standard choice for data centers."}}]}]}
 </script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -111,7 +111,7 @@
       <li>Read the full code, such as VFI-SS-111, and compare efficiency at the light loads data center UPS systems actually run at.</li>
     </ul>
   </section>
-  <details class="pagetoc"><summary>On this page &middot; 9 sections</summary>
+  <details class="pagetoc"><summary>On this page &middot; 10 sections</summary>
     <ol>
       <li><a href="#double-conversion-vfi">Double conversion (VFI)</a></li>
       <li><a href="#eco-mode-high-efficiency-mode">Eco mode (high-efficiency mode)</a></li>
@@ -120,6 +120,7 @@
       <li><a href="#will-the-load-ride-through-a-transfer">Will the load ride through a transfer?</a></li>
       <li><a href="#rotary-and-flywheel-ups">Rotary and flywheel UPS</a></li>
       <li><a href="#modular-or-monolithic">Modular or monolithic</a></li>
+      <li><a href="#quick-answers">Quick answers</a></li>
       <li><a href="#common-mistakes">Common mistakes</a></li>
       <li><a href="#faq">Frequently asked questions</a></li>
     </ol>
@@ -157,6 +158,18 @@
 
   <h2 id="modular-or-monolithic">Modular or monolithic</h2>
   <p>Large UPS systems come either as single large units or as frames of hot-swappable power modules. Modular designs let capacity be added as load grows, keep modules closer to their efficient loading range, and put N+1 redundancy inside one frame. But the frame, its bypass and its controls are still shared, which the <a class="inline" href="guide-n-plus-1-vs-2n-redundancy.html">redundancy guide</a> explains.</p>
+
+  <h2 id="quick-answers">Quick answers</h2>
+  <h3>What is UPS eco mode?</h3>
+  <p>An operating mode of a double-conversion UPS in which the load runs on the <b>static bypass</b>, directly from the utility, while the inverter stands by. When the input goes out of tolerance the UPS transfers the load to the inverter. It is also called high-efficiency mode or economy mode, and in IEC 62040-3 terms the UPS is running as VFD or VI rather than VFI.</p>
+  <h3>How much more efficient is eco mode?</h3>
+  <p>Typically around <b>99%</b>, against roughly 94 to 97% for the same unit in double conversion. On 1 MW of IT load a three-point gain is about 30 kW less loss, before the cooling energy saved. The manufacturer&rsquo;s efficiency curve at your actual load is the number to use.</p>
+  <h3>How fast does a UPS transfer out of eco mode?</h3>
+  <p>Within a few milliseconds on most current designs. Whether that is fast enough depends on the load: most IT power supplies ride through a short interruption, but the guarantee comes from the power supply&rsquo;s hold-up time and the UPS&rsquo;s detection and transfer time together, so check both.</p>
+  <h3>Is eco mode safe for a data center?</h3>
+  <p>Many large operators use it, usually with the UPS set to return to double conversion on any disturbance and with the risk assessed for the site&rsquo;s utility quality. The trade-off is that while on bypass the load sees utility disturbances until the transfer, and the UPS no longer isolates the load&rsquo;s harmonics from the upstream system. Some sites run eco mode only when the grid is stable and switch it off during storms or generator testing.</p>
+  <h3>What is a double-conversion UPS?</h3>
+  <p>One that converts all incoming AC to DC and back to AC continuously, so the load is always fed from the inverter and isolated from the utility&rsquo;s voltage and frequency. It is classified <b>VFI</b> (voltage and frequency independent) in IEC 62040-3, and is the standard choice for data centers.</p>
 
   <h2 id="common-mistakes">Common mistakes</h2>
   <ul>
@@ -227,7 +240,7 @@
     <button type="button" class="sharebtn" id="shareCopyBtn">Copy link</button>
   </div>
   <details class="gf-cite" id="citeThis"><summary>Cite or link to this guide</summary>
-    <p>Free to quote with attribution. Suggested citation: Voltfield Editorial Team, &ldquo;UPS Topologies: Double Conversion vs. Eco Mode,&rdquo; <i>Voltfield</i>, updated September 29, 2026. https://voltfield.org/guide-ups-topologies.html</p>
+    <p>Free to quote with attribution. Suggested citation: Voltfield Editorial Team, &ldquo;UPS Topologies: Double Conversion vs. Eco Mode,&rdquo; <i>Voltfield</i>, updated November 29, 2026. https://voltfield.org/guide-ups-topologies.html</p>
   </details>
   <div class="vf-updates">
     <p class="vfu-h"><b>Get new guides by email</b></p>

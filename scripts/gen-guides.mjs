@@ -283,16 +283,16 @@ const GUIDES = [
   eyebrow: 'Code Requirements',
   crumb: 'NEC 110.26 Working Space',
   h1: 'NEC 110.26: Working Space Around Electrical Equipment',
-  title: 'NEC 110.26 Working Space Explained',
+  title: 'NEC 110.26 Working Space: Clearance Depth, 30 in. Width, 6.5 ft Height',
   headline: 'NEC 110.26: Working Space, Dedicated Space and Entrances',
   dek: 'The clearance rule that gets designed out on paper and discovered on site. Three dimensions, a condition that changes one of them, a dedicated space above the equipment, and an entrance requirement that applies once the gear gets large.',
-  description: 'NEC 110.26 working space explained: depth by condition, the 30-inch width and 6.5-foot height, the dedicated equipment space above a panel, entrance requirements for large equipment, and illumination.',
+  description: 'NEC 110.26 working space: the depth table by voltage and condition, the 30-inch width, the 6.5-foot height, dedicated equipment space, entrances and illumination.',
   ogDesc: 'Depth by condition, width and height, the dedicated space above the panel, and when large gear needs two entrances.',
   keywords: 'NEC 110.26, working space, working clearance, electrical panel clearance, dedicated equipment space, condition 1 2 3, 110.26 entrance, 36 inch clearance panel',
   photo: { src: 'images/parts/dc-lv-switchgear', alt: 'A low-voltage switchgear lineup', caption: 'Low-voltage switchgear (illustration)' },
   takeaways: [
     'Three dimensions: depth in front of the equipment, 30 inches of width, and 6.5 feet of height. Width and height do not change with voltage.',
-    'Depth depends on what is on the opposite side, which the code calls Condition 1, 2 or 3. At 151 to 1000 volts those are 3, 3.5 and 4 feet.',
+    'Depth depends on what is on the opposite side, which the code calls Condition 1, 2 or 3. At 151 to 600 volts those are 3, 3.5 and 4 feet; at 601 to 1000 volts, 3, 4 and 5 feet.',
     'The space above a panel is separately reserved. Piping and ducts not serving the equipment cannot pass through it.',
     'Equipment rated 1200 A or more and over 6 feet wide needs an entrance at each end, unless an exception is satisfied.',
   ],
@@ -308,7 +308,7 @@ const GUIDES = [
     <li><b>Condition 2</b> &mdash; exposed live parts on one side and grounded parts on the other. Concrete, brick and tile walls count as grounded.</li>
     <li><b>Condition 3</b> &mdash; exposed live parts on both sides of the working space, not guarded.</li>
   </ul>
-  <p>For nominal voltage to ground of 151 to 1000 volts those give 3 feet, 3 feet 6 inches and 4 feet respectively. At 0 to 150 volts all three conditions are 3 feet, which is why a residential panel is a straightforward 36 inches regardless of what is opposite it.</p>
+  <p>For nominal voltage to ground of 151 to 600 volts those give 3 feet, 3 feet 6 inches and 4 feet respectively. For 601 to 1000 volts, a row the table has carried since the 2020 edition, they are 3 feet, 4 feet and 5 feet. At 0 to 150 volts all three conditions are 3 feet, which is why a residential panel is a straightforward 36 inches regardless of what is opposite it.</p>
   <p>The practical trap is Condition 2. A panel on a wall facing a concrete wall three feet away looks compliant against the familiar 36-inch figure and is not, because the opposite wall is grounded and the requirement is 42 inches.</p>` },
     { id: 'the-dedicated-equipment-space', h2: 'The dedicated equipment space', html: `
   <p>110.26(E) is a separate requirement and it is routinely confused with working space. Working space is in front of the equipment and is about access. Dedicated space is <i>above and below</i> it and is about keeping other trades out.</p>
@@ -331,7 +331,7 @@ const GUIDES = [
   </ul>` },
   ],
   faqs: [
-    { q: 'How much clearance does NEC 110.26 require in front of a panel?', a: 'Depth depends on the condition. For nominal voltage to ground of 151 to 1000 volts it is 3 feet for Condition 1, 3 feet 6 inches for Condition 2 and 4 feet for Condition 3. At 0 to 150 volts all three conditions are 3 feet. Width is 30 inches or the equipment width, whichever is greater, and height is 6.5 feet or the equipment height.' },
+    { q: 'How much clearance does NEC 110.26 require in front of a panel?', a: 'Depth depends on the condition. For nominal voltage to ground of 151 to 600 volts it is 3 feet for Condition 1, 3 feet 6 inches for Condition 2 and 4 feet for Condition 3; for 601 to 1000 volts, 3, 4 and 5 feet. At 0 to 150 volts all three conditions are 3 feet. Width is 30 inches or the equipment width, whichever is greater, and height is 6.5 feet or the equipment height.' },
     { q: 'What is the difference between Condition 1, 2 and 3?', a: 'Condition 1 has exposed live parts on one side and nothing live or grounded opposite. Condition 2 has exposed live parts on one side and grounded parts opposite, which includes concrete, brick and tile walls. Condition 3 has exposed live parts on both sides of the space. Each step increases the required depth above 150 volts.' },
     { q: 'Can storage be placed in electrical working space?', a: 'No. NEC 110.26(B) requires the working space to be kept clear and states it is not to be used for storage. It applies all the time, not only while the equipment is being serviced, and it is the most commonly cited violation in the section.' },
     { q: 'What is dedicated equipment space?', a: 'A separate requirement in NEC 110.26(E) covering the space above and below the equipment footprint rather than in front of it. Indoors, the space above extends to 6 feet above the equipment or to the structural ceiling, whichever is lower, and piping, ducts and other equipment foreign to the electrical installation cannot be placed in it. Sprinkler protection is permitted.' },
@@ -499,10 +499,10 @@ const GUIDES = [
   eyebrow: 'Data Centers',
   crumb: 'Uptime Institute Tiers',
   h1: 'Uptime Institute Tiers I&ndash;IV: What They Actually Define',
-  title: 'Uptime Institute Tiers Explained',
+  title: 'Uptime Institute Tier Standard: Tier I to IV Topology and Redundancy',
   headline: 'Uptime Institute Tiers I to IV: Topology, Certification and the Numbers That Are Not in the Standard',
   dek: 'Four levels describing what a facility can survive and what it can maintain without going down. The word is a trademark and the classification is an award, which is why most things called Tier III are not, and the availability percentages everyone quotes are not part of the standard at all.',
-  description: 'Uptime Institute Tiers I to IV explained: redundant capacity, concurrent maintainability, fault tolerance, the three certification awards, and why the familiar 99.982 percent availability figures are not in the Tier Standard.',
+  description: 'Uptime Institute Tier Standard: Topology explained: Tiers I to IV, redundant capacity, concurrent maintainability, fault tolerance, Tier III UPS redundancy, and the availability figures.',
   ogDesc: 'What each tier defines, why certification is not the same as a design claim, and where the availability percentages came from.',
   keywords: 'uptime institute tiers, tier 3 data center, tier iii vs tier iv, concurrently maintainable, fault tolerant data center, tier certification, tier standard topology, data center redundancy levels',
   photo: { src: 'images/parts/dc-floor-pdu-rpp', alt: 'A floor power distribution unit and remote power panel', caption: 'Floor PDU and remote power panel (illustration)' },
@@ -582,10 +582,10 @@ const GUIDES = [
   eyebrow: 'Protection',
   crumb: 'ANSI Device Numbers',
   h1: 'ANSI Device Numbers: Reading 50, 51, 87 and the Rest',
-  title: 'ANSI Device Numbers: 50, 51, 52, 86, 87 Explained',
+  title: 'ANSI Device Numbers List: 50, 51, 52a vs 52b, 86, 87',
   headline: 'ANSI Device Numbers: Reading 50, 51, 87 and the Suffix System',
   dek: 'The two-digit codes on every protection one-line are IEEE C37.2 device function numbers. Learning twenty of them, plus how the suffixes work, makes a relay schedule readable &mdash; and explains why 52a and 52b are the two that catch people out.',
-  description: 'ANSI / IEEE C37.2 device numbers in plain terms: 50 and 51 overcurrent, 52 breaker, 86 lockout, 87 differential, suffix letters, and 52a vs 52b contacts.',
+  description: 'ANSI / IEEE C37.2 device numbers list with meanings: 50 and 51 overcurrent, 52 breaker and 52a vs 52b contacts, 86 lockout, 87 differential, 51G, and the suffix letters.',
   ogDesc: 'The common function numbers, how suffixes narrow them, and the 52a / 52b auxiliary contact convention.',
   keywords: 'ANSI device numbers, IEEE C37.2, device function numbers, relay 50 51 87, 52a 52b, 51G, 87T, 86 lockout relay, protection one line symbols',
   photo: { src: 'images/parts/dc-protective-relays', alt: 'Protective relays in a switchgear panel', caption: 'Protective relays (illustration)' },
@@ -1083,10 +1083,10 @@ const GUIDES = [
   eyebrow: 'Protection',
   crumb: 'Interrupting Rating vs. SCCR',
   h1: 'Interrupting Rating vs. SCCR: Two Different Questions',
-  title: 'Interrupting Rating vs. SCCR Explained',
+  title: 'SCCR vs AIC: Interrupting Rating vs. Short-Circuit Current Rating',
   headline: 'Interrupting Rating vs. Short-Circuit Current Rating: Clearing a Fault and Surviving One',
   dek: 'One is a device’s ability to break fault current and stop it. The other is an assembly’s ability to be subjected to that current without becoming a hazard. They are different numbers, set by different code sections, and meeting one says nothing about the other.',
-  description: 'Interrupting rating against short-circuit current rating: what NEC 110.9 and 110.10 each require, why a breaker rating does not establish an assembly rating, how the weakest component sets an SCCR, and where series ratings fit.',
+  description: 'SCCR vs AIC explained: interrupting rating under NEC 110.9, short-circuit current rating under 110.10, why a panelboard SCCR depends on its lowest-rated breaker, and series ratings.',
   ogDesc: 'What 110.9 and 110.10 each require, and why clearing a fault and surviving one are separate ratings.',
   keywords: 'interrupting rating vs SCCR, NEC 110.9, NEC 110.10, AIC rating, short circuit current rating, available fault current, series rated, equipment SCCR',
   photo: { src: 'images/parts/dc-molded-case-breakers-mccb-15-1200a', alt: 'Molded-case circuit breakers', caption: 'Molded-case breakers (illustration)' },

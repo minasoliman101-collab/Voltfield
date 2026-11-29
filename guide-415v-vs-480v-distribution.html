@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>415 V vs 480 V Power: 415/240 V in Data Centers | Voltfield</title>
+<title>415V vs 480V: 415/240V Data Center Power and the 480-to-415V Transformer | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/guide-415v-vs-480v-distribution.html">
 <meta property="og:url" content="https://voltfield.org/guide-415v-vs-480v-distribution.html">
-<meta name="description" content="415 V vs 480 V compared: how 415/240 V feeds servers without a PDU transformer, power per circuit, fault current, neutrals and connectors, with the numbers.">
+<meta name="description" content="415 V vs 480 V compared: what 415Y/240 V is, how a 480-to-415 V transformer feeds servers without a PDU step-down, power per circuit, fault current, neutrals and connectors.">
 <meta name="keywords" content="415V data center, 415V vs 480V, 415/240V distribution, 240V servers, PDU transformer elimination, 208V vs 240V data center, 415V rack power">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="415 V vs. 480 V Data Center Distribution">
-<meta property="og:description" content="What changes when servers get 240 V directly: losses, current per circuit, fault current, neutrals and connectors.">
+<meta property="og:title" content="415V vs 480V: 415/240V Data Center Power and the 480-to-415V Transformer">
+<meta property="og:description" content="415 V vs 480 V compared: what 415Y/240 V is, how a 480-to-415 V transformer feeds servers without a PDU step-down, power per circuit, fault current, neutrals and connectors.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-guide-415v-vs-480v-distribution.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-guide-415v-vs-480v-distribution.jpg">
-<meta name="twitter:title" content="415 V vs. 480 V Data Center Distribution">
-<meta name="twitter:description" content="What changes when servers get 240 V directly: losses, current per circuit, fault current, neutrals and connectors.">
+<meta name="twitter:title" content="415V vs 480V: 415/240V Data Center Power and the 480-to-415V Transformer">
+<meta name="twitter:description" content="415 V vs 480 V compared: what 415Y/240 V is, how a 480-to-415 V transformer feeds servers without a PDU step-down, power per circuit, fault current, neutrals and connectors.">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltfield.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://voltfield.org/guides.html"}, {"@type": "ListItem", "position": 3, "name": "415 V vs. 480 V Data Center Distribution", "item": "https://voltfield.org/guide-415v-vs-480v-distribution.html"}]}, {"@type": "Article", "headline": "415 V vs. 480 V Data Center Distribution: What Changes, What It Saves, What It Costs", "description": "415 V vs. 480 V data center distribution: removing PDU transformers, 240 V to the server, power per circuit, fault current, neutrals and connectors.", "image": "https://voltfield.org/social/social-guide-415v-vs-480v-distribution.jpg", "author": {"@type": "Organization", "name": "Voltfield Editorial Team", "url": "https://voltfield.org/methodology.html"}, "publisher": {"@type": "Organization", "name": "Voltfield"}, "datePublished": "2026-09-29T00:00:00-05:00", "dateModified": "2026-09-29T00:00:00-05:00", "url": "https://voltfield.org/guide-415v-vs-480v-distribution.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do data centers use 415 V?", "acceptedAnswer": {"@type": "Answer", "text": "Distributing at 415Y/240 V lets servers be fed 240 V line-to-neutral directly, which removes the PDU transformer stage used in 480 V designs. That saves its losses and floor space, and delivers roughly twice the power per circuit of 208 V."}}, {"@type": "Question", "name": "What voltage do servers get in a 415 V system?", "acceptedAnswer": {"@type": "Answer", "text": "240 V, connected line-to-neutral, since 415 divided by the square root of three is 240. Most server power supplies accept a range of roughly 200 to 240 V, so the same units work on 208 V and 240 V."}}, {"@type": "Question", "name": "Does 415 V distribution increase fault current?", "acceptedAnswer": {"@type": "Answer", "text": "At the racks, usually yes. The PDU transformers it eliminates also limited fault current downstream of them. Branch breakers, busway plug-ins and rack PDUs need interrupting ratings and SCCRs for the higher value, and arc-flash labels need recalculating."}}, {"@type": "Question", "name": "How much power does a 415 V 30 A circuit deliver?", "acceptedAnswer": {"@type": "Answer", "text": "A three-phase 415 V, 30 A circuit loaded to 80% delivers about 17.3 kVA (√3 × 415 × 24 A). The same breaker at 208 V delivers about 8.6 kVA."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://voltfield.org/guides.html"},{"@type":"ListItem","position":3,"name":"415 V vs. 480 V Data Center Distribution","item":"https://voltfield.org/guide-415v-vs-480v-distribution.html"}]},{"@type":"Article","headline":"415 V vs. 480 V Data Center Distribution: What Changes, What It Saves, What It Costs","description":"415 V vs. 480 V data center distribution: removing PDU transformers, 240 V to the server, power per circuit, fault current, neutrals and connectors.","image":"https://voltfield.org/social/social-guide-415v-vs-480v-distribution.jpg","author":{"@type":"Organization","name":"Voltfield Editorial Team","url":"https://voltfield.org/methodology.html"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-09-29T00:00:00-05:00","dateModified":"2026-11-29T00:00:00-05:00","url":"https://voltfield.org/guide-415v-vs-480v-distribution.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do data centers use 415 V?","acceptedAnswer":{"@type":"Answer","text":"Distributing at 415Y/240 V lets servers be fed 240 V line-to-neutral directly, which removes the PDU transformer stage used in 480 V designs. That saves its losses and floor space, and delivers roughly twice the power per circuit of 208 V."}},{"@type":"Question","name":"What voltage do servers get in a 415 V system?","acceptedAnswer":{"@type":"Answer","text":"240 V, connected line-to-neutral, since 415 divided by the square root of three is 240. Most server power supplies accept a range of roughly 200 to 240 V, so the same units work on 208 V and 240 V."}},{"@type":"Question","name":"Does 415 V distribution increase fault current?","acceptedAnswer":{"@type":"Answer","text":"At the racks, usually yes. The PDU transformers it eliminates also limited fault current downstream of them. Branch breakers, busway plug-ins and rack PDUs need interrupting ratings and SCCRs for the higher value, and arc-flash labels need recalculating."}},{"@type":"Question","name":"How much power does a 415 V 30 A circuit deliver?","acceptedAnswer":{"@type":"Answer","text":"A three-phase 415 V, 30 A circuit loaded to 80% delivers about 17.3 kVA (√3 × 415 × 24 A). The same breaker at 208 V delivers about 8.6 kVA."}},{"@type":"Question","name":"What is 415 V power?","acceptedAnswer":{"@type":"Answer","text":"A three-phase, four-wire wye system at 415 V line-to-line and 240 V line-to-neutral (415 ÷ √3 = 240). Each server power supply connects line-to-neutral at 240 V, which is inside the range IT power supplies accept, so no further step-down transformer is needed at the rack."}},{"@type":"Question","name":"How do you get 415 V from 480 V?","acceptedAnswer":{"@type":"Answer","text":"With a transformer: 480 V delta primary to 415Y/240 V secondary. It can be one larger unit feeding a 415 V distribution system, or built into the power distribution unit. On new campuses the medium-voltage transformer can also be wound for 415Y/240 V directly, which removes the 480 V stage altogether."}},{"@type":"Question","name":"What is the difference between 400 V, 415 V and 480 V?","acceptedAnswer":{"@type":"Answer","text":"400/230 V is the standard nominal voltage across most of the world under IEC 60038. 415/240 V is the North American data center choice that gives 240 V to the server, close to the 230 V the same power supplies see elsewhere. 480/277 V is the standard North American commercial and industrial distribution voltage."}},{"@type":"Question","name":"Why do data centers use 415 V instead of 480 V?","acceptedAnswer":{"@type":"Answer","text":"To deliver power to the rack at a voltage the servers can use directly. That removes the PDU transformer and its losses, and a 415 V three-phase circuit carries about twice the power of a 208 V circuit of the same amperage. The trade-offs are higher fault current at the rack and the need for equipment listed for 415 V."}}]}]}
 </script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -111,12 +111,13 @@
       <li>Without PDU transformers, fault current at the rack rises: re-check breaker interrupting ratings and SCCR.</li>
     </ul>
   </section>
-  <details class="pagetoc"><summary>On this page &middot; 6 sections</summary>
+  <details class="pagetoc"><summary>On this page &middot; 7 sections</summary>
     <ol>
       <li><a href="#what-changes">What changes</a></li>
       <li><a href="#what-it-saves">What it saves</a></li>
       <li><a href="#what-it-costs">What it costs</a></li>
       <li><a href="#which-to-choose">Which to choose</a></li>
+      <li><a href="#quick-answers">Quick answers</a></li>
       <li><a href="#common-mistakes">Common mistakes</a></li>
       <li><a href="#faq">Frequently asked questions</a></li>
     </ol>
@@ -174,6 +175,16 @@
     <li><b>480 V with PDUs suits</b> facilities with a mix of 120 V and 208 V equipment, existing 208 V infrastructure, or tenants who expect standard North American receptacles.</li>
     <li><b>Some designs go further,</b> feeding 480Y/277 V to power shelves in the rack. That removes the step-down entirely, but it needs IT equipment built for 277 V input.</li>
   </ul>
+
+  <h2 id="quick-answers">Quick answers</h2>
+  <h3>What is 415 V power?</h3>
+  <p>A three-phase, four-wire wye system at <b>415 V line-to-line and 240 V line-to-neutral</b> (415 &divide; &radic;3 = 240). Each server power supply connects line-to-neutral at 240 V, which is inside the range IT power supplies accept, so no further step-down transformer is needed at the rack.</p>
+  <h3>How do you get 415 V from 480 V?</h3>
+  <p>With a transformer: <b>480 V delta primary to 415Y/240 V secondary</b>. It can be one larger unit feeding a 415 V distribution system, or built into the power distribution unit. On new campuses the medium-voltage transformer can also be wound for 415Y/240 V directly, which removes the 480 V stage altogether.</p>
+  <h3>What is the difference between 400 V, 415 V and 480 V?</h3>
+  <p><b>400/230 V</b> is the standard nominal voltage across most of the world under IEC 60038. <b>415/240 V</b> is the North American data center choice that gives 240 V to the server, close to the 230 V the same power supplies see elsewhere. <b>480/277 V</b> is the standard North American commercial and industrial distribution voltage.</p>
+  <h3>Why do data centers use 415 V instead of 480 V?</h3>
+  <p>To deliver power to the rack at a voltage the servers can use directly. That removes the PDU transformer and its losses, and a 415 V three-phase circuit carries about twice the power of a 208 V circuit of the same amperage. The trade-offs are higher fault current at the rack and the need for equipment listed for 415 V.</p>
 
   <h2 id="common-mistakes">Common mistakes</h2>
   <ul>
@@ -245,7 +256,7 @@
     <button type="button" class="sharebtn" id="shareCopyBtn">Copy link</button>
   </div>
   <details class="gf-cite" id="citeThis"><summary>Cite or link to this guide</summary>
-    <p>Free to quote with attribution. Suggested citation: Voltfield Editorial Team, &ldquo;415 V vs. 480 V Data Center Distribution,&rdquo; <i>Voltfield</i>, updated September 29, 2026. https://voltfield.org/guide-415v-vs-480v-distribution.html</p>
+    <p>Free to quote with attribution. Suggested citation: Voltfield Editorial Team, &ldquo;415 V vs. 480 V Data Center Distribution,&rdquo; <i>Voltfield</i>, updated November 29, 2026. https://voltfield.org/guide-415v-vs-480v-distribution.html</p>
   </details>
   <div class="vf-updates">
     <p class="vfu-h"><b>Get new guides by email</b></p>
