@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How Our Reference Data Works | Voltfield</title>
+<title>How Voltfield Content Is Made: Sources, Calculations and Limits | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/methodology.html">
 <meta property="og:url" content="https://voltfield.org/methodology.html">
-<meta name="description" content="How Voltfield's reference data is compiled, what is modeled versus operator-reported, and why nothing here is a binding quote. Written plainly.">
+<meta name="description" content="Where the numbers on Voltfield come from: how the calculators, charts, guides, drawings and templates are made, what they can and cannot be used for, and how corrections work.">
 <meta name="keywords" content="voltfield methodology, how lead time index works, indicative pricing data, engineering reference data">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="How Voltfield's Reference Data Works">
-<meta property="og:description" content="What's modeled for demonstration, what's crowdsourced, and why nothing on the site is a binding quote.">
+<meta property="og:title" content="How Voltfield Content Is Made: Sources, Calculations and Limits">
+<meta property="og:description" content="Where the numbers on Voltfield come from: how the calculators, charts, guides, drawings and templates are made, what they can and cannot be used for, and how corrections work.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-methodology.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
    {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
    {"@type":"ListItem","position":2,"name":"Methodology","item":"https://voltfield.org/methodology.html"}
  ]},
- {"@type":"Article","dateModified":"2026-09-30","headline":"How Voltfield's Reference Data Works","description":"How Voltfield compiles its lead-time and pricing reference data: what's modeled for demonstration, what's crowdsourced, and why nothing on the site is a binding quote.","image":"https://voltfield.org/social/social-methodology.jpg","author":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-08-04T00:00:00-05:00","url":"https://voltfield.org/methodology.html"}
+ {"@type":"Article","dateModified":"2026-11-30","headline":"How Voltfield Content Is Made: Sources, Calculations and Limits","description":"Where the numbers on Voltfield come from: how the calculators, charts, guides, drawings and templates are made, what they can and cannot be used for, and how corrections work.","image":"https://voltfield.org/social/social-methodology.jpg","author":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-08-04T00:00:00-05:00","url":"https://voltfield.org/methodology.html"}
 ]}
 </script>
 <link rel="manifest" href="manifest.json">
@@ -95,45 +95,58 @@
   <div class="artban-in">
     <nav aria-label="Breadcrumb" class="crumbnav" style="font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:12px"><a href="/" style="color:var(--slate);text-decoration:none">Home</a> / <span style="color:var(--ink)">Methodology</span></nav>
     <div class="eyebrow">How Voltfield Works</div>
-    <h1>How the reference data works</h1>
-    <p class="dek">What's modeled for demonstration, what's crowdsourced, and why nothing on this site is a binding quote. Written plainly because a data/reference site is only as useful as it is honest about its own limits.</p>
+    <h1>How the content on this site is made</h1>
+    <p class="dek">Where the numbers come from, what each kind of page can and cannot be used for, and how to tell us when something is wrong.</p>
   </div>
 </section>
 <div class="artwrap">
   <div class="sharebar" id="shareBar">
     <span class="sharebar-lbl">Share this page:</span>
-    <button type="button" class="sharebtn" id="shareNativeBtn" style="display:none">Share &rarr;</button>
+    <button type="button" class="sharebtn" id="shareNativeBtn">Share &rarr;</button>
     <a class="sharebtn" id="shareLinkedIn" target="_blank" rel="noopener">LinkedIn</a>
     <a class="sharebtn" id="shareTwitter" target="_blank" rel="noopener">X</a>
     <a class="sharebtn" id="shareEmail">Email</a>
     <button type="button" class="sharebtn" id="shareCopyBtn">Copy link</button>
   </div>
 
-  <h2>What this data is — and isn't</h2>
-  <p>Every price and lead time shown on Voltfield is <b>indicative market reference data</b>, not a live feed from any distributor or mill and not a binding quote. It's meant to give buyers and engineers a realistic starting point for budgeting and planning — the number you'd actually get from a real sourcing conversation will vary by quantity, timing, specification, and who ends up fulfilling the order.</p>
+  <div class="callout"><b>The short version.</b> Every number Voltfield publishes is either worked out from a formula shown on the same page or taken from a published standard, and the page says which. Nothing here is a design you can build from without a qualified engineer, and nothing here is a price, a lead time or a quote.</div>
 
-  <div class="callout"><b>The short version:</b> nothing on Voltfield is a price you can transact against. It's a reference point for planning, and the Lead-Time Index and catalog both say so directly wherever a number appears.</div>
+  <h2>Calculators and formulas</h2>
+  <p>Each <a class="inline" href="engineering-calculators.html">calculator</a> states the formula it uses, defines every variable, and works an example you can check by hand. Constants that carry an assumption say what it is: K = 12.9 for copper conductors, 1.08 for standard air at sea level, 500 for plain water. The tables of common values on the calculator pages are produced by the same formulas and constants as the calculator, and where a table needs data, such as conductor ampacity or conduit areas, it reads the data the calculator itself uses, so the two cannot disagree.</p>
+  <p>The calculators are for checking a number, early sizing and learning the method. They simplify on purpose. The voltage drop calculator, for example, uses conductor resistance and ignores reactance, and says so on the page. Final sizing belongs in a design by a qualified engineer, to the code edition adopted where the work is done.</p>
 
-  <h2>How the technical guides are written</h2>
-  <p>The guides, glossary, and calculators are written and maintained by <b>Voltfield's editorial team</b>, working from publicly published standards (IEEE/ANSI C57, NFPA 70E/855, NEC, API 5CT/6A/7K/16A) and OEM technical documentation, and kept consistent with the sourcing and lead-time data described below. They're written for an engineering or facilities audience deciding what to spec, compare, or ask a manufacturer about — not as a substitute for a licensed engineer's stamped calculation, and every guide and calculator says so wherever it applies. Found something wrong or out of date? <a class="inline" href="mailto:Help@voltfield.org">Tell us</a> and we'll fix it.</p>
+  <h2>Reference charts</h2>
+  <p>The <a class="inline" href="reference-charts.html">reference charts</a> are computed from the formula printed on each one. Two are different: the wire ampacity chart and the motor full-load current chart carry values from NEC tables, and each says so and asks you to check it against the adopted code edition.</p>
 
-  <h2>Distribution channels</h2>
-  <p>The <a class="inline" href="voltfield-suppliers.html">All Suppliers</a> directory lists both real, named distributors (Grainger, Uline, Graybar, MSC Industrial) whose publicly published product ranges inform catalog scope and indicative pricing, and a set of <b>supplier archetypes</b> — a regional transformer manufacturer, an OCTG mill, a recert shop — which describe a class of supplier rather than a named firm, so the lead-time posture and supply constraints typical of that class can be documented without inventing a company to attach them to. Earlier versions gave these archetypes invented names and addresses; they now say what they are, and only the named companies appear in the page's structured data. OEM brand listings (transformer, inverter, and switchgear manufacturers among them) identify product lines Voltfield tracks and cross-references as an <a class="inline" href="about.html">independent reference</a>; Voltfield is not affiliated with, sponsored by, or endorsed by any manufacturer it references.</p>
+  <h2>Guides, glossary and sector references</h2>
+  <p>The guides, glossary entries and equipment references are written and maintained by the Voltfield editorial team from published standards, among them the NEC, NFPA 70E and 855, IEEE C37 and C57, UL 489, 1741 and 9540A, and IEC 60947 and 62040, and from manufacturers&rsquo; technical documentation. Every guide ends with a <b>Scope &amp; sources</b> section that lists what it is based on and what it is not, and shows when it was published and last updated.</p>
+  <p>Code requirements are summarized, not reproduced. The published text governs, editions change, and the jurisdiction decides which edition applies. Figures such as typical efficiencies, capacity factors or impedances are given as typical ranges for orientation, not as data for a particular machine.</p>
 
-  <h2>What Voltfield does, and what it does not do</h2>
-  <p>Nothing on Voltfield is for sale, and nothing here completes a purchase. There is no cart, no checkout, and no payment is ever collected. The spec library, the lead-time index and the calculators exist so you can arrive at a defensible specification — you then take that to the distributor, mill or OEM who actually supplies it. The <a class="inline" href="specification-checklist.html">specification checklist</a> has copy-paste templates for exactly that conversation.</p>
+  <h2>Drawings and templates</h2>
+  <p>The single-line diagrams in the <a class="inline" href="drawings.html">drawings library</a> are typical arrangements drawn for learning. They carry no ratings on purpose, because a drawing with plausible numbers on it gets copied into real work. The <a class="inline" href="templates.html">procurement and logistics templates</a> are general layouts, not legal advice, and their examples use placeholder company names and round numbers.</p>
 
-  <h2>Why be this explicit about it</h2>
-  <p>This reference's whole value is that the numbers are useful for planning even though they are not final. That only works if the gap between "indicative" and "confirmed" is stated plainly instead of buried in fine print — so this page exists to say it once, clearly, in one place, rather than leaving it scattered across disclaimers.</p>
+  <h2>What Voltfield does not publish</h2>
+  <ul>
+    <li><b>Prices, lead times or quotes.</b> The site stopped publishing equipment prices and lead times in November 2026.</li>
+    <li><b>Vendor ratings or recommendations.</b> Voltfield does not rank, rate or endorse manufacturers or suppliers, and is not affiliated with any company it mentions.</li>
+    <li><b>Anything for sale.</b> There is no catalog, cart or checkout, and Voltfield is not a route to buying anything.</li>
+  </ul>
+
+  <h2>Illustrations</h2>
+  <p>Product images on the guides and equipment pages are illustrations made to show a type of equipment. They do not show a particular manufacturer&rsquo;s product, and each one is captioned as an illustration.</p>
+
+  <h2>Corrections and updates</h2>
+  <p>Found a mistake? <a class="inline" href="mailto:Help@voltfield.org">Tell us</a> and we will fix it. Changes that matter are logged with their date on <a class="inline" href="whats-new.html">What&rsquo;s new</a>, including corrections: in November 2026, for example, the NEC 110.26 guide was corrected to give the 601 to 1000 V working-space depths separately, and the transformer sizing calculator was corrected to round three-phase loads to three-phase ratings only.</p>
 </div>
-<div class="ctaband">
+<section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>See the data itself</h3>
-      <p>The Lead-Time Index shows current figures by sector, with the same caveats described here attached to every number.</p>
+      <h3>Spotted something wrong?</h3>
+      <p>Corrections are the most useful thing a reader can send. Tell us what you found and where.</p>
     </div>
+    <a class="ctabtn" href="/contact.html">Contact Voltfield &rsaquo;</a>
   </div>
-</div>
+</section>
 <div class="ad-unit" data-ad="footer"></div>
 </main>
 <footer>
