@@ -16,7 +16,12 @@
     {n:'400 kcmil',cm:400000},{n:'500 kcmil',cm:500000},{n:'600 kcmil',cm:600000},{n:'750 kcmil',cm:750000},
     {n:'1000 kcmil',cm:1000000}
   ];
-  const STD_KVA=[15,25,37.5,50,75,100,112.5,150,167,225,300,500,750,1000,1500,2000,2500,3000,3750,5000,7500,10000];
+  /* Standard transformer kVA ratings, by phase (Nov 2026). One mixed list used to
+     serve both, so a three-phase load could be "sized" to 167 or 37.5 kVA, which
+     are single-phase ratings only. */
+  const STD_KVA_3=[15,30,45,75,112.5,150,225,300,500,750,1000,1500,2000,2500,3000,3750,5000,7500,10000];
+  const STD_KVA_1=[10,15,25,37.5,50,75,100,167,250,333,500];
+  function stdKva(phase){return String(phase)==='1'?STD_KVA_1:STD_KVA_3;}
   const vdSel=document.getElementById('vdSize');
   if(vdSel) vdSel.innerHTML=AWG.map((a,i)=>'<option value="'+i+'"'+(a.n==='4/0 AWG'?' selected':'')+'>'+a.n+'</option>').join('');
 
@@ -95,8 +100,8 @@
     const phase=document.getElementById('xfPhase').value;
     if(!(kw>0)||!(pf>0&&pf<=1)||!(V>0)){r.textContent='Enter load, power factor (0-1), and voltage.';r.className='est-result show';return;}
     const kvaReq=kw/pf;
-    const std=STD_KVA.find(s=>s>=kvaReq);
-    if(std===undefined){r.innerHTML='Required: <b>'+fmt(kvaReq)+' kVA</b>, above the largest standard rating in this table ('+fmt(STD_KVA[STD_KVA.length-1],0)+' kVA). Split the load or size a substation transformer with the manufacturer.';r.className='est-result show warn';return;}
+    const LIST=stdKva(phase), std=LIST.find(s=>s>=kvaReq);
+    if(std===undefined){r.innerHTML='Required: <b>'+fmt(kvaReq)+' kVA</b>, above the largest standard '+(phase==='1'?'single':'three')+'-phase rating in this table ('+fmt(LIST[LIST.length-1],0)+' kVA). Split the load or size a substation transformer with the manufacturer.';r.className='est-result show warn';return;}
     const fla=phase==='3'?(std*1000)/(1.732*V):(std*1000)/V;
     r.innerHTML='Required: <b>'+fmt(kvaReq)+' kVA</b> &rarr; nearest standard size: <b>'+fmt(std,1)+' kVA</b>. Estimated secondary FLA at that rating: <b>'+fmt(fla)+' A</b>.';
     r.className='est-result show';
@@ -1445,7 +1450,7 @@
         if(!(I>0&&V>0))return [];const k=(ph==='3'?R3:1)*V*I/1000;
         return [['Convert '+fmt(k,1)+' kVA to kW','kva-to-kw',{ptKva:r2(k),ptPf:0.9}],['Size the wire for '+amps(I),'wire-size',{wsLoad:r2(I)}]];},
       xfCalc:function(v,s){const ph=s('xfPhase'),kw=v('xfKw'),pf=v('xfPf'),V=v('xfV');
-        if(!(kw>0&&pf>0&&V>0))return [];const std=STD_KVA.find(function(k){return k>=kw/pf-1e-9;});
+        if(!(kw>0&&pf>0&&V>0))return [];const std=stdKva(ph).find(function(k){return k>=kw/pf-1e-9;});
         if(!std)return [];
         const out=[['Full-load amps of a '+std+' kVA unit','kva-to-amps',{kva2aPhase:ph,kva2aKva:std,kva2aV:V}]];
         if(ph==='3')out.push(['Fault current it can deliver','fault-current',{faultKva:std,faultV:V}]);

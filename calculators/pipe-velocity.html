@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pipe Velocity Calculator (GPM to ft/s) | Voltfield</title>
+<title>Pipe Velocity Calculator: GPM to Feet per Second | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/pipe-velocity.html">
-<meta name="description" content="Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.">
+<meta name="description" content="Pipe velocity calculator: v (ft/s) = 0.4085 × GPM ÷ d². Free calculator and a table of flow capacity by Schedule 40 pipe size at 4 and 8 ft/s.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Pipe Velocity Calculator">
-<meta property="og:description" content="Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.">
+<meta property="og:title" content="Pipe Velocity Calculator: GPM to Feet per Second">
+<meta property="og:description" content="Pipe velocity calculator: v (ft/s) = 0.4085 × GPM ÷ d². Free calculator and a table of flow capacity by Schedule 40 pipe size at 4 and 8 ft/s.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/pipe-velocity.html">
 <meta property="og:image" content="https://voltfield.org/social/social-pipe-velocity.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-pipe-velocity.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Pipe Velocity Calculator","item":"https://voltfield.org/calculators/pipe-velocity.html"}
- ]},
- {"@type":"WebPage","name":"Pipe Velocity Calculator","description":"Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.","url":"https://voltfield.org/calculators/pipe-velocity.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Pipe Velocity Calculator","description":"Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.","url":"https://voltfield.org/calculators/pipe-velocity.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Pipe Velocity calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Water velocity in feet per second is 0.4085 times the flow in GPM, divided by the square of the pipe's inside diameter in inches. Because diameter is squared, one pipe size makes a large difference: the same 240 GPM runs at 6.0 ft/s in 4 inch pipe and 10.4 ft/s in 3 inch. Velocity is the quick test of whether a pipe is the right size. Too fast, and the pipe is noisy, erodes at elbows and tees, and loses a great deal of pressure. Too slow, and air and dirt drop out of the flow instead of being carried to where they can be removed."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"Velocity alone does not give pressure drop, which also depends on pipe roughness, fluid viscosity and every fitting in the run. The limits quoted are design conventions for closed hydronic systems and are not requirements; domestic water, condenser water and process piping follow their own. The inside diameter changes with schedule and material, so the same nominal size gives different velocities in steel, copper and plastic."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pipe Velocity Calculator",
+     "item": "https://voltfield.org/calculators/pipe-velocity.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Pipe Velocity Calculator",
+   "description": "Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.",
+   "url": "https://voltfield.org/calculators/pipe-velocity.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Pipe Velocity Calculator",
+   "description": "Calculate water velocity in a pipe from flow in GPM and inside diameter, with a check against common hydronic design limits. Free, no signup.",
+   "url": "https://voltfield.org/calculators/pipe-velocity.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Pipe Velocity calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Water velocity in feet per second is 0.4085 times the flow in GPM, divided by the square of the pipe's inside diameter in inches. Because diameter is squared, one pipe size makes a large difference: the same 240 GPM runs at 6.0 ft/s in 4 inch pipe and 10.4 ft/s in 3 inch. Velocity is the quick test of whether a pipe is the right size. Too fast, and the pipe is noisy, erodes at elbows and tees, and loses a great deal of pressure. Too slow, and air and dirt drop out of the flow instead of being carried to where they can be removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Velocity alone does not give pressure drop, which also depends on pipe roughness, fluid viscosity and every fitting in the run. The limits quoted are design conventions for closed hydronic systems and are not requirements; domestic water, condenser water and process piping follow their own. The inside diameter changes with schedule and material, so the same nominal size gives different velocities in steel, copper and plastic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate velocity in a pipe from GPM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "v = 0.4085 × GPM ÷ d², with v in feet per second and d the inside diameter in inches. The 0.4085 converts gallons per minute and square inches to feet per second."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good velocity for chilled water piping?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Commonly 4 to 8 ft/s in mains and lower in small pipe, staying under about 10 ft/s to limit noise and erosion and above about 2 ft/s so air is carried along."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -131,6 +220,20 @@
   <p>Velocity is the quick test of whether a pipe is the right size. Too fast, and the pipe is noisy, erodes at elbows and tees, and loses a great deal of pressure. Too slow, and air and dirt drop out of the flow instead of being carried to where they can be removed.</p>
   </div>
 
+  <h2 id="table">Flow by pipe size</h2>
+  <p>Flow at common design velocities in Schedule 40 steel pipe, from the same formula. Inside diameters are the standard Schedule 40 values.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">GPM at a given velocity, Schedule 40</caption>
+    <tr><th scope="col">Pipe</th><th scope="col">Inside dia. (in)</th><th scope="col">4 ft/s</th><th scope="col">8 ft/s</th><th scope="col">10 ft/s</th></tr>
+    <tr><td><b>1"</b></td><td>1.049</td><td>11</td><td>22</td><td>27</td></tr>
+    <tr><td><b>2"</b></td><td>2.067</td><td>42</td><td>84</td><td>105</td></tr>
+    <tr><td><b>3"</b></td><td>3.068</td><td>92</td><td>184</td><td>230</td></tr>
+    <tr><td><b>4"</b></td><td>4.026</td><td>159</td><td>317</td><td>397</td></tr>
+    <tr><td><b>6"</b></td><td>6.065</td><td>360</td><td>720</td><td>900</td></tr>
+    <tr><td><b>8"</b></td><td>7.981</td><td>624</td><td>1,247</td><td>1,559</td></tr>
+    <tr><td><b>10"</b></td><td>10.02</td><td>983</td><td>1,966</td><td>2,458</td></tr>
+    <tr><td><b>12"</b></td><td>11.938</td><td>1,396</td><td>2,791</td><td>3,489</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
   <div data-u="us">
     <div class="formula">v = 0.4085 &times; GPM / d&sup2;</div>
@@ -176,6 +279,16 @@
   <p>Entering the nominal pipe size as the diameter. Using Schedule 40 dimensions for Schedule 80 or for copper tube. Judging a pipe on velocity and never checking the pressure drop. Sizing every pipe to the same velocity regardless of diameter, which makes small pipes noisy and large ones needlessly big.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate velocity in a pipe from GPM?</summary>
+    <p style="margin-top:10px">v = 0.4085 &times; GPM &divide; d&sup2;, with v in feet per second and d the inside diameter in inches. The 0.4085 converts gallons per minute and square inches to feet per second.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is a good velocity for chilled water piping?</summary>
+    <p style="margin-top:10px">Commonly 4 to 8 ft/s in mains and lower in small pipe, staying under about 10 ft/s to limit noise and erosion and above about 2 ft/s so air is carried along.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

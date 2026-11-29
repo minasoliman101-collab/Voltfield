@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cable Ampacity &amp; Conduit Fill Calculator | Voltfield</title>
+<title>Wire Ampacity Calculator and Conduit Fill (NEC 310.16) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/ampacity.html">
 <meta property="og:url" content="https://voltfield.org/calculators/ampacity.html">
-<meta name="description" content="Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.">
+<meta name="description" content="Look up conductor ampacity by size, material and temperature rating from NEC 310.16, and check conduit fill. Free ampacity calculator with the small-conductor limits explained.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Cable Ampacity &amp; Conduit Fill Calculator">
-<meta property="og:description" content="Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.">
+<meta property="og:title" content="Wire Ampacity Calculator and Conduit Fill (NEC 310.16)">
+<meta property="og:description" content="Look up conductor ampacity by size, material and temperature rating from NEC 310.16, and check conduit fill. Free ampacity calculator with the small-conductor limits explained.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Cable Ampacity & Conduit Fill Calculator","item":"https://voltfield.org/calculators/ampacity.html"}
- ]},
- {"@type":"WebPage","name":"Cable Ampacity & Conduit Fill Calculator","description":"Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.","url":"https://voltfield.org/calculators/ampacity.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Cable Ampacity & Conduit Fill Calculator","description":"Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.","url":"https://voltfield.org/calculators/ampacity.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Cable Ampacity & Conduit Fill calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Ampacity is the current a conductor can carry continuously without exceeding its insulation temperature rating. The table value is where the calculation starts, not where it ends: the published figure assumes no more than three current-carrying conductors in a raceway at 30°C ambient, and both of those assumptions fail routinely in real installations. Conduit fill is the companion check — too many conductors in a raceway makes them impossible to pull without damage and traps the heat that ampacity derating exists to manage."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The lookup gives the base table value before any correction. Real ampacity is the table value multiplied by both the ambient correction factor and the conductor-count adjustment factor, and either can be substantial. Terminal temperature ratings under 110.14(C) may limit the answer further regardless of the conductor's own rating."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cable Ampacity & Conduit Fill Calculator",
+     "item": "https://voltfield.org/calculators/ampacity.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Cable Ampacity & Conduit Fill Calculator",
+   "description": "Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.",
+   "url": "https://voltfield.org/calculators/ampacity.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Cable Ampacity & Conduit Fill Calculator",
+   "description": "Look up NEC Table 310.16 conductor ampacity and check conduit fill against the 40% limit for three or more conductors. Free, no signup.",
+   "url": "https://voltfield.org/calculators/ampacity.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Cable Ampacity & Conduit Fill calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ampacity is the current a conductor can carry continuously without exceeding its insulation temperature rating. The table value is where the calculation starts, not where it ends: the published figure assumes no more than three current-carrying conductors in a raceway at 30°C ambient, and both of those assumptions fail routinely in real installations. Conduit fill is the companion check — too many conductors in a raceway makes them impossible to pull without damage and traps the heat that ampacity derating exists to manage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The lookup gives the base table value before any correction. Real ampacity is the table value multiplied by both the ambient correction factor and the conductor-count adjustment factor, and either can be substantial. Terminal temperature ratings under 110.14(C) may limit the answer further regardless of the conductor's own rating."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the ampacity of 4/0 copper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "230 A at 75°C and 260 A at 90°C, under NEC 310.16 base conditions. Aluminum 4/0 is 180 A at 75°C."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the ampacity of 12 AWG wire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The table gives 25 A at 75°C, but NEC 240.4(D) limits the overcurrent device on 12 AWG copper to 20 A, so 20 A is the working figure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which temperature column do I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The lowest temperature rating of anything in the circuit: the conductor insulation and both terminations. Most equipment is rated 75°C; the 90°C column is for derating calculations, as a starting value."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -154,6 +251,20 @@
   <p>Using the 90&deg;C column when the terminations are only rated 75&deg;C — the termination governs. Counting the neutral as non-current-carrying on a circuit feeding non-linear load, where it carries harmonic current. Checking fill and forgetting the derating that the same conductor count triggers.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the ampacity of 4/0 copper?</summary>
+    <p style="margin-top:10px"><b>230 A</b> at 75&deg;C and 260 A at 90&deg;C, under NEC 310.16 base conditions. Aluminum 4/0 is 180 A at 75&deg;C.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the ampacity of 12 AWG wire?</summary>
+    <p style="margin-top:10px">The table gives 25 A at 75&deg;C, but NEC 240.4(D) limits the overcurrent device on 12 AWG copper to <b>20 A</b>, so 20 A is the working figure.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Which temperature column do I use?</summary>
+    <p style="margin-top:10px">The lowest temperature rating of anything in the circuit: the conductor insulation and both terminations. Most equipment is rated 75&deg;C; the 90&deg;C column is for derating calculations, as a starting value.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

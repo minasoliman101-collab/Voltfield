@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PUE Calculator (Power Usage Effectiveness) | Voltfield</title>
+<title>PUE Calculator: Power Usage Effectiveness for Data Centers | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/pue.html">
-<meta name="description" content="Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.">
+<meta name="description" content="PUE calculator: total facility power ÷ IT power, with DCiE and the yearly cost of the overhead. What PUE means, a table of overhead by PUE, and what a good PUE is.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="PUE Calculator">
-<meta property="og:description" content="Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.">
+<meta property="og:title" content="PUE Calculator: Power Usage Effectiveness for Data Centers">
+<meta property="og:description" content="PUE calculator: total facility power ÷ IT power, with DCiE and the yearly cost of the overhead. What PUE means, a table of overhead by PUE, and what a good PUE is.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/pue.html">
 <meta property="og:image" content="https://voltfield.org/social/social-pue.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-pue.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"PUE Calculator","item":"https://voltfield.org/calculators/pue.html"}
- ]},
- {"@type":"WebPage","name":"PUE Calculator","description":"Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.","url":"https://voltfield.org/calculators/pue.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"PUE Calculator","description":"Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.","url":"https://voltfield.org/calculators/pue.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the PUE calculation account for?","acceptedAnswer":{"@type":"Answer","text":"PUE is total facility power divided by IT equipment power. A PUE of 1.5 means that for every kilowatt delivered to servers, storage and network equipment, another half kilowatt goes to cooling, power conversion losses, lighting and everything else in the building. A PUE of 1.0 would mean no overhead at all, which no real facility reaches. The number is only as good as the two measurements behind it. Both have to cover the same period, the total has to be taken at the utility meter or its equivalent, and the IT figure should be taken as close to the equipment as the metering allows."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"A snapshot PUE moves with the weather and with IT load, so a single reading can be well away from the annual figure. PUE also says nothing about how efficiently the IT equipment uses the power it receives, and it can improve simply because IT load went up while overhead stayed the same. It does not account for water use or for the carbon intensity of the supply."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "PUE Calculator",
+     "item": "https://voltfield.org/calculators/pue.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "PUE Calculator",
+   "description": "Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.",
+   "url": "https://voltfield.org/calculators/pue.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "PUE Calculator",
+   "description": "Calculate data center PUE and DCiE from total facility power and IT power, with the overhead in kW and what it costs over a year. Free, no signup.",
+   "url": "https://voltfield.org/calculators/pue.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the PUE calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PUE is total facility power divided by IT equipment power. A PUE of 1.5 means that for every kilowatt delivered to servers, storage and network equipment, another half kilowatt goes to cooling, power conversion losses, lighting and everything else in the building. A PUE of 1.0 would mean no overhead at all, which no real facility reaches. The number is only as good as the two measurements behind it. Both have to cover the same period, the total has to be taken at the utility meter or its equivalent, and the IT figure should be taken as close to the equipment as the metering allows."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A snapshot PUE moves with the weather and with IT load, so a single reading can be well away from the annual figure. PUE also says nothing about how efficiently the IT equipment uses the power it receives, and it can improve simply because IT load went up while overhead stayed the same. It does not account for water use or for the carbon intensity of the supply."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good PUE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Recent industry surveys put the average around 1.5 to 1.6. New large facilities are commonly designed for 1.2 to 1.4, and the most efficient hyperscale sites report about 1.1."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate PUE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Total facility energy divided by the energy delivered to IT equipment, measured over the same period, ideally a full year. See PUE explained."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -125,6 +214,20 @@
   <p><b>PUE is total facility power divided by IT equipment power.</b> A PUE of 1.5 means that for every kilowatt delivered to servers, storage and network equipment, another half kilowatt goes to cooling, power conversion losses, lighting and everything else in the building. A PUE of 1.0 would mean no overhead at all, which no real facility reaches.</p>
   <p>The number is only as good as the two measurements behind it. Both have to cover the same period, the total has to be taken at the utility meter or its equivalent, and the IT figure should be taken as close to the equipment as the metering allows.</p>
 
+  <h2 id="table">PUE table</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">What a PUE means for 1 MW of IT load</caption>
+    <tr><th scope="col">PUE</th><th scope="col">DCiE</th><th scope="col">Overhead</th><th scope="col">Overhead energy per year</th></tr>
+    <tr><td><b>1.1</b></td><td>90.9%</td><td>100 kW</td><td>876 MWh</td></tr>
+    <tr><td><b>1.2</b></td><td>83.3%</td><td>200 kW</td><td>1,752 MWh</td></tr>
+    <tr><td><b>1.3</b></td><td>76.9%</td><td>300 kW</td><td>2,628 MWh</td></tr>
+    <tr><td><b>1.4</b></td><td>71.4%</td><td>400 kW</td><td>3,504 MWh</td></tr>
+    <tr><td><b>1.5</b></td><td>66.7%</td><td>500 kW</td><td>4,380 MWh</td></tr>
+    <tr><td><b>1.6</b></td><td>62.5%</td><td>600 kW</td><td>5,256 MWh</td></tr>
+    <tr><td><b>1.8</b></td><td>55.6%</td><td>800 kW</td><td>7,008 MWh</td></tr>
+    <tr><td><b>2.0</b></td><td>50.0%</td><td>1,000 kW</td><td>8,760 MWh</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">PUE = total facility power / IT equipment power<br>DCiE = 1 / PUE, as a percentage<br>Overhead = total facility power &minus; IT equipment power</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -150,6 +253,16 @@
   <p>Comparing a design PUE at full load with a measured PUE at partial load. Measuring IT power at the UPS output and so counting distribution losses as IT load. Quoting the best winter reading as the facility's PUE. Comparing PUE between sites in different climates as though it measured the quality of the design alone.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is a good PUE?</summary>
+    <p style="margin-top:10px">Recent industry surveys put the average around 1.5 to 1.6. New large facilities are commonly designed for 1.2 to 1.4, and the most efficient hyperscale sites report about 1.1.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate PUE?</summary>
+    <p style="margin-top:10px">Total facility energy divided by the energy delivered to IT equipment, measured over the same period, ideally a full year. See <a class="inline" href="/guide-pue-explained.html">PUE explained</a>.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

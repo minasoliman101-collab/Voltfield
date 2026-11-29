@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DC/AC Ratio Calculator (Inverter Loading Ratio) | Voltfield</title>
+<title>DC/AC Ratio Calculator (Inverter Loading Ratio) for Solar | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/dc-ac-ratio.html">
-<meta name="description" content="Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.">
+<meta name="description" content="DC/AC ratio calculator: array DC rating divided by inverter AC rating. What ratio is typical, and how much array a given inverter takes at ratios from 1.1 to 1.4.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="DC/AC Ratio Calculator">
-<meta property="og:description" content="Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.">
+<meta property="og:title" content="DC/AC Ratio Calculator (Inverter Loading Ratio) for Solar">
+<meta property="og:description" content="DC/AC ratio calculator: array DC rating divided by inverter AC rating. What ratio is typical, and how much array a given inverter takes at ratios from 1.1 to 1.4.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/dc-ac-ratio.html">
 <meta property="og:image" content="https://voltfield.org/social/social-dc-ac-ratio.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-dc-ac-ratio.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"DC/AC Ratio Calculator","item":"https://voltfield.org/calculators/dc-ac-ratio.html"}
- ]},
- {"@type":"WebPage","name":"DC/AC Ratio Calculator","description":"Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.","url":"https://voltfield.org/calculators/dc-ac-ratio.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"DC/AC Ratio Calculator","description":"Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.","url":"https://voltfield.org/calculators/dc-ac-ratio.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the DC/AC Ratio calculation account for?","acceptedAnswer":{"@type":"Answer","text":"The DC/AC ratio is the array's DC nameplate capacity divided by the inverter's AC rating. It is also called the inverter loading ratio. A 130 kW array on a 100 kW inverter has a ratio of 1.30. A ratio above 1.0 is deliberate. An array reaches its nameplate output only under standard test conditions, which it rarely sees in the field: modules run hot, the sun is seldom square to them, and wiring and soiling take their share. Oversizing the array fills more of the inverter's capacity for more hours of the day. The price is clipping, where the inverter caps its output during the hours the array could produce more."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The ratio does not tell you how much energy is clipped over a year. That depends on the site's irradiance, temperature, tilt and tracking, and it takes an hourly production model to estimate. It is also unaffected by module degradation, which lowers the effective ratio as the plant ages, and it says nothing about whether the string voltage and current fit the inverter's input window."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "DC/AC Ratio Calculator",
+     "item": "https://voltfield.org/calculators/dc-ac-ratio.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "DC/AC Ratio Calculator",
+   "description": "Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.",
+   "url": "https://voltfield.org/calculators/dc-ac-ratio.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "DC/AC Ratio Calculator",
+   "description": "Calculate a solar plant's DC/AC ratio from array DC capacity and inverter AC rating, and see how much the inverter would clip at full output. Free, no signup.",
+   "url": "https://voltfield.org/calculators/dc-ac-ratio.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the DC/AC Ratio calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The DC/AC ratio is the array's DC nameplate capacity divided by the inverter's AC rating. It is also called the inverter loading ratio. A 130 kW array on a 100 kW inverter has a ratio of 1.30. A ratio above 1.0 is deliberate. An array reaches its nameplate output only under standard test conditions, which it rarely sees in the field: modules run hot, the sun is seldom square to them, and wiring and soiling take their share. Oversizing the array fills more of the inverter's capacity for more hours of the day. The price is clipping, where the inverter caps its output during the hours the array could produce more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The ratio does not tell you how much energy is clipped over a year. That depends on the site's irradiance, temperature, tilt and tracking, and it takes an hourly production model to estimate. It is also unaffected by module degradation, which lowers the effective ratio as the plant ages, and it says nothing about whether the string voltage and current fit the inverter's input window."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good DC/AC ratio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Utility-scale plants commonly use about 1.2 to 1.35, and residential systems about 1.1 to 1.25. Higher ratios produce more energy in the morning and evening at the cost of some clipping at midday."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is inverter clipping?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When the array could produce more power than the inverter is rated for, the inverter limits its output to its rating and the excess is lost. See inverter clipping and DC/AC ratio."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -124,6 +213,16 @@
   <p><b>The DC/AC ratio is the array's DC nameplate capacity divided by the inverter's AC rating.</b> It is also called the inverter loading ratio. A 130 kW array on a 100 kW inverter has a ratio of 1.30.</p>
   <p>A ratio above 1.0 is deliberate. An array reaches its nameplate output only under standard test conditions, which it rarely sees in the field: modules run hot, the sun is seldom square to them, and wiring and soiling take their share. Oversizing the array fills more of the inverter's capacity for more hours of the day. The price is clipping, where the inverter caps its output during the hours the array could produce more.</p>
 
+  <h2 id="table">Array size by DC/AC ratio</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Array DC rating for a given inverter</caption>
+    <tr><th scope="col">Inverter AC</th><th scope="col">1.1</th><th scope="col">1.2</th><th scope="col">1.25</th><th scope="col">1.3</th><th scope="col">1.4</th></tr>
+    <tr><td><b>100 kWac</b></td><td>110 kWdc</td><td>120 kWdc</td><td>125 kWdc</td><td>130 kWdc</td><td>140 kWdc</td></tr>
+    <tr><td><b>1 MWac</b></td><td>1.10 MWdc</td><td>1.20 MWdc</td><td>1.25 MWdc</td><td>1.30 MWdc</td><td>1.40 MWdc</td></tr>
+    <tr><td><b>5 MWac</b></td><td>5.50 MWdc</td><td>6.00 MWdc</td><td>6.25 MWdc</td><td>6.50 MWdc</td><td>7.00 MWdc</td></tr>
+    <tr><td><b>100 MWac</b></td><td>110 MWdc</td><td>120 MWdc</td><td>125 MWdc</td><td>130 MWdc</td><td>140 MWdc</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">DC/AC ratio = array DC capacity (kWp) / inverter AC rating (kW)<br>Array DC capacity = number of modules &times; module rating (W) / 1000</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -148,6 +247,16 @@
   <p>Dividing AC by DC and reporting the inverse. Using the interconnection limit in place of the inverter rating without saying so. Treating the clipping percentage at nameplate as the annual energy loss, which is far smaller. Choosing a ratio from a rule of thumb for a different climate or a different mounting system.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is a good DC/AC ratio?</summary>
+    <p style="margin-top:10px">Utility-scale plants commonly use about 1.2 to 1.35, and residential systems about 1.1 to 1.25. Higher ratios produce more energy in the morning and evening at the cost of some clipping at midday.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is inverter clipping?</summary>
+    <p style="margin-top:10px">When the array could produce more power than the inverter is rated for, the inverter limits its output to its rating and the excess is lost. See <a class="inline" href="/guide-inverter-clipping-ratio.html">inverter clipping and DC/AC ratio</a>.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

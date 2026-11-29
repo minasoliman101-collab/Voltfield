@@ -17,7 +17,9 @@
 # That is the difference between a landing page and a doorway page: this one
 # answers the question on its own.
 #
-# Since 2026-11-29 it also carries a distance-table section, three more FAQ
+# Since 2026-11-29 EVERY calculator page also carries a table, Common questions
+# and a new title from scripts/calc-upgrades.mjs: re-run it after regenerating.
+# Since 2026-11-29 the voltage drop page also carries a distance-table section, three more FAQ
 # entries and new title and description from scripts/vd-page-upgrade.mjs:
 # re-run that script after regenerating the page.
 # HAND EDITS NOT IN calc-content.txt: calculators/voltage-drop.html carries an

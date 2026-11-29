@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transformer Sizing Calculator (kW to kVA) | Voltfield</title>
+<title>Transformer Sizing Calculator: kW to kVA and Standard Transformer Size | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/transformer-sizing.html">
 <meta property="og:url" content="https://voltfield.org/calculators/transformer-sizing.html">
-<meta name="description" content="Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.">
+<meta name="description" content="Transformer calculator: size a transformer from load kW and power factor to the next standard kVA rating, with full-load amps. Table of transformer sizes for common loads.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Transformer Sizing Calculator">
-<meta property="og:description" content="Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.">
+<meta property="og:title" content="Transformer Sizing Calculator: kW to kVA and Standard Transformer Size">
+<meta property="og:description" content="Transformer calculator: size a transformer from load kW and power factor to the next standard kVA rating, with full-load amps. Table of transformer sizes for common loads.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Transformer Sizing Calculator","item":"https://voltfield.org/calculators/transformer-sizing.html"}
- ]},
- {"@type":"WebPage","name":"Transformer Sizing Calculator","description":"Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.","url":"https://voltfield.org/calculators/transformer-sizing.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Transformer Sizing Calculator","description":"Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.","url":"https://voltfield.org/calculators/transformer-sizing.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Transformer Sizing calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Transformers are rated in kVA — apparent power — while loads are usually described in kW, real power. The difference is power factor, and ignoring it is how a transformer ends up undersized on day one. Once you have the kVA figure you cannot simply order it: transformers are built to a standard series of nameplate ratings, so the practical answer is always the next size up."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This sizes for steady-state load only. It does not account for future growth, harmonic heating, non-linear load, or motor starting, all of which argue for headroom. It also says nothing about impedance, which is the other half of a transformer specification and the one that sets downstream fault current."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Transformer Sizing Calculator",
+     "item": "https://voltfield.org/calculators/transformer-sizing.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Transformer Sizing Calculator",
+   "description": "Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.",
+   "url": "https://voltfield.org/calculators/transformer-sizing.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Transformer Sizing Calculator",
+   "description": "Convert a kW load to the kVA rating you need, round to the nearest standard ANSI/IEEE C57.12.00 nameplate, and get full-load amps. Free, no signup.",
+   "url": "https://voltfield.org/calculators/transformer-sizing.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Transformer Sizing calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Transformers are rated in kVA — apparent power — while loads are usually described in kW, real power. The difference is power factor, and ignoring it is how a transformer ends up undersized on day one. Once you have the kVA figure you cannot simply order it: transformers are built to a standard series of nameplate ratings, so the practical answer is always the next size up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This sizes for steady-state load only. It does not account for future growth, harmonic heating, non-linear load, or motor starting, all of which argue for headroom. It also says nothing about impedance, which is the other half of a transformer specification and the one that sets downstream fault current."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size transformer do I need for 100 kW?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At power factor 0.9 the load is 111.1 kVA, so the next standard size is 112.5 kVA. Sized for 80% loading, 150 kVA."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size transformer for a 200 A, 480 V three-phase load?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "166.3 kVA (1.732 × 480 × 200 ÷ 1000), so 225 kVA is the next standard three-phase rating."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a K-factor transformer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A transformer built to carry load current rich in harmonics, as from IT power supplies and drives, without overheating. The K rating, typically K-4, K-13 or K-20, describes how much harmonic heating it tolerates. See the K-factor glossary entry."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -126,6 +223,26 @@
   <p>Transformers are rated in kVA — apparent power — while loads are usually described in kW, real power. The difference is power factor, and ignoring it is how a transformer ends up undersized on day one. Once you have the kVA figure you cannot simply order it: transformers are built to a standard series of nameplate ratings, so the practical answer is always the next size up.</p>
 
 
+  <h2 id="table">Transformer size by load</h2>
+  <p>The required kVA (kW &divide; power factor) and the next standard rating, at power factor 0.9, as the calculator works it out. The tool adds no margin for growth; many designers size for 80% loading or less.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Transformer size at power factor 0.9</caption>
+    <tr><th scope="col">Load (kW)</th><th scope="col">Required kVA</th><th scope="col">Next standard kVA</th><th scope="col">At 80% loading</th></tr>
+    <tr><td><b>10</b></td><td>11.1</td><td>15</td><td>15</td></tr>
+    <tr><td><b>25</b></td><td>27.8</td><td>30</td><td>45</td></tr>
+    <tr><td><b>40</b></td><td>44.4</td><td>45</td><td>75</td></tr>
+    <tr><td><b>60</b></td><td>66.7</td><td>75</td><td>112.5</td></tr>
+    <tr><td><b>100</b></td><td>111</td><td>112.5</td><td>150</td></tr>
+    <tr><td><b>150</b></td><td>167</td><td>225</td><td>225</td></tr>
+    <tr><td><b>200</b></td><td>222</td><td>225</td><td>300</td></tr>
+    <tr><td><b>300</b></td><td>333</td><td>500</td><td>500</td></tr>
+    <tr><td><b>400</b></td><td>444</td><td>500</td><td>750</td></tr>
+    <tr><td><b>600</b></td><td>667</td><td>750</td><td>1,000</td></tr>
+    <tr><td><b>800</b></td><td>889</td><td>1,000</td><td>1,500</td></tr>
+    <tr><td><b>1000</b></td><td>1,111</td><td>1,500</td><td>1,500</td></tr>
+    <tr><td><b>1500</b></td><td>1,667</td><td>2,000</td><td>2,500</td></tr>
+    <tr><td><b>2000</b></td><td>2,222</td><td>2,500</td><td>3,000</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">kVA = kW / PF<br>FLA = kVA &times; 1000 / (1.732 &times; V)  [three-phase]<br>FLA = kVA &times; 1000 / V  [single-phase]</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -150,6 +267,20 @@
 
   <h2>Common mistakes</h2>
   <p>Sizing on kW and never dividing by power factor, which under-sizes by however far PF sits below unity. Sizing exactly to calculated load with no growth allowance. Choosing on kVA alone and leaving %Z to the supplier, which is how switchgear ends up under-rated for the fault current the transformer can deliver.</p>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What size transformer do I need for 100 kW?</summary>
+    <p style="margin-top:10px">At power factor 0.9 the load is 111.1 kVA, so the next standard size is <b>112.5 kVA</b>. Sized for 80% loading, 150 kVA.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What size transformer for a 200 A, 480 V three-phase load?</summary>
+    <p style="margin-top:10px">166.3 kVA (1.732 &times; 480 &times; 200 &divide; 1000), so <b>225 kVA</b> is the next standard three-phase rating.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is a K-factor transformer?</summary>
+    <p style="margin-top:10px">A transformer built to carry load current rich in harmonics, as from IT power supplies and drives, without overheating. The K rating, typically K-4, K-13 or K-20, describes how much harmonic heating it tolerates. See the <a class="inline" href="/glossary/k-factor.html">K-factor</a> glossary entry.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

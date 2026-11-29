@@ -3,34 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ground Rod Resistance Calculator | Voltfield</title>
+<title>Ground Rod Resistance Calculator (and the 25 Ohm Rule) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/grounding.html">
 <meta property="og:url" content="https://voltfield.org/calculators/grounding.html">
-<meta name="description" content="Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.">
+<meta name="description" content="Ground rod resistance calculator using the Dwight formula: resistance of a single rod from soil resistivity, length and diameter. Table for 8 and 10 ft rods, and the NEC 25 ohm rule.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Ground Rod Resistance Calculator">
-<meta property="og:description" content="Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.">
+<meta property="og:title" content="Ground Rod Resistance Calculator (and the 25 Ohm Rule)">
+<meta property="og:description" content="Ground rod resistance calculator using the Dwight formula: resistance of a single rod from soil resistivity, length and diameter. Table for 8 and 10 ft rods, and the NEC 25 ohm rule.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Ground Rod Resistance Calculator","item":"https://voltfield.org/calculators/grounding.html"}
- ]},
- {"@type":"WebPage","name":"Ground Rod Resistance Calculator","description":"Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.","url":"https://voltfield.org/calculators/grounding.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Ground Rod Resistance Calculator","description":"Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.","url":"https://voltfield.org/calculators/grounding.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Ground Rod Resistance calculation account for?","acceptedAnswer":{"@type":"Answer","text":"The resistance of a driven rod to earth is dominated by soil resistivity and by rod length — and much less than people expect by rod diameter. Doubling length roughly halves resistance; doubling diameter changes it by only a few percent. That is why grounding designs add rods and depth rather than thicker rods, and why the NEC's 25-ohm threshold is met with a second electrode rather than a bigger one."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"Dwight's formula assumes uniform soil, which real ground is not — resistivity varies with depth, moisture and season, and a summer measurement can be far better than the same rod in a dry autumn. It models one rod: multiple rods interact, and their combined resistance is higher than simple parallel arithmetic suggests unless they are spaced at least one rod length apart."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Ground Rod Resistance Calculator",
+     "item": "https://voltfield.org/calculators/grounding.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Ground Rod Resistance Calculator",
+   "description": "Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.",
+   "url": "https://voltfield.org/calculators/grounding.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Ground Rod Resistance Calculator",
+   "description": "Estimate resistance-to-earth of a driven ground rod from soil resistivity, rod length and diameter, using Dwight's formula. Free, no signup.",
+   "url": "https://voltfield.org/calculators/grounding.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Ground Rod Resistance calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The resistance of a driven rod to earth is dominated by soil resistivity and by rod length — and much less than people expect by rod diameter. Doubling length roughly halves resistance; doubling diameter changes it by only a few percent. That is why grounding designs add rods and depth rather than thicker rods, and why the NEC's 25-ohm threshold is met with a second electrode rather than a bigger one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dwight's formula assumes uniform soil, which real ground is not — resistivity varies with depth, moisture and season, and a summer measurement can be far better than the same rod in a dry autumn. It models one rod: multiple rods interact, and their combined resistance is higher than simple parallel arithmetic suggests unless they are spaced at least one rod length apart."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the 25 ohm rule?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under NEC 250.53(A)(2), a single rod electrode must be supplemented by a second electrode unless its resistance to earth is 25 ohms or less. In practice most installations simply drive two rods at least 6 feet apart."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you lower ground rod resistance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A longer rod, more rods spaced at least their own length apart, or a ground ring or plate. Doubling rod length reduces resistance by a bit less than half; diameter has little effect."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -133,6 +222,17 @@
   <p>The resistance of a driven rod to earth is dominated by soil resistivity and by rod length — and much less than people expect by rod diameter. Doubling length roughly halves resistance; doubling diameter changes it by only a few percent. That is why grounding designs add rods and depth rather than thicker rods, and why the NEC's 25-ohm threshold is met with a second electrode rather than a bigger one.</p>
 
 
+  <h2 id="table">Rod resistance by soil</h2>
+  <p>Resistance of a single driven rod, 5/8 inch diameter, from the formula the calculator uses. Soil resistivity varies with moisture and temperature, so measure it on site.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Single rod resistance, ohms</caption>
+    <tr><th scope="col">Soil resistivity</th><th scope="col">8 ft rod</th><th scope="col">10 ft rod</th></tr>
+    <tr><td><b>10 &Omega;&middot;m (wet organic)</b></td><td>3.5</td><td>2.9</td></tr>
+    <tr><td><b>30 &Omega;&middot;m (moist clay)</b></td><td>10.6</td><td>8.8</td></tr>
+    <tr><td><b>100 &Omega;&middot;m (loam)</b></td><td>35.4</td><td>29.5</td></tr>
+    <tr><td><b>300 &Omega;&middot;m (sandy)</b></td><td>106.1</td><td>88.4</td></tr>
+    <tr><td><b>1000 &Omega;&middot;m (gravel, dry sand)</b></td><td>353.8</td><td>294.7</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">R = [&rho; / (2&pi;L)] &times; [ln(4L/d) &minus; 1]</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -159,6 +259,16 @@
   <p>Treating a calculation as a substitute for measurement, when the code requirement is about measured resistance. Specifying a larger diameter to hit a resistance target. Spacing multiple rods too closely, so their shells of influence overlap and the array performs worse than expected.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the 25 ohm rule?</summary>
+    <p style="margin-top:10px">Under NEC 250.53(A)(2), a single rod electrode must be supplemented by a second electrode unless its resistance to earth is 25 ohms or less. In practice most installations simply drive two rods at least 6 feet apart.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you lower ground rod resistance?</summary>
+    <p style="margin-top:10px">A longer rod, more rods spaced at least their own length apart, or a ground ring or plate. Doubling rod length reduces resistance by a bit less than half; diameter has little effect.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

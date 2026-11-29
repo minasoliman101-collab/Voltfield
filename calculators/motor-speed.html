@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Motor Speed Calculator (Synchronous RPM &amp; Slip) | Voltfield</title>
+<title>Motor Speed Calculator: Synchronous RPM, Poles and Slip | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/motor-speed.html">
-<meta name="description" content="Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.">
+<meta name="description" content="Motor speed calculator: synchronous speed = 120 × frequency ÷ poles. Table of synchronous RPM for 2 to 12 poles at 50 and 60 Hz, and how to calculate slip.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Motor Speed &amp; Slip Calculator">
-<meta property="og:description" content="Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.">
+<meta property="og:title" content="Motor Speed Calculator: Synchronous RPM, Poles and Slip">
+<meta property="og:description" content="Motor speed calculator: synchronous speed = 120 × frequency ÷ poles. Table of synchronous RPM for 2 to 12 poles at 50 and 60 Hz, and how to calculate slip.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/motor-speed.html">
 <meta property="og:image" content="https://voltfield.org/social/social-motor-speed.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-motor-speed.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Motor Speed & Slip Calculator","item":"https://voltfield.org/calculators/motor-speed.html"}
- ]},
- {"@type":"WebPage","name":"Motor Speed & Slip Calculator","description":"Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.","url":"https://voltfield.org/calculators/motor-speed.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Motor Speed & Slip Calculator","description":"Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.","url":"https://voltfield.org/calculators/motor-speed.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Motor Speed & Slip calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Synchronous speed in rpm is 120 times the supply frequency divided by the number of poles. At 60 Hz that gives 3,600 rpm for two poles, 1,800 for four, 1,200 for six and 900 for eight. At 50 Hz the same motors run at 3,000, 1,500, 1,000 and 750. An induction motor never quite reaches that speed. The rotor has to turn slower than the rotating field for current to be induced in it, and the shortfall is called slip. A four-pole motor with a nameplate speed of 1,750 rpm is slipping by 50 rpm, or 2.8 percent, at full load."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"Slip is not a fixed property of a motor. It is close to zero at no load and grows roughly in proportion to torque up to full load, so the nameplate figure applies only at rated load, voltage and frequency. Synchronous motors and permanent-magnet motors run at synchronous speed with no slip at all. The pole count is fixed by the winding and cannot be read off the frame."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Motor Speed & Slip Calculator",
+     "item": "https://voltfield.org/calculators/motor-speed.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Motor Speed & Slip Calculator",
+   "description": "Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.",
+   "url": "https://voltfield.org/calculators/motor-speed.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Motor Speed & Slip Calculator",
+   "description": "Calculate an AC motor's synchronous speed from frequency and poles, and its slip from the nameplate full-load rpm. Free, no signup.",
+   "url": "https://voltfield.org/calculators/motor-speed.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Motor Speed & Slip calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Synchronous speed in rpm is 120 times the supply frequency divided by the number of poles. At 60 Hz that gives 3,600 rpm for two poles, 1,800 for four, 1,200 for six and 900 for eight. At 50 Hz the same motors run at 3,000, 1,500, 1,000 and 750. An induction motor never quite reaches that speed. The rotor has to turn slower than the rotating field for current to be induced in it, and the shortfall is called slip. A four-pole motor with a nameplate speed of 1,750 rpm is slipping by 50 rpm, or 2.8 percent, at full load."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Slip is not a fixed property of a motor. It is close to zero at no load and grows roughly in proportion to torque up to full load, so the nameplate figure applies only at rated load, voltage and frequency. Synchronous motors and permanent-magnet motors run at synchronous speed with no slip at all. The pole count is fixed by the winding and cannot be read off the frame."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the speed of a 4-pole motor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1,800 rpm synchronous at 60 Hz and 1,500 rpm at 50 Hz, with full-load speed a few percent lower."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate motor slip?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Slip = (synchronous speed − actual speed) ÷ synchronous speed. A motor at 1,750 rpm with 1,800 rpm synchronous speed has 2.8% slip."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -126,6 +215,18 @@
   <p><b>Synchronous speed in rpm is 120 times the supply frequency divided by the number of poles.</b> At 60 Hz that gives 3,600 rpm for two poles, 1,800 for four, 1,200 for six and 900 for eight. At 50 Hz the same motors run at 3,000, 1,500, 1,000 and 750.</p>
   <p>An induction motor never quite reaches that speed. The rotor has to turn slower than the rotating field for current to be induced in it, and the shortfall is called slip. A four-pole motor with a nameplate speed of 1,750 rpm is slipping by 50 rpm, or 2.8 percent, at full load.</p>
 
+  <h2 id="table">Synchronous speed table</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Synchronous speed, rpm</caption>
+    <tr><th scope="col">Poles</th><th scope="col">60 Hz</th><th scope="col">50 Hz</th></tr>
+    <tr><td><b>2</b></td><td>3,600</td><td>3,000</td></tr>
+    <tr><td><b>4</b></td><td>1,800</td><td>1,500</td></tr>
+    <tr><td><b>6</b></td><td>1,200</td><td>1,000</td></tr>
+    <tr><td><b>8</b></td><td>900</td><td>750</td></tr>
+    <tr><td><b>10</b></td><td>720</td><td>600</td></tr>
+    <tr><td><b>12</b></td><td>600</td><td>500</td></tr>
+  </table></div><p>An induction motor runs slightly slower than synchronous speed: a 4-pole 60 Hz motor typically turns at about 1,750 to 1,780 rpm at full load.</p>
+
   <h2>The formula</h2>
     <div class="formula">N&#8347; = 120 &times; f / P<br>Slip (%) = (N&#8347; &minus; N) / N&#8347; &times; 100</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -156,6 +257,16 @@
   <p>Expecting an induction motor to run at exactly 1,800 or 3,600 rpm. Entering the number of pole pairs where the formula wants poles. Using the full-load slip to estimate speed at light load. Assuming a motor moved from 60 Hz to 50 Hz simply runs slower, with no effect on its voltage requirement or cooling.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the speed of a 4-pole motor?</summary>
+    <p style="margin-top:10px"><b>1,800 rpm</b> synchronous at 60 Hz and 1,500 rpm at 50 Hz, with full-load speed a few percent lower.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate motor slip?</summary>
+    <p style="margin-top:10px">Slip = (synchronous speed &minus; actual speed) &divide; synchronous speed. A motor at 1,750 rpm with 1,800 rpm synchronous speed has 2.8% slip.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

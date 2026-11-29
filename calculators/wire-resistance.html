@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wire Resistance Calculator (Copper &amp; Aluminum) | Voltfield</title>
+<title>Wire Resistance Calculator: Ohms per 1000 ft (Copper and Aluminum AWG) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/wire-resistance.html">
-<meta name="description" content="Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.">
+<meta name="description" content="Wire resistance calculator and table: ohms per 1000 ft for copper and aluminum conductors from 14 AWG to 1000 kcmil, and the resistance of any run length.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Wire Resistance Calculator">
-<meta property="og:description" content="Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.">
+<meta property="og:title" content="Wire Resistance Calculator: Ohms per 1000 ft (Copper and Aluminum AWG)">
+<meta property="og:description" content="Wire resistance calculator and table: ohms per 1000 ft for copper and aluminum conductors from 14 AWG to 1000 kcmil, and the resistance of any run length.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/wire-resistance.html">
 <meta property="og:image" content="https://voltfield.org/social/social-wire-resistance.jpg">
@@ -18,19 +18,116 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-wire-resistance.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Wire Resistance Calculator","item":"https://voltfield.org/calculators/wire-resistance.html"}
- ]},
- {"@type":"WebPage","name":"Wire Resistance Calculator","description":"Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.","url":"https://voltfield.org/calculators/wire-resistance.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Wire Resistance Calculator","description":"Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.","url":"https://voltfield.org/calculators/wire-resistance.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Wire Resistance calculation account for?","acceptedAnswer":{"@type":"Answer","text":"A conductor's resistance is its length divided by its cross-sectional area, times a constant for the metal. Double the length and resistance doubles. Go up three AWG sizes and the area doubles, so resistance halves. Aluminum has about 1.6 times the resistance of copper at the same size. Resistance is what voltage drop and conductor heating come from, so this is the figure underneath both. For a two-wire circuit the current flows out and back, and the resistance that matters is that of both conductors, twice the one-way figure."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This is DC resistance at one temperature. Resistance rises with temperature, by roughly 0.4 percent per degree Celsius for copper and aluminum, so a conductor running cooler than 75°C has less. On AC, skin effect and the conduit material raise the effective resistance of large conductors above the DC figure, and reactance adds to the impedance; for sizes above about 4/0, use NEC Table 9. It does not include the resistance of terminations and splices."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Wire Resistance Calculator",
+     "item": "https://voltfield.org/calculators/wire-resistance.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Wire Resistance Calculator",
+   "description": "Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.",
+   "url": "https://voltfield.org/calculators/wire-resistance.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Wire Resistance Calculator",
+   "description": "Find the resistance of a copper or aluminum conductor from its size and length, one way or out and back, in ohms and ohms per 1000 ft. Free, no signup.",
+   "url": "https://voltfield.org/calculators/wire-resistance.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Wire Resistance calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A conductor's resistance is its length divided by its cross-sectional area, times a constant for the metal. Double the length and resistance doubles. Go up three AWG sizes and the area doubles, so resistance halves. Aluminum has about 1.6 times the resistance of copper at the same size. Resistance is what voltage drop and conductor heating come from, so this is the figure underneath both. For a two-wire circuit the current flows out and back, and the resistance that matters is that of both conductors, twice the one-way figure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This is DC resistance at one temperature. Resistance rises with temperature, by roughly 0.4 percent per degree Celsius for copper and aluminum, so a conductor running cooler than 75°C has less. On AC, skin effect and the conduit material raise the effective resistance of large conductors above the DC figure, and reactance adds to the impedance; for sizes above about 4/0, use NEC Table 9. It does not include the resistance of terminations and splices."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the resistance of 4/0 aluminum wire per 1000 ft?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 0.100 Ω at 75°C (21.2 × 1000 ÷ 211,600). Copper 4/0 is about 0.061 Ω."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the resistance of 12 AWG copper wire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 1.98 Ω per 1,000 ft, or 0.00198 Ω per foot."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate wire resistance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "R = K × L ÷ CM, with K 12.9 for copper or 21.2 for aluminum, L the length in feet and CM the area in circular mils. Count both conductors of a circuit for the loop resistance."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -126,6 +223,31 @@
   <p><b>A conductor's resistance is its length divided by its cross-sectional area, times a constant for the metal.</b> Double the length and resistance doubles. Go up three AWG sizes and the area doubles, so resistance halves. Aluminum has about 1.6 times the resistance of copper at the same size.</p>
   <p>Resistance is what voltage drop and conductor heating come from, so this is the figure underneath both. For a two-wire circuit the current flows out and back, and the resistance that matters is that of both conductors, twice the one-way figure.</p>
 
+  <h2 id="table">Resistance per 1000 ft</h2>
+  <p>Approximate resistance per 1,000 feet at about 75&deg;C operating temperature, from the K factors the calculator uses (12.9 for copper, 21.2 for aluminum, ohm-circular mils per foot). NEC Chapter 9 Table 8 values differ by a few percent with stranding and coating.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Ohms per 1,000 ft</caption>
+    <tr><th scope="col">Size</th><th scope="col">Copper</th><th scope="col">Aluminum</th></tr>
+    <tr><td><b>14 AWG</b></td><td>3.1387</td><td>5.1582</td></tr>
+    <tr><td><b>12 AWG</b></td><td>1.9755</td><td>3.2466</td></tr>
+    <tr><td><b>10 AWG</b></td><td>1.2428</td><td>2.0424</td></tr>
+    <tr><td><b>8 AWG</b></td><td>0.7813</td><td>1.2841</td></tr>
+    <tr><td><b>6 AWG</b></td><td>0.4916</td><td>0.8079</td></tr>
+    <tr><td><b>4 AWG</b></td><td>0.3091</td><td>0.5079</td></tr>
+    <tr><td><b>3 AWG</b></td><td>0.2452</td><td>0.4029</td></tr>
+    <tr><td><b>2 AWG</b></td><td>0.1944</td><td>0.3195</td></tr>
+    <tr><td><b>1 AWG</b></td><td>0.1541</td><td>0.2533</td></tr>
+    <tr><td><b>1/0 AWG</b></td><td>0.1222</td><td>0.2008</td></tr>
+    <tr><td><b>2/0 AWG</b></td><td>0.0969</td><td>0.1593</td></tr>
+    <tr><td><b>3/0 AWG</b></td><td>0.0769</td><td>0.1263</td></tr>
+    <tr><td><b>4/0 AWG</b></td><td>0.0610</td><td>0.1002</td></tr>
+    <tr><td><b>250 kcmil</b></td><td>0.0516</td><td>0.0848</td></tr>
+    <tr><td><b>300 kcmil</b></td><td>0.0430</td><td>0.0707</td></tr>
+    <tr><td><b>350 kcmil</b></td><td>0.0369</td><td>0.0606</td></tr>
+    <tr><td><b>500 kcmil</b></td><td>0.0258</td><td>0.0424</td></tr>
+    <tr><td><b>750 kcmil</b></td><td>0.0172</td><td>0.0283</td></tr>
+    <tr><td><b>1000 kcmil</b></td><td>0.0129</td><td>0.0212</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
   <div data-u="us">
     <div class="formula">R = K &times; L / A</div>
@@ -171,6 +293,20 @@
   <p>Using the one-way length for a two-wire circuit. Using copper figures for aluminum conductors. Expecting resistance to halve with each AWG size, when it takes three sizes. Ignoring temperature when comparing a calculated figure with a measurement taken on a cold cable.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the resistance of 4/0 aluminum wire per 1000 ft?</summary>
+    <p style="margin-top:10px">About <b>0.100 &Omega;</b> at 75&deg;C (21.2 &times; 1000 &divide; 211,600). Copper 4/0 is about 0.061 &Omega;.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the resistance of 12 AWG copper wire?</summary>
+    <p style="margin-top:10px">About <b>1.98 &Omega; per 1,000 ft</b>, or 0.00198 &Omega; per foot.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate wire resistance?</summary>
+    <p style="margin-top:10px">R = K &times; L &divide; CM, with K 12.9 for copper or 21.2 for aluminum, L the length in feet and CM the area in circular mils. Count both conductors of a circuit for the loop resistance.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

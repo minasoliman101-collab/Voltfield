@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amps to kW Calculator (1-Phase, 3-Phase, DC) | Voltfield</title>
+<title>Amps to kW Calculator: Convert Amps to Kilowatts (1-Phase, 3-Phase, DC) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/amps-to-kw.html">
 <meta property="og:url" content="https://voltfield.org/calculators/amps-to-kw.html">
-<meta name="description" content="Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.">
+<meta name="description" content="Convert amps to kW: kW = √3 × V × A × PF ÷ 1000 for three-phase, V × A × PF ÷ 1000 for single-phase. Free calculator with a table of kW for common currents and voltages.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Amps to kW Calculator">
-<meta property="og:description" content="Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.">
+<meta property="og:title" content="Amps to kW Calculator: Convert Amps to Kilowatts (1-Phase, 3-Phase, DC)">
+<meta property="og:description" content="Convert amps to kW: kW = √3 × V × A × PF ÷ 1000 for three-phase, V × A × PF ÷ 1000 for single-phase. Free calculator with a table of kW for common currents and voltages.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-amps-to-kw.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-amps-to-kw.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Amps to kW Calculator","item":"https://voltfield.org/calculators/amps-to-kw.html"}
- ]},
- {"@type":"WebPage","name":"Amps to kW Calculator","description":"Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.","url":"https://voltfield.org/calculators/amps-to-kw.html","dateModified":"2026-11-03","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Amps to kW Calculator","description":"Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.","url":"https://voltfield.org/calculators/amps-to-kw.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Amps to kW calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Amps measure current. Kilowatts measure real power — the part actually doing work. Converting between them needs the voltage, and on an AC circuit it also needs the power factor, because current and voltage are not in step. Leave power factor out and the answer comes back high by however far the load sits from unity, which on a motor-heavy feeder is 10 to 20 percent. The three-phase case carries an extra factor of the square root of three. That term is not a fudge: it falls out of three voltages 120 degrees apart, and it is the single most commonly dropped part of this calculation."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This returns real power at the operating point you describe. It is not a demand figure, and it says nothing about what happens while a motor starts, where current can run six to eight times full-load for a few seconds. On a non-linear load — drives, rectifiers, switch-mode supplies — a single power factor also hides the distortion component, and the true power factor is lower than the displacement figure a meter reports."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Amps to kW Calculator",
+     "item": "https://voltfield.org/calculators/amps-to-kw.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Amps to kW Calculator",
+   "description": "Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.",
+   "url": "https://voltfield.org/calculators/amps-to-kw.html",
+   "dateModified": "2026-11-03",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Amps to kW Calculator",
+   "description": "Convert amps to kilowatts for single-phase, three-phase and DC circuits, with the power factor term that makes the difference. Free, no signup.",
+   "url": "https://voltfield.org/calculators/amps-to-kw.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Amps to kW calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Amps measure current. Kilowatts measure real power — the part actually doing work. Converting between them needs the voltage, and on an AC circuit it also needs the power factor, because current and voltage are not in step. Leave power factor out and the answer comes back high by however far the load sits from unity, which on a motor-heavy feeder is 10 to 20 percent. The three-phase case carries an extra factor of the square root of three. That term is not a fudge: it falls out of three voltages 120 degrees apart, and it is the single most commonly dropped part of this calculation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This returns real power at the operating point you describe. It is not a demand figure, and it says nothing about what happens while a motor starts, where current can run six to eight times full-load for a few seconds. On a non-linear load — drives, rectifiers, switch-mode supplies — a single power factor also hides the distortion component, and the true power factor is lower than the displacement figure a meter reports."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many kW is 100 amps at 480 V three-phase?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "74.8 kW at power factor 0.9 (1.732 × 480 × 100 × 0.9 ÷ 1000), or 83.1 kW at unity power factor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many kW is 200 amps at 240 V single-phase?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "48 kW at unity power factor (240 × 200 ÷ 1000), or 43.2 kW at power factor 0.9. A 200 A service is not sized to deliver that continuously; continuous load is limited to 80% of the rating."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you convert amps to kW?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply volts by amps by power factor, and by 1.732 for three-phase, then divide by 1000. Without the power factor the result is kVA, not kW."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -126,6 +223,25 @@
   <p>Amps measure current. Kilowatts measure real power &mdash; the part actually doing work. Converting between them needs the voltage, and on an AC circuit it also needs the power factor, because current and voltage are not in step. Leave power factor out and the answer comes back high by however far the load sits from unity, which on a motor-heavy feeder is 10 to 20 percent.</p>
   <p>The three-phase case carries an extra factor of the square root of three. That term is not a fudge: it falls out of three voltages 120 degrees apart, and it is the single most commonly dropped part of this calculation.</p>
 
+  <h2 id="table">Amps to kW table</h2>
+  <p>Real power for common currents at a power factor of 0.9. For a resistive load (power factor 1), divide by 0.9.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">kW at power factor 0.9</caption>
+    <tr><th scope="col">Amps</th><th scope="col">120 V 1-phase</th><th scope="col">240 V 1-phase</th><th scope="col">208 V 3-phase</th><th scope="col">480 V 3-phase</th></tr>
+    <tr><td><b>5</b></td><td>0.54</td><td>1.08</td><td>1.62</td><td>3.74</td></tr>
+    <tr><td><b>10</b></td><td>1.08</td><td>2.16</td><td>3.24</td><td>7.48</td></tr>
+    <tr><td><b>15</b></td><td>1.62</td><td>3.24</td><td>4.86</td><td>11.2</td></tr>
+    <tr><td><b>20</b></td><td>2.16</td><td>4.32</td><td>6.48</td><td>15.0</td></tr>
+    <tr><td><b>30</b></td><td>3.24</td><td>6.48</td><td>9.73</td><td>22.4</td></tr>
+    <tr><td><b>40</b></td><td>4.32</td><td>8.64</td><td>13.0</td><td>29.9</td></tr>
+    <tr><td><b>50</b></td><td>5.40</td><td>10.8</td><td>16.2</td><td>37.4</td></tr>
+    <tr><td><b>60</b></td><td>6.48</td><td>13.0</td><td>19.5</td><td>44.9</td></tr>
+    <tr><td><b>100</b></td><td>10.8</td><td>21.6</td><td>32.4</td><td>74.8</td></tr>
+    <tr><td><b>150</b></td><td>16.2</td><td>32.4</td><td>48.6</td><td>112</td></tr>
+    <tr><td><b>200</b></td><td>21.6</td><td>43.2</td><td>64.8</td><td>150</td></tr>
+    <tr><td><b>400</b></td><td>43.2</td><td>86.4</td><td>130</td><td>299</td></tr>
+    <tr><td><b>800</b></td><td>86.4</td><td>173</td><td>259</td><td>599</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">kW = (V &times; I &times; PF) / 1000  [single-phase]<br>kW = (1.732 &times; V &times; I &times; PF) / 1000  [three-phase]<br>kW = (V &times; I) / 1000  [DC]</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -153,6 +269,20 @@
   <p>Dropping the square root of three on a three-phase circuit, which overstates power by 73 percent. Using unity power factor because the real figure is unknown, which overstates it again. Mixing line-to-line and line-to-neutral voltage on the same calculation. Reading nameplate amps as operating amps: a nameplate states full-load current, and most equipment does not run there.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many kW is 100 amps at 480 V three-phase?</summary>
+    <p style="margin-top:10px"><b>74.8 kW</b> at power factor 0.9 (1.732 &times; 480 &times; 100 &times; 0.9 &divide; 1000), or 83.1 kW at unity power factor.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many kW is 200 amps at 240 V single-phase?</summary>
+    <p style="margin-top:10px"><b>48 kW</b> at unity power factor (240 &times; 200 &divide; 1000), or 43.2 kW at power factor 0.9. A 200 A service is not sized to deliver that continuously; continuous load is limited to 80% of the rating.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you convert amps to kW?</summary>
+    <p style="margin-top:10px">Multiply volts by amps by power factor, and by 1.732 for three-phase, then divide by 1000. Without the power factor the result is kVA, not kW.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

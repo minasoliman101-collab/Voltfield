@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Breaker Size Calculator (125% Continuous Load) | Voltfield</title>
+<title>Breaker Size Calculator and Standard Breaker Sizes (NEC 240.6) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/breaker-size.html">
-<meta name="description" content="Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.">
+<meta name="description" content="Breaker size calculator: 125% of continuous load plus non-continuous load, rounded up to the next standard breaker size from NEC 240.6(A). Includes the full list of standard sizes.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Breaker Size Calculator">
-<meta property="og:description" content="Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.">
+<meta property="og:title" content="Breaker Size Calculator and Standard Breaker Sizes (NEC 240.6)">
+<meta property="og:description" content="Breaker size calculator: 125% of continuous load plus non-continuous load, rounded up to the next standard breaker size from NEC 240.6(A). Includes the full list of standard sizes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/breaker-size.html">
 <meta property="og:image" content="https://voltfield.org/social/social-breaker-size.jpg">
@@ -18,19 +18,116 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-breaker-size.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Breaker Size Calculator","item":"https://voltfield.org/calculators/breaker-size.html"}
- ]},
- {"@type":"WebPage","name":"Breaker Size Calculator","description":"Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.","url":"https://voltfield.org/calculators/breaker-size.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Breaker Size Calculator","description":"Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.","url":"https://voltfield.org/calculators/breaker-size.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Breaker Size calculation account for?","acceptedAnswer":{"@type":"Answer","text":"A standard breaker is sized at 125 percent of the continuous load plus 100 percent of the non-continuous load, then rounded up to the next standard rating. A continuous load is one expected to run at its maximum for three hours or more. The 125 percent figure is the same rule as \"load a breaker to only 80 percent\", seen from the other side. The exception is a breaker and enclosure listed together for operation at 100 percent of rating. With one of those, the continuous load is taken at 100 percent. Such assemblies are common in large frame sizes and uncommon in small ones, and the listing has to say so; it is not a property of the breaker alone."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This sizes the breaker from the load. It does not size the conductor, and the breaker also has to protect the conductor at its ampacity. It does not cover motor circuits, where NEC Article 430 sets branch-circuit protection as a percentage of full-load current to let the motor start, or transformer protection under Article 450. It says nothing about interrupting rating, which depends on the available fault current, not the load."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Breaker Size Calculator",
+     "item": "https://voltfield.org/calculators/breaker-size.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Breaker Size Calculator",
+   "description": "Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.",
+   "url": "https://voltfield.org/calculators/breaker-size.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Breaker Size Calculator",
+   "description": "Size a circuit breaker from the load: 125% of the continuous load plus the non-continuous load, rounded up to the next standard rating. Free, no signup.",
+   "url": "https://voltfield.org/calculators/breaker-size.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Breaker Size calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A standard breaker is sized at 125 percent of the continuous load plus 100 percent of the non-continuous load, then rounded up to the next standard rating. A continuous load is one expected to run at its maximum for three hours or more. The 125 percent figure is the same rule as \"load a breaker to only 80 percent\", seen from the other side. The exception is a breaker and enclosure listed together for operation at 100 percent of rating. With one of those, the continuous load is taken at 100 percent. Such assemblies are common in large frame sizes and uncommon in small ones, and the listing has to say so; it is not a property of the breaker alone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This sizes the breaker from the load. It does not size the conductor, and the breaker also has to protect the conductor at its ampacity. It does not cover motor circuits, where NEC Article 430 sets branch-circuit protection as a percentage of full-load current to let the motor start, or transformer protection under Article 450. It says nothing about interrupting rating, which depends on the available fault current, not the load."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the standard breaker sizes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From NEC 240.6(A): 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600 A and on up to 6000 A. 10 A is also standard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size breaker for a 40 A continuous load?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "50 A. 40 × 1.25 = 50 A, which is a standard size."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size breaker for a 30 A load?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it runs three hours or more, 30 × 1.25 = 37.5 A, so 40 A. If it is non-continuous, 30 A. The conductor must be rated for the breaker."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -125,6 +222,29 @@
   <p><b>A standard breaker is sized at 125 percent of the continuous load plus 100 percent of the non-continuous load, then rounded up to the next standard rating.</b> A continuous load is one expected to run at its maximum for three hours or more. The 125 percent figure is the same rule as "load a breaker to only 80 percent", seen from the other side.</p>
   <p>The exception is a breaker and enclosure listed together for operation at 100 percent of rating. With one of those, the continuous load is taken at 100 percent. Such assemblies are common in large frame sizes and uncommon in small ones, and the listing has to say so; it is not a property of the breaker alone.</p>
 
+  <h2 id="table">Standard breaker sizes</h2>
+  <p>The standard ampere ratings in NEC 240.6(A) that the calculator rounds up to: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1600, 2000, 2500, 3000, 4000, 5000, 6000 A. The table also lists 10 A, and, for fuses only, 1, 3, 6 and 601 A.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Breaker size for a continuous load (125%)</caption>
+    <tr><th scope="col">Continuous load (A)</th><th scope="col">&times; 1.25</th><th scope="col">Standard breaker</th></tr>
+    <tr><td><b>8</b></td><td>10.0</td><td>15</td></tr>
+    <tr><td><b>12</b></td><td>15.0</td><td>15</td></tr>
+    <tr><td><b>16</b></td><td>20.0</td><td>20</td></tr>
+    <tr><td><b>20</b></td><td>25.0</td><td>25</td></tr>
+    <tr><td><b>24</b></td><td>30.0</td><td>30</td></tr>
+    <tr><td><b>32</b></td><td>40.0</td><td>40</td></tr>
+    <tr><td><b>40</b></td><td>50.0</td><td>50</td></tr>
+    <tr><td><b>48</b></td><td>60.0</td><td>60</td></tr>
+    <tr><td><b>64</b></td><td>80.0</td><td>80</td></tr>
+    <tr><td><b>80</b></td><td>100</td><td>100</td></tr>
+    <tr><td><b>100</b></td><td>125</td><td>125</td></tr>
+    <tr><td><b>120</b></td><td>150</td><td>150</td></tr>
+    <tr><td><b>160</b></td><td>200</td><td>200</td></tr>
+    <tr><td><b>200</b></td><td>250</td><td>250</td></tr>
+    <tr><td><b>320</b></td><td>400</td><td>400</td></tr>
+    <tr><td><b>400</b></td><td>500</td><td>500</td></tr>
+    <tr><td><b>640</b></td><td>800</td><td>800</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">Minimum rating = (continuous load &times; 1.25) + non-continuous load<br>Breaker = next standard ampere rating at or above the minimum</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -151,6 +271,20 @@
   <p>Sizing the breaker to the load with no 125 percent factor on the continuous part. Applying the 125 percent factor twice, once to the load and again to the breaker. Assuming a breaker is 100 percent rated because of its frame size. Choosing the breaker and then forgetting to check that the conductor it protects has the ampacity. Using this method on a motor circuit.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What are the standard breaker sizes?</summary>
+    <p style="margin-top:10px">From NEC 240.6(A): 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600 A and on up to 6000 A. 10 A is also standard.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What size breaker for a 40 A continuous load?</summary>
+    <p style="margin-top:10px"><b>50 A</b>. 40 &times; 1.25 = 50 A, which is a standard size.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What size breaker for a 30 A load?</summary>
+    <p style="margin-top:10px">If it runs three hours or more, 30 &times; 1.25 = 37.5 A, so <b>40 A</b>. If it is non-continuous, 30 A. The conductor must be rated for the breaker.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

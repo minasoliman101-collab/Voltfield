@@ -3,34 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conduit Fill Calculator (NEC Chapter 9) | Voltfield</title>
+<title>Conduit Fill Calculator and Chart (NEC Chapter 9, 40% Rule) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/conduit-fill.html">
 <meta property="og:url" content="https://voltfield.org/calculators/conduit-fill.html">
-<meta name="description" content="Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, and the 60 percent nipple allowance. Free, no signup.">
+<meta name="description" content="Conduit fill calculator per NEC Chapter 9: the 53%, 31% and 40% fill limits, and a chart of how many THHN conductors fit in 1/2 to 2 inch EMT.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Conduit Fill Calculator">
-<meta property="og:description" content="Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, and the 60 percent nipple allowance. Free, no signup.">
+<meta property="og:title" content="Conduit Fill Calculator and Chart (NEC Chapter 9, 40% Rule)">
+<meta property="og:description" content="Conduit fill calculator per NEC Chapter 9: the 53%, 31% and 40% fill limits, and a chart of how many THHN conductors fit in 1/2 to 2 inch EMT.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-conduit-fill.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-conduit-fill.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Conduit Fill Calculator","item":"https://voltfield.org/calculators/conduit-fill.html"}
- ]},
- {"@type":"WebPage","name":"Conduit Fill Calculator","description":"Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, the 60 percent nipple allowance, and why Annex C can disagree. Free, no signup.","url":"https://voltfield.org/calculators/conduit-fill.html","dateModified":"2026-11-04","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Conduit Fill Calculator","description":"Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, the 60 percent nipple allowance, and why Annex C can disagree. Free, no signup.","url":"https://voltfield.org/calculators/conduit-fill.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Conduit Fill calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Conduit fill is a ratio, and the arithmetic is the easy part. What makes it go wrong is the three questions around it: which percentage cap applies, which conductors count, and whether the answer has to match NEC Annex C. The cap is not a single number. One conductor in a raceway may fill 53 percent of it, two conductors 31 percent, and more than two 40 percent. That ordering looks wrong until you see what it is for — the limit exists so conductors can be pulled without damaging the insulation and so heat can get out, and a single conductor has no neighbours to bind against while two round conductors in a round raceway waste the space between them."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This is area arithmetic, and area arithmetic is not the whole of a raceway design. It says nothing about the number of bends between pull points under NEC 358.26 and its equivalents, nothing about pulling tension or lubrication, and nothing about ampacity: more than three current-carrying conductors in a raceway triggers the adjustment factors in NEC 310.15(C)(1), and a raceway that passes fill can still force the conductors up a size. The raceway and conductor areas offered here are a curated subset rather than a reproduction of Tables 4 and 5, so anything outside the list has to be entered from the tables directly. Results can differ from Annex C by about one conductor, because Annex C carries NFPA's own rounding conventions."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Conduit Fill Calculator",
+     "item": "https://voltfield.org/calculators/conduit-fill.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Conduit Fill Calculator",
+   "description": "Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, the 60 percent nipple allowance, and why Annex C can disagree. Free, no signup.",
+   "url": "https://voltfield.org/calculators/conduit-fill.html",
+   "dateModified": "2026-11-04",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Conduit Fill Calculator",
+   "description": "Check conduit fill with mixed conductor sizes: the Chapter 9 Table 1 caps, what counts toward fill, the 60 percent nipple allowance, and why Annex C can disagree. Free, no signup.",
+   "url": "https://voltfield.org/calculators/conduit-fill.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Conduit Fill calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Conduit fill is a ratio, and the arithmetic is the easy part. What makes it go wrong is the three questions around it: which percentage cap applies, which conductors count, and whether the answer has to match NEC Annex C. The cap is not a single number. One conductor in a raceway may fill 53 percent of it, two conductors 31 percent, and more than two 40 percent. That ordering looks wrong until you see what it is for — the limit exists so conductors can be pulled without damaging the insulation and so heat can get out, and a single conductor has no neighbours to bind against while two round conductors in a round raceway waste the space between them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This is area arithmetic, and area arithmetic is not the whole of a raceway design. It says nothing about the number of bends between pull points under NEC 358.26 and its equivalents, nothing about pulling tension or lubrication, and nothing about ampacity: more than three current-carrying conductors in a raceway triggers the adjustment factors in NEC 310.15(C)(1), and a raceway that passes fill can still force the conductors up a size. The raceway and conductor areas offered here are a curated subset rather than a reproduction of Tables 4 and 5, so anything outside the list has to be entered from the tables directly. Results can differ from Annex C by about one conductor, because Annex C carries NFPA's own rounding conventions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many 12 AWG wires fit in 3/4 inch EMT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "16 THHN conductors at 40% fill."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the conduit fill percentage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "53% for one conductor, 31% for two, 40% for three or more, from NEC Chapter 9 Table 1. The two-conductor limit is lowest because two round wires jam more easily on a pull."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -137,6 +226,18 @@
   <p>Conduit fill is a ratio, and the arithmetic is the easy part. What makes it go wrong is the three questions around it: which percentage cap applies, which conductors count, and whether the answer has to match NEC Annex C.</p>
   <p>The cap is not a single number. One conductor in a raceway may fill 53 percent of it, two conductors 31 percent, and more than two 40 percent. That ordering looks wrong until you see what it is for &mdash; the limit exists so conductors can be pulled without damaging the insulation and so heat can get out, and a single conductor has no neighbours to bind against while two round conductors in a round raceway waste the space between them.</p>
 
+  <h2 id="table">Conduit fill chart</h2>
+  <p>Maximum number of same-size THHN/THWN-2 conductors in EMT, from the conduit and conductor areas the calculator uses, with NEC Chapter 9 Note 7 rounding (a remainder of 0.8 or more rounds up).</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Maximum THHN conductors in EMT</caption>
+    <tr><th scope="col">Conductor</th><th scope="col">1/2" EMT</th><th scope="col">3/4" EMT</th><th scope="col">1" EMT</th><th scope="col">2" EMT</th></tr>
+    <tr><td><b>14 AWG THHN</b></td><td>12</td><td>22</td><td>35</td><td>138</td></tr>
+    <tr><td><b>12 AWG THHN</b></td><td>9</td><td>16</td><td>26</td><td>101</td></tr>
+    <tr><td><b>10 AWG THHN</b></td><td>5</td><td>10</td><td>16</td><td>63</td></tr>
+    <tr><td><b>8 AWG THHN</b></td><td>3</td><td>6</td><td>9</td><td>36</td></tr>
+    <tr><td><b>6 AWG THHN</b></td><td>1</td><td>4</td><td>7</td><td>26</td></tr>
+    <tr><td><b>1/0 AWG THHN</b></td><td>0</td><td>1</td><td>1</td><td>7</td></tr>
+  </table></div><p>NEC Chapter 9 Table 1 sets the limits: 53% of the conduit area for one conductor, 31% for two, and 40% for three or more. A nipple of 24 inches or less may be filled to 60%.</p>
+
   <h2>The formula</h2>
     <div class="formula">Fill % = 100 &times; (total conductor area) / (raceway internal area)<br>Total conductor area = sum over each size of (count &times; area from Chapter 9 Table 5)<br>Cap = 53% for one conductor, 31% for two, 40% for more than two, 60% for a nipple of 24 in. or less</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -163,6 +264,16 @@
   <p>Leaving the equipment grounding conductor out of the count. Using the conductor metal area, or a figure from a wire gauge conversion, instead of the Table 5 area including insulation. Applying the 40 percent cap to one or two conductors, where the cap is actually higher and lower respectively. Checking a mixed bundle by looking up each size separately, when the cap depends on the total count. Treating a multiconductor cable as its individual conductors. Assuming a passing fill means the ampacity is fine. Using the 60 percent nipple allowance on a raceway longer than 24 in. Taking area-ratio math as authoritative where the jurisdiction expects Annex C.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many 12 AWG wires fit in 3/4 inch EMT?</summary>
+    <p style="margin-top:10px"><b>16</b> THHN conductors at 40% fill.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the conduit fill percentage?</summary>
+    <p style="margin-top:10px">53% for one conductor, 31% for two, 40% for three or more, from NEC Chapter 9 Table 1. The two-conductor limit is lowest because two round wires jam more easily on a pull.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

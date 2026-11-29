@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voltage Unbalance Calculator (NEMA Method) | Voltfield</title>
+<title>Voltage Unbalance Calculator (NEMA Method, Motor Derating) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/voltage-unbalance.html">
-<meta name="description" content="Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.">
+<meta name="description" content="Voltage unbalance calculator using the NEMA MG 1 definition: maximum deviation from the average line voltage, as a percent. Example, and what unbalance does to motors.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Voltage Unbalance Calculator">
-<meta property="og:description" content="Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.">
+<meta property="og:title" content="Voltage Unbalance Calculator (NEMA Method, Motor Derating)">
+<meta property="og:description" content="Voltage unbalance calculator using the NEMA MG 1 definition: maximum deviation from the average line voltage, as a percent. Example, and what unbalance does to motors.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/voltage-unbalance.html">
 <meta property="og:image" content="https://voltfield.org/social/social-voltage-unbalance.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-voltage-unbalance.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Voltage Unbalance Calculator","item":"https://voltfield.org/calculators/voltage-unbalance.html"}
- ]},
- {"@type":"WebPage","name":"Voltage Unbalance Calculator","description":"Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.","url":"https://voltfield.org/calculators/voltage-unbalance.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Voltage Unbalance Calculator","description":"Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.","url":"https://voltfield.org/calculators/voltage-unbalance.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Voltage Unbalance calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Voltage unbalance, by the NEMA definition, is the largest difference between any one line-to-line voltage and the average of the three, divided by that average. Readings of 460, 467 and 450 V average 459 V; the furthest from the average is 450 V, 9 V away, so the unbalance is 1.96 percent. A small unbalance in voltage produces a much larger unbalance in motor current, commonly six to ten times as large in percentage terms, and the extra current turns into heat in the windings. This is why a figure that looks trivial is taken seriously."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The NEMA method uses magnitudes only and ignores phase angle, so it is an approximation to the true sequence-component unbalance. It is taken from line-to-line voltages; using line-to-neutral readings gives a different and usually larger number. Readings should be taken at the motor terminals with the motor running, because unbalance caused by a poor connection only appears under load. The temperature-rise rule is an estimate, and the derating a specific motor needs comes from the NEMA curve or its manufacturer."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Voltage Unbalance Calculator",
+     "item": "https://voltfield.org/calculators/voltage-unbalance.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Voltage Unbalance Calculator",
+   "description": "Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.",
+   "url": "https://voltfield.org/calculators/voltage-unbalance.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Voltage Unbalance Calculator",
+   "description": "Calculate three-phase voltage unbalance from three line-to-line readings by the NEMA method, with the effect on motor heating. Free, no signup.",
+   "url": "https://voltfield.org/calculators/voltage-unbalance.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Voltage Unbalance calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Voltage unbalance, by the NEMA definition, is the largest difference between any one line-to-line voltage and the average of the three, divided by that average. Readings of 460, 467 and 450 V average 459 V; the furthest from the average is 450 V, 9 V away, so the unbalance is 1.96 percent. A small unbalance in voltage produces a much larger unbalance in motor current, commonly six to ten times as large in percentage terms, and the extra current turns into heat in the windings. This is why a figure that looks trivial is taken seriously."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The NEMA method uses magnitudes only and ignores phase angle, so it is an approximation to the true sequence-component unbalance. It is taken from line-to-line voltages; using line-to-neutral readings gives a different and usually larger number. Readings should be taken at the motor terminals with the motor running, because unbalance caused by a poor connection only appears under load. The temperature-rise rule is an estimate, and the derating a specific motor needs comes from the NEMA curve or its manufacturer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate voltage unbalance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Average the three line-to-line voltages, find the largest deviation of any one from that average, and divide by the average. For 460, 467 and 450 V: average 459 V, largest deviation 9 V, unbalance 1.96%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much voltage unbalance is acceptable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NEMA MG 1 allows motors to run at rated load up to 1% unbalance, calls for derating above that, and does not recommend operation above 5%."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -126,6 +215,18 @@
   <p><b>Voltage unbalance, by the NEMA definition, is the largest difference between any one line-to-line voltage and the average of the three, divided by that average.</b> Readings of 460, 467 and 450 V average 459 V; the furthest from the average is 450 V, 9 V away, so the unbalance is 1.96 percent.</p>
   <p>A small unbalance in voltage produces a much larger unbalance in motor current, commonly six to ten times as large in percentage terms, and the extra current turns into heat in the windings. This is why a figure that looks trivial is taken seriously.</p>
 
+  <h2 id="table">Unbalance and motor heating</h2>
+  <p>Approximate extra winding temperature rise at full load, from the rule the calculator uses (about twice the square of the percent unbalance).</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Effect of voltage unbalance</caption>
+    <tr><th scope="col">Unbalance</th><th scope="col">Extra temperature rise</th><th scope="col">NEMA MG 1</th></tr>
+    <tr><td><b>0.5%</b></td><td>0.5%</td><td>none</td></tr>
+    <tr><td><b>1%</b></td><td>2.0%</td><td>derating starts</td></tr>
+    <tr><td><b>2%</b></td><td>8.0%</td><td>derate</td></tr>
+    <tr><td><b>3%</b></td><td>18.0%</td><td>derate</td></tr>
+    <tr><td><b>4%</b></td><td>32.0%</td><td>derate</td></tr>
+    <tr><td><b>5%</b></td><td>50.0%</td><td>do not operate above</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">Unbalance (%) = maximum deviation from average / average &times; 100</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -154,6 +255,16 @@
   <p>Dividing the spread between highest and lowest reading by the average, which overstates the result. Using line-to-neutral voltages. Measuring at the switchboard and not at the motor. Chasing an unbalance in the supply when the cause is a single-phase load, a blown capacitor fuse or a high-resistance connection downstream.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate voltage unbalance?</summary>
+    <p style="margin-top:10px">Average the three line-to-line voltages, find the largest deviation of any one from that average, and divide by the average. For 460, 467 and 450 V: average 459 V, largest deviation 9 V, unbalance 1.96%.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How much voltage unbalance is acceptable?</summary>
+    <p style="margin-top:10px">NEMA MG 1 allows motors to run at rated load up to 1% unbalance, calls for derating above that, and does not recommend operation above 5%.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

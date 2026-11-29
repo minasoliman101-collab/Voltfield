@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BESS Sizing Calculator (kW and kWh) | Voltfield</title>
+<title>BESS Sizing Calculator: Battery Storage kW and kWh | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/bess-sizing.html">
 <meta property="og:url" content="https://voltfield.org/calculators/bess-sizing.html">
-<meta name="description" content="Turn a critical load and backup duration into usable kWh, then the nameplate kWh you need after depth of discharge and round-trip efficiency. Free, no signup.">
+<meta name="description" content="Size a battery energy storage system: usable kWh from power and duration, and the nameplate kWh to buy after depth of discharge and round-trip efficiency.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="BESS Sizing Calculator">
-<meta property="og:description" content="Turn a critical load and backup duration into usable kWh, then the nameplate kWh you need after depth of discharge and round-trip efficiency. Free, no signup.">
+<meta property="og:title" content="BESS Sizing Calculator: Battery Storage kW and kWh">
+<meta property="og:description" content="Size a battery energy storage system: usable kWh from power and duration, and the nameplate kWh to buy after depth of discharge and round-trip efficiency.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"BESS Sizing Calculator","item":"https://voltfield.org/calculators/bess-sizing.html"}
- ]},
- {"@type":"WebPage","name":"BESS Sizing Calculator","description":"Convert a critical load and backup duration into usable energy, then into the nameplate kWh you need once depth of discharge and round-trip efficiency are applied.","url":"https://voltfield.org/calculators/bess-sizing.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"BESS Sizing Calculator","description":"Convert a critical load and backup duration into usable energy, then into the nameplate kWh you need once depth of discharge and round-trip efficiency are applied.","url":"https://voltfield.org/calculators/bess-sizing.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the BESS Sizing calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Battery storage is specified in two numbers that are easy to conflate: power in kW, which is how fast it can deliver, and energy in kWh, which is how long it can sustain that. The ratio between them is the C-rate, and it drives cell selection and thermal design. The other trap is that the energy you can use is not the energy on the nameplate — depth of discharge and round-trip efficiency both take a cut, and sizing to usable energy without grossing up for them under-sizes the system."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This is a day-one calculation. Capacity fades with cycling and calendar age, so a system sized exactly to requirement will miss it within a few years unless augmentation is planned. It also ignores auxiliary load — the thermal management system draws power from the same asset."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "BESS Sizing Calculator",
+     "item": "https://voltfield.org/calculators/bess-sizing.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "BESS Sizing Calculator",
+   "description": "Convert a critical load and backup duration into usable energy, then into the nameplate kWh you need once depth of discharge and round-trip efficiency are applied.",
+   "url": "https://voltfield.org/calculators/bess-sizing.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "BESS Sizing Calculator",
+   "description": "Convert a critical load and backup duration into usable energy, then into the nameplate kWh you need once depth of discharge and round-trip efficiency are applied.",
+   "url": "https://voltfield.org/calculators/bess-sizing.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the BESS Sizing calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Battery storage is specified in two numbers that are easy to conflate: power in kW, which is how fast it can deliver, and energy in kWh, which is how long it can sustain that. The ratio between them is the C-rate, and it drives cell selection and thermal design. The other trap is that the energy you can use is not the energy on the nameplate — depth of discharge and round-trip efficiency both take a cut, and sizing to usable energy without grossing up for them under-sizes the system."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This is a day-one calculation. Capacity fades with cycling and calendar age, so a system sized exactly to requirement will miss it within a few years unless augmentation is planned. It also ignores auxiliary load — the thermal management system draws power from the same asset."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between kW and kWh in a battery system?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "kW is power, how fast the system can deliver energy. kWh is energy, how much it can deliver in total. A 1 MW, 4 MWh system can supply 1 MW for four hours."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a 4-hour battery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A system whose energy rating is four times its power rating, such as 100 MW and 400 MWh, so it can discharge at full power for four hours. That is a C-rate of 0.25. See C-rate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is nameplate energy larger than usable energy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because the battery is not run from 100% to 0%, and because energy is lost in conversion. Capacity also fades with age, so systems are oversized at the start or augmented later."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -152,6 +249,20 @@
   <p>Sizing to usable energy and ordering that as nameplate. Ignoring degradation, then discovering the shortfall in year three. Treating power and energy as one specification, which produces a system that meets the kWh and cannot deliver the kW.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the difference between kW and kWh in a battery system?</summary>
+    <p style="margin-top:10px">kW is power, how fast the system can deliver energy. kWh is energy, how much it can deliver in total. A 1 MW, 4 MWh system can supply 1 MW for four hours.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is a 4-hour battery?</summary>
+    <p style="margin-top:10px">A system whose energy rating is four times its power rating, such as 100 MW and 400 MWh, so it can discharge at full power for four hours. That is a C-rate of 0.25. See <a class="inline" href="/guide-bess-c-rate.html">C-rate</a>.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Why is nameplate energy larger than usable energy?</summary>
+    <p style="margin-top:10px">Because the battery is not run from 100% to 0%, and because energy is lost in conversion. Capacity also fades with age, so systems are oversized at the start or augmented later.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

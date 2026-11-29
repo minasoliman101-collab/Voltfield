@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transformer Inrush Current Calculator | Voltfield</title>
+<title>Transformer Inrush Current Calculator (Multiples of FLA) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/inrush.html">
 <meta property="og:url" content="https://voltfield.org/calculators/inrush.html">
-<meta name="description" content="Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.">
+<meta name="description" content="Estimate transformer inrush current: peak inrush as a multiple of full-load amps, by transformer size class, and how long it lasts. Free calculator with typical multipliers.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Transformer Inrush Current Calculator">
-<meta property="og:description" content="Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.">
+<meta property="og:title" content="Transformer Inrush Current Calculator (Multiples of FLA)">
+<meta property="og:description" content="Estimate transformer inrush current: peak inrush as a multiple of full-load amps, by transformer size class, and how long it lasts. Free calculator with typical multipliers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Transformer Inrush Current Calculator","item":"https://voltfield.org/calculators/inrush.html"}
- ]},
- {"@type":"WebPage","name":"Transformer Inrush Current Calculator","description":"Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.","url":"https://voltfield.org/calculators/inrush.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Transformer Inrush Current Calculator","description":"Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.","url":"https://voltfield.org/calculators/inrush.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Transformer Inrush Current calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Energizing a transformer draws a magnetizing inrush that is far above full-load current — commonly 8 to 12 times, decaying over several cycles. It is not a fault, but an upstream protective device cannot tell the difference unless it has been selected to ride through it. Getting this wrong produces a transformer that trips its own feeder breaker every time it is energized."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The multiplier is an estimate, not a measurement. Actual inrush depends on residual core flux and the exact point on the voltage wave at which the switch closes, and worst-case energization can exceed the typical figure. Magnitude also decays over several cycles, so a single peak number does not describe the whole event."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Transformer Inrush Current Calculator",
+     "item": "https://voltfield.org/calculators/inrush.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Transformer Inrush Current Calculator",
+   "description": "Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.",
+   "url": "https://voltfield.org/calculators/inrush.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Transformer Inrush Current Calculator",
+   "description": "Estimate magnetizing inrush current on transformer energization as a multiple of full-load amps, for upstream breaker and fuse selection. Free, no signup.",
+   "url": "https://voltfield.org/calculators/inrush.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Transformer Inrush Current calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Energizing a transformer draws a magnetizing inrush that is far above full-load current — commonly 8 to 12 times, decaying over several cycles. It is not a fault, but an upstream protective device cannot tell the difference unless it has been selected to ride through it. Getting this wrong produces a transformer that trips its own feeder breaker every time it is energized."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The multiplier is an estimate, not a measurement. Actual inrush depends on residual core flux and the exact point on the voltage wave at which the switch closes, and worst-case energization can exceed the typical figure. Magnitude also decays over several cycles, so a single peak number does not describe the whole event."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is transformer inrush current?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The current drawn for the first few cycles after a transformer is energized, while its core settles to a steady magnetic flux. It can be many times full-load current and is mostly at the second harmonic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many times full-load current is inrush?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Typical peak multiples: about 15 to 25 times for small transformers, 8 to 12 times for distribution transformers, and 4 to 10 times for large power transformers, decaying over cycles to about a second. These are the ranges the calculator uses; the manufacturer’s figure governs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why doesn’t inrush trip the breaker?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Protective devices are set to ride through it: the instantaneous trip is set above the inrush peak for its duration, and transformer differential relays block on second-harmonic content."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -159,6 +256,20 @@
   <p>Setting instantaneous protection from full-load current alone. Assuming inrush is the same on every energization when it depends on residual flux from the last de-energization. Applying a low multiplier to a modern low-loss core, which tends to have higher inrush than older designs.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is transformer inrush current?</summary>
+    <p style="margin-top:10px">The current drawn for the first few cycles after a transformer is energized, while its core settles to a steady magnetic flux. It can be many times full-load current and is mostly at the second harmonic.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many times full-load current is inrush?</summary>
+    <p style="margin-top:10px">Typical peak multiples: about 15 to 25 times for small transformers, 8 to 12 times for distribution transformers, and 4 to 10 times for large power transformers, decaying over cycles to about a second. These are the ranges the calculator uses; the manufacturer&rsquo;s figure governs.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Why doesn&rsquo;t inrush trip the breaker?</summary>
+    <p style="margin-top:10px">Protective devices are set to ride through it: the instantaneous trip is set above the inrush peak for its duration, and transformer differential relays block on second-harmonic content.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

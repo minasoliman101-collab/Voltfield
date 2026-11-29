@@ -3,34 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Power Factor Correction Calculator (kVAR) | Voltfield</title>
+<title>Power Factor Correction Calculator: kVAR Required | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/power-factor.html">
 <meta property="og:url" content="https://voltfield.org/calculators/power-factor.html">
-<meta name="description" content="Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.">
+<meta name="description" content="Power factor correction calculator: capacitor kVAR = kW × (tan φ1 − tan φ2). Free calculator and a table of kVAR per kW to correct from 0.6 to 0.9 up to 0.95 or unity.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Power Factor Correction Calculator">
-<meta property="og:description" content="Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.">
+<meta property="og:title" content="Power Factor Correction Calculator: kVAR Required">
+<meta property="og:description" content="Power factor correction calculator: capacitor kVAR = kW × (tan φ1 − tan φ2). Free calculator and a table of kVAR per kW to correct from 0.6 to 0.9 up to 0.95 or unity.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Power Factor Correction Calculator","item":"https://voltfield.org/calculators/power-factor.html"}
- ]},
- {"@type":"WebPage","name":"Power Factor Correction Calculator","description":"Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.","url":"https://voltfield.org/calculators/power-factor.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Power Factor Correction Calculator","description":"Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.","url":"https://voltfield.org/calculators/power-factor.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Power Factor Correction calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Power factor is the ratio of real power to apparent power. A facility drawing 500 kW at 0.75 power factor is pulling 667 kVA through its transformer, cables and switchgear — a third more current than the real work requires, and every component in the path has to be sized for it. Correction adds capacitive reactive power locally so the reactive component stops being drawn through the whole system. Where the utility bills a power-factor penalty, the correction usually pays for itself on that alone."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This sizes a fixed bank for one operating point. Loads vary, and a fixed bank on a lightly loaded system can over-correct into a leading power factor, which causes its own voltage problems. It also assumes linear load: on a harmonic-rich system, capacitors can resonate with source inductance and amplify the harmonic instead of correcting anything."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Power Factor Correction Calculator",
+     "item": "https://voltfield.org/calculators/power-factor.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Power Factor Correction Calculator",
+   "description": "Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.",
+   "url": "https://voltfield.org/calculators/power-factor.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Power Factor Correction Calculator",
+   "description": "Size the capacitor bank in kVAR needed to raise an existing power factor to a target, and see the effect on apparent power. Free, no signup.",
+   "url": "https://voltfield.org/calculators/power-factor.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Power Factor Correction calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Power factor is the ratio of real power to apparent power. A facility drawing 500 kW at 0.75 power factor is pulling 667 kVA through its transformer, cables and switchgear — a third more current than the real work requires, and every component in the path has to be sized for it. Correction adds capacitive reactive power locally so the reactive component stops being drawn through the whole system. Where the utility bills a power-factor penalty, the correction usually pays for itself on that alone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This sizes a fixed bank for one operating point. Loads vary, and a fixed bank on a lightly loaded system can over-correct into a leading power factor, which causes its own voltage problems. It also assumes linear load: on a harmonic-rich system, capacitors can resonate with source inductance and amplify the harmonic instead of correcting anything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate kVAR for power factor correction?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "kVAR = kW × (tan(arccos PF1) − tan(arccos PF2)). For 500 kW from 0.8 to 0.95: 500 × 0.421 = 211 kVAR."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What power factor should I correct to?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually 0.95, which avoids most utility penalties. Correcting to unity costs more capacitor for little gain and risks a leading power factor at light load."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -124,6 +213,19 @@
   <p>Power factor is the ratio of real power to apparent power. A facility drawing 500 kW at 0.75 power factor is pulling 667 kVA through its transformer, cables and switchgear — a third more current than the real work requires, and every component in the path has to be sized for it. Correction adds capacitive reactive power locally so the reactive component stops being drawn through the whole system. Where the utility bills a power-factor penalty, the correction usually pays for itself on that alone.</p>
 
 
+  <h2 id="table">kVAR per kW table</h2>
+  <p>Multiply the load in kW by the factor to get the capacitor kVAR, from the formula the calculator uses.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">kVAR of correction per kW of load</caption>
+    <tr><th scope="col">Existing PF</th><th scope="col">to 0.90</th><th scope="col">to 0.95</th><th scope="col">to 0.98</th><th scope="col">to 1.00</th></tr>
+    <tr><td><b>0.6</b></td><td>0.849</td><td>1.005</td><td>1.130</td><td>1.333</td></tr>
+    <tr><td><b>0.65</b></td><td>0.685</td><td>0.840</td><td>0.966</td><td>1.169</td></tr>
+    <tr><td><b>0.7</b></td><td>0.536</td><td>0.692</td><td>0.817</td><td>1.020</td></tr>
+    <tr><td><b>0.75</b></td><td>0.398</td><td>0.553</td><td>0.679</td><td>0.882</td></tr>
+    <tr><td><b>0.8</b></td><td>0.266</td><td>0.421</td><td>0.547</td><td>0.750</td></tr>
+    <tr><td><b>0.85</b></td><td>0.135</td><td>0.291</td><td>0.417</td><td>0.620</td></tr>
+    <tr><td><b>0.9</b></td><td>&mdash;</td><td>0.156</td><td>0.281</td><td>0.484</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">kVAR = kW &times; (tan(arccos PF1) &minus; tan(arccos PF2))</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -148,6 +250,16 @@
 
   <h2>Common mistakes</h2>
   <p>Correcting to unity rather than to a target just below it, which risks over-correction as load varies. Installing capacitors on a harmonic-heavy bus without a detuning reactor. Sizing from a peak-demand reading and leaving the bank connected through the night.</p>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate kVAR for power factor correction?</summary>
+    <p style="margin-top:10px">kVAR = kW &times; (tan(arccos PF<sub>1</sub>) &minus; tan(arccos PF<sub>2</sub>)). For 500 kW from 0.8 to 0.95: 500 &times; 0.421 = 211 kVAR.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What power factor should I correct to?</summary>
+    <p style="margin-top:10px">Usually 0.95, which avoids most utility penalties. Correcting to unity costs more capacitor for little gain and risks a leading power factor at light load.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

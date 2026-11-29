@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Affinity Laws Calculator (Pumps and Fans) | Voltfield</title>
+<title>Affinity Laws Calculator: Pump and Fan Speed, Flow, Head and Power | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/affinity-laws.html">
-<meta name="description" content="Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.">
+<meta name="description" content="Pump and fan affinity laws: flow changes with speed, head with speed squared, power with speed cubed. Free calculator and a table from 50% to 100% speed.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Pump &amp; Fan Affinity Laws Calculator">
-<meta property="og:description" content="Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.">
+<meta property="og:title" content="Affinity Laws Calculator: Pump and Fan Speed, Flow, Head and Power">
+<meta property="og:description" content="Pump and fan affinity laws: flow changes with speed, head with speed squared, power with speed cubed. Free calculator and a table from 50% to 100% speed.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/affinity-laws.html">
 <meta property="og:image" content="https://voltfield.org/social/social-affinity-laws.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-affinity-laws.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Pump & Fan Affinity Laws Calculator","item":"https://voltfield.org/calculators/affinity-laws.html"}
- ]},
- {"@type":"WebPage","name":"Pump & Fan Affinity Laws Calculator","description":"Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.","url":"https://voltfield.org/calculators/affinity-laws.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Pump & Fan Affinity Laws Calculator","description":"Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.","url":"https://voltfield.org/calculators/affinity-laws.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Pump & Fan Affinity Laws calculation account for?","acceptedAnswer":{"@type":"Answer","text":"The affinity laws say that flow changes in proportion to speed, head or pressure with the square of speed, and power with the cube. Slow a pump or a fan to 80 percent of its speed and it delivers 80 percent of the flow at 64 percent of the pressure, for 51 percent of the power. That cube is the whole case for variable speed drives on pumps and fans. A cooling system rarely needs full flow, and trimming the speed by a fifth nearly halves the energy. Throttling a valve or closing a damper to get the same flow wastes most of that saving as pressure drop."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The laws hold for the same machine in a system whose resistance is all friction, so that the operating point slides along a curve through the origin. A system with static head, such as a pump lifting water to a tower or a fan working against a fixed pressure setpoint, does not follow them: flow falls faster than speed, and the power saving is smaller than the cube predicts. They also assume efficiency stays constant, which is reasonable over a moderate speed range and not at very low speeds. Drive and motor losses are extra."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pump & Fan Affinity Laws Calculator",
+     "item": "https://voltfield.org/calculators/affinity-laws.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Pump & Fan Affinity Laws Calculator",
+   "description": "Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.",
+   "url": "https://voltfield.org/calculators/affinity-laws.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Pump & Fan Affinity Laws Calculator",
+   "description": "Apply the pump and fan affinity laws: enter two speeds and see how flow, head and power change, including the cube-law energy saving. Free, no signup.",
+   "url": "https://voltfield.org/calculators/affinity-laws.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Pump & Fan Affinity Laws calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The affinity laws say that flow changes in proportion to speed, head or pressure with the square of speed, and power with the cube. Slow a pump or a fan to 80 percent of its speed and it delivers 80 percent of the flow at 64 percent of the pressure, for 51 percent of the power. That cube is the whole case for variable speed drives on pumps and fans. A cooling system rarely needs full flow, and trimming the speed by a fifth nearly halves the energy. Throttling a valve or closing a damper to get the same flow wastes most of that saving as pressure drop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The laws hold for the same machine in a system whose resistance is all friction, so that the operating point slides along a curve through the origin. A system with static head, such as a pump lifting water to a tower or a fan working against a fixed pressure setpoint, does not follow them: flow falls faster than speed, and the power saving is smaller than the cube predicts. They also assume efficiency stays constant, which is reasonable over a moderate speed range and not at very low speeds. Drive and motor losses are extra."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the affinity laws?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For one pump or fan at two speeds: flow is proportional to speed, head to speed squared and power to speed cubed. Q₂/Q₁ = N₂/N₁, H₂/H₁ = (N₂/N₁)², P₂/P₁ = (N₂/N₁)&sup3;."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much power does a pump save at 80% speed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 49%: power at 80% speed is 0.8&sup3; = 51% of full-speed power, in a system with no static head. See the affinity laws guide for where static head breaks this."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -130,6 +219,18 @@
   <p><b>The affinity laws say that flow changes in proportion to speed, head or pressure with the square of speed, and power with the cube.</b> Slow a pump or a fan to 80 percent of its speed and it delivers 80 percent of the flow at 64 percent of the pressure, for 51 percent of the power.</p>
   <p>That cube is the whole case for variable speed drives on pumps and fans. A cooling system rarely needs full flow, and trimming the speed by a fifth nearly halves the energy. Throttling a valve or closing a damper to get the same flow wastes most of that saving as pressure drop.</p>
 
+  <h2 id="table">Affinity laws table</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Effect of speed</caption>
+    <tr><th scope="col">Speed</th><th scope="col">Flow</th><th scope="col">Head or pressure</th><th scope="col">Power</th></tr>
+    <tr><td><b>100%</b></td><td>100%</td><td>100%</td><td>100.0%</td></tr>
+    <tr><td><b>90%</b></td><td>90%</td><td>81%</td><td>72.9%</td></tr>
+    <tr><td><b>80%</b></td><td>80%</td><td>64%</td><td>51.2%</td></tr>
+    <tr><td><b>70%</b></td><td>70%</td><td>49%</td><td>34.3%</td></tr>
+    <tr><td><b>60%</b></td><td>60%</td><td>36%</td><td>21.6%</td></tr>
+    <tr><td><b>50%</b></td><td>50%</td><td>25%</td><td>12.5%</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">Q&#8322; / Q&#8321; = N&#8322; / N&#8321;<br>H&#8322; / H&#8321; = (N&#8322; / N&#8321;)&sup2;<br>P&#8322; / P&#8321; = (N&#8322; / N&#8321;)&sup3;</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -160,6 +261,16 @@
   <p>Applying the cube law to a system with significant static head or a fixed pressure setpoint. Forgetting that the same laws make a small overspeed expensive: 110 percent speed takes 133 percent power. Using them to compare two different pumps. Expecting the electrical saving to match the shaft saving exactly, with no allowance for drive losses.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What are the affinity laws?</summary>
+    <p style="margin-top:10px">For one pump or fan at two speeds: flow is proportional to speed, head to speed squared and power to speed cubed. Q&#8322;/Q&#8321; = N&#8322;/N&#8321;, H&#8322;/H&#8321; = (N&#8322;/N&#8321;)&sup2;, P&#8322;/P&#8321; = (N&#8322;/N&#8321;)&sup3;.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How much power does a pump save at 80% speed?</summary>
+    <p style="margin-top:10px">About <b>49%</b>: power at 80% speed is 0.8&sup3; = 51% of full-speed power, in a system with no static head. See the <a class="inline" href="/guide-pump-and-fan-affinity-laws.html">affinity laws guide</a> for where static head breaks this.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

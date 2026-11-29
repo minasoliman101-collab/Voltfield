@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Electricity Cost Calculator (kW to Annual Cost) | Voltfield</title>
+<title>Electricity Cost Calculator: kW to Annual Cost | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/electricity-cost.html">
-<meta name="description" content="Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.">
+<meta name="description" content="Electricity cost calculator: annual cost = kW × hours × $/kWh. Free calculator and a table of the yearly cost of continuous loads at rates from 8 to 20 cents per kWh.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Electricity Cost Calculator">
-<meta property="og:description" content="Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.">
+<meta property="og:title" content="Electricity Cost Calculator: kW to Annual Cost">
+<meta property="og:description" content="Electricity cost calculator: annual cost = kW × hours × $/kWh. Free calculator and a table of the yearly cost of continuous loads at rates from 8 to 20 cents per kWh.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/electricity-cost.html">
 <meta property="og:image" content="https://voltfield.org/social/social-electricity-cost.jpg">
@@ -18,19 +18,108 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-electricity-cost.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Electricity Cost Calculator","item":"https://voltfield.org/calculators/electricity-cost.html"}
- ]},
- {"@type":"WebPage","name":"Electricity Cost Calculator","description":"Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.","url":"https://voltfield.org/calculators/electricity-cost.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Electricity Cost Calculator","description":"Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.","url":"https://voltfield.org/calculators/electricity-cost.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Electricity Cost calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Energy cost is power times time times the rate: kW x hours x price per kWh. A 10 kW load running around the clock uses 240 kWh a day and 87,600 kWh a year. At $0.12 per kWh that is $10,512 a year. For a load that runs continuously, a useful shortcut follows from the 8,760 hours in a year: each kilowatt costs 8,760 times the rate per year, which at $0.12 is about $1,051 per kW."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This is the energy charge only. Commercial and industrial tariffs usually add a demand charge on the highest kW drawn in the billing period, which for a large steady load can rival the energy charge, and many add time-of-use rates, power factor penalties, fixed charges and taxes. It also assumes the load draws the same power for every hour it runs; use an average, not the nameplate, for equipment that cycles."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Electricity Cost Calculator",
+     "item": "https://voltfield.org/calculators/electricity-cost.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Electricity Cost Calculator",
+   "description": "Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.",
+   "url": "https://voltfield.org/calculators/electricity-cost.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Electricity Cost Calculator",
+   "description": "Work out what a load costs to run: kW, hours per day and the energy rate give kWh and cost per day, month and year. Free, no signup.",
+   "url": "https://voltfield.org/calculators/electricity-cost.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Electricity Cost calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Energy cost is power times time times the rate: kW x hours x price per kWh. A 10 kW load running around the clock uses 240 kWh a day and 87,600 kWh a year. At $0.12 per kWh that is $10,512 a year. For a load that runs continuously, a useful shortcut follows from the 8,760 hours in a year: each kilowatt costs 8,760 times the rate per year, which at $0.12 is about $1,051 per kW."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This is the energy charge only. Commercial and industrial tariffs usually add a demand charge on the highest kW drawn in the billing period, which for a large steady load can rival the energy charge, and many add time-of-use rates, power factor penalties, fixed charges and taxes. It also assumes the load draws the same power for every hour it runs; use an average, not the nameplate, for equipment that cycles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to run 1 kW for a year?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1 kW continuous is 8,760 kWh a year: $1,051 at 12 cents per kWh."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate electricity cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cost = kW × hours × price per kWh. A 1.5 kW heater run 8 hours a day for 30 days uses 360 kWh, $43 at 12 cents."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -125,6 +214,17 @@
   <p><b>Energy cost is power times time times the rate: kW &times; hours &times; price per kWh.</b> A 10 kW load running around the clock uses 240 kWh a day and 87,600 kWh a year. At $0.12 per kWh that is $10,512 a year.</p>
   <p>For a load that runs continuously, a useful shortcut follows from the 8,760 hours in a year: each kilowatt costs 8,760 times the rate per year, which at $0.12 is about $1,051 per kW.</p>
 
+  <h2 id="table">Annual cost table</h2>
+  <p>Energy charge for a load running all year (8,760 hours). Demand charges, fixed charges and taxes come on top.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Cost per year, continuous load</caption>
+    <tr><th scope="col">Load</th><th scope="col">$0.08/kWh</th><th scope="col">$0.12/kWh</th><th scope="col">$0.16/kWh</th><th scope="col">$0.20/kWh</th></tr>
+    <tr><td><b>0.1 kW</b></td><td>$70</td><td>$105</td><td>$140</td><td>$175</td></tr>
+    <tr><td><b>1 kW</b></td><td>$701</td><td>$1,051</td><td>$1,402</td><td>$1,752</td></tr>
+    <tr><td><b>10 kW</b></td><td>$7,008</td><td>$10,512</td><td>$14,016</td><td>$17,520</td></tr>
+    <tr><td><b>100 kW</b></td><td>$70,080</td><td>$105,120</td><td>$140,160</td><td>$175,200</td></tr>
+    <tr><td><b>1,000 kW</b></td><td>$700,800</td><td>$1,051,200</td><td>$1,401,600</td><td>$1,752,000</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">Energy (kWh) = load (kW) &times; hours of operation<br>Cost = energy (kWh) &times; rate (per kWh)</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -151,6 +251,16 @@
   <p>Using nameplate power for equipment that rarely runs at nameplate. Multiplying by a blended rate taken from one bill and applying it to a different load shape. Ignoring demand charges on a commercial account. Entering kVA where kW is needed, which overstates the energy by the power factor.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How much does it cost to run 1 kW for a year?</summary>
+    <p style="margin-top:10px">1 kW continuous is 8,760 kWh a year: <b>$1,051</b> at 12 cents per kWh.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate electricity cost?</summary>
+    <p style="margin-top:10px">Cost = kW &times; hours &times; price per kWh. A 1.5 kW heater run 8 hours a day for 30 days uses 360 kWh, $43 at 12 cents.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

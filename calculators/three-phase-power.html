@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Three-Phase Power Calculator (Line and Phase Values) | Voltfield</title>
+<title>Three-Phase Power Calculator and Formula (kW, kVA, Amps) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/three-phase-power.html">
 <meta property="og:url" content="https://voltfield.org/calculators/three-phase-power.html">
-<meta name="description" content="Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.">
+<meta name="description" content="Three-phase power formula and calculator: P = √3 × V × I × PF. Work out kW, kVA, kVAR or current from line voltage and current, with every form of the formula in one table.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Three-Phase Power Calculator">
-<meta property="og:description" content="Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.">
+<meta property="og:title" content="Three-Phase Power Calculator and Formula (kW, kVA, Amps)">
+<meta property="og:description" content="Three-phase power formula and calculator: P = √3 × V × I × PF. Work out kW, kVA, kVAR or current from line voltage and current, with every form of the formula in one table.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-three-phase-power.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-three-phase-power.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Three-Phase Power Calculator","item":"https://voltfield.org/calculators/three-phase-power.html"}
- ]},
- {"@type":"WebPage","name":"Three-Phase Power Calculator","description":"Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.","url":"https://voltfield.org/calculators/three-phase-power.html","dateModified":"2026-11-04","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Three-Phase Power Calculator","description":"Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.","url":"https://voltfield.org/calculators/three-phase-power.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Three-Phase Power calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Almost every three-phase mistake is a factor of 3 in the wrong place, and the reason is that the formula people memorise hides where it belongs. Power in a balanced three-phase system is 3 x line voltage x line current x power factor. The 3 is there because line voltage and phase voltage are not the same thing, and which one differs depends on how the windings are connected. In a wye, line voltage is 3 times phase voltage and the line current passes straight through one winding, so line and phase current are equal. In a delta it reverses: each winding sees full line voltage, while line current splits between two windings, so line current is 3 times winding current. Nameplates and meters give line values. The phase values are what you need when you are working inside a winding, checking one leg, or reading a current transformer."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"Everything here assumes a balanced load, meaning equal current in all three phases. On an unbalanced system the single-figure answer stops being meaningful: real power has to be summed per phase, and a neutral current appears that the balanced formula does not predict. It also assumes reasonably sinusoidal current, so a heavily non-linear load breaks the simple power-factor relationship, and it says nothing about which direction reactive power flows. The connection shown is the load's, which is not necessarily the transformer secondary's."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Three-Phase Power Calculator",
+     "item": "https://voltfield.org/calculators/three-phase-power.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Three-Phase Power Calculator",
+   "description": "Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.",
+   "url": "https://voltfield.org/calculators/three-phase-power.html",
+   "dateModified": "2026-11-04",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Three-Phase Power Calculator",
+   "description": "Solve for voltage, current, power or power factor in a balanced three-phase system, with line and phase values for delta and wye. Free, no signup.",
+   "url": "https://voltfield.org/calculators/three-phase-power.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Three-Phase Power calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Almost every three-phase mistake is a factor of 3 in the wrong place, and the reason is that the formula people memorise hides where it belongs. Power in a balanced three-phase system is 3 x line voltage x line current x power factor. The 3 is there because line voltage and phase voltage are not the same thing, and which one differs depends on how the windings are connected. In a wye, line voltage is 3 times phase voltage and the line current passes straight through one winding, so line and phase current are equal. In a delta it reverses: each winding sees full line voltage, while line current splits between two windings, so line current is 3 times winding current. Nameplates and meters give line values. The phase values are what you need when you are working inside a winding, checking one leg, or reading a current transformer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Everything here assumes a balanced load, meaning equal current in all three phases. On an unbalanced system the single-figure answer stops being meaningful: real power has to be summed per phase, and a neutral current appears that the balanced formula does not predict. It also assumes reasonably sinusoidal current, so a heavily non-linear load breaks the simple power-factor relationship, and it says nothing about which direction reactive power flows. The connection shown is the load's, which is not necessarily the transformer secondary's."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the formula for three-phase power?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "P = √3 × VLL × I × PF, in watts, with VLL the line-to-line voltage, I the line current and PF the power factor. Leave out PF and the result is apparent power in VA."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is there a square root of 3 in three-phase power?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Line-to-line voltage is √3 times the voltage across each phase in a wye system. Three phases each carrying VLN × I add up to 3 × VLN × I, which is √3 × VLL × I."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate three-phase power from amps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply 1.732 by the line-to-line voltage, the current and the power factor. At 480 V and 100 A with power factor 0.9 that is 74.8 kW."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -127,6 +224,18 @@
   <p>Power in a balanced three-phase system is &radic;3 &times; line voltage &times; line current &times; power factor. The &radic;3 is there because line voltage and phase voltage are not the same thing, and which one differs depends on how the windings are connected. In a wye, line voltage is &radic;3 times phase voltage and the line current passes straight through one winding, so line and phase current are equal. In a delta it reverses: each winding sees full line voltage, while line current splits between two windings, so line current is &radic;3 times winding current.</p>
   <p>Nameplates and meters give line values. The phase values are what you need when you are working inside a winding, checking one leg, or reading a current transformer.</p>
 
+  <h2 id="formulas">Three-phase power formulas</h2>
+  <p>Every form of the three-phase power equation, with V the line-to-line voltage and I the line current. &radic;3 is about 1.732.</p><div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Three-phase relationships</caption>
+    <tr><th scope="col">Quantity</th><th scope="col">Formula</th><th scope="col">Example: 480 V, 100 A, PF 0.9</th></tr>
+    <tr><td><b>Real power (kW)</b></td><td>P = &radic;3 &times; V &times; I &times; PF &divide; 1000</td><td>74.8 kW</td></tr>
+    <tr><td><b>Apparent power (kVA)</b></td><td>S = &radic;3 &times; V &times; I &divide; 1000</td><td>83.1 kVA</td></tr>
+    <tr><td><b>Reactive power (kVAR)</b></td><td>Q = &radic;3 &times; V &times; I &times; sin &phi; &divide; 1000</td><td>36.2 kVAR</td></tr>
+    <tr><td><b>Current from kW</b></td><td>I = P &times; 1000 &divide; (&radic;3 &times; V &times; PF)</td><td>100 A</td></tr>
+    <tr><td><b>Line voltage, wye</b></td><td>V<sub>LL</sub> = &radic;3 &times; V<sub>LN</sub></td><td>480 V = 1.732 &times; 277 V</td></tr>
+    <tr><td><b>Line current, delta</b></td><td>I<sub>L</sub> = &radic;3 &times; I<sub>phase</sub></td><td>100 A = 1.732 &times; 57.7 A</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">kW = &radic;3 &times; V<sub>line</sub> &times; I<sub>line</sub> &times; PF / 1000<br>kVA = &radic;3 &times; V<sub>line</sub> &times; I<sub>line</sub> / 1000<br>Wye: V<sub>phase</sub> = V<sub>line</sub> / &radic;3, I<sub>phase</sub> = I<sub>line</sub><br>Delta: V<sub>phase</sub> = V<sub>line</sub>, I<sub>phase</sub> = I<sub>line</sub> / &radic;3</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -153,6 +262,20 @@
   <p>Applying &radic;3 to a single-phase circuit, or omitting it from a three-phase one. Using phase voltage where the formula wants line voltage, which on a 480Y/277 system gives an answer low by a factor of 1.732. Dividing three-phase power by three to get per-phase power and then applying &radic;3 again. Treating a measured line current as the winding current in a delta load. Using the balanced formula on a visibly unbalanced panel. Reading kVA as kW, which only match at unity power factor.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the formula for three-phase power?</summary>
+    <p style="margin-top:10px">P = &radic;3 &times; V<sub>LL</sub> &times; I &times; PF, in watts, with V<sub>LL</sub> the line-to-line voltage, I the line current and PF the power factor. Leave out PF and the result is apparent power in VA.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Why is there a square root of 3 in three-phase power?</summary>
+    <p style="margin-top:10px">Line-to-line voltage is &radic;3 times the voltage across each phase in a wye system. Three phases each carrying V<sub>LN</sub> &times; I add up to 3 &times; V<sub>LN</sub> &times; I, which is &radic;3 &times; V<sub>LL</sub> &times; I.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you calculate three-phase power from amps?</summary>
+    <p style="margin-top:10px">Multiply 1.732 by the line-to-line voltage, the current and the power factor. At 480 V and 100 A with power factor 0.9 that is 74.8 kW.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ah to kWh Calculator (Amp-Hours to kWh) | Voltfield</title>
+<title>Amp Hours to kWh Calculator (and kWh to Amp Hours) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/ah-to-kwh.html">
-<meta name="description" content="Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.">
+<meta name="description" content="Convert amp hours to kWh: kWh = Ah × V ÷ 1000, and kWh to amp hours: Ah = kWh × 1000 ÷ V. Free calculator and a table for common 12, 24, 48 and 51.2 V batteries.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Ah to kWh Calculator">
-<meta property="og:description" content="Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.">
+<meta property="og:title" content="Amp Hours to kWh Calculator (and kWh to Amp Hours)">
+<meta property="og:description" content="Convert amp hours to kWh: kWh = Ah × V ÷ 1000, and kWh to amp hours: Ah = kWh × 1000 ÷ V. Free calculator and a table for common 12, 24, 48 and 51.2 V batteries.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/calculators/ah-to-kwh.html">
 <meta property="og:image" content="https://voltfield.org/social/social-ah-to-kwh.jpg">
@@ -18,19 +18,116 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-ah-to-kwh.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Ah to kWh Calculator","item":"https://voltfield.org/calculators/ah-to-kwh.html"}
- ]},
- {"@type":"WebPage","name":"Ah to kWh Calculator","description":"Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.","url":"https://voltfield.org/calculators/ah-to-kwh.html","dateModified":"2026-11-11","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Ah to kWh Calculator","description":"Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.","url":"https://voltfield.org/calculators/ah-to-kwh.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Ah to kWh calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Kilowatt-hours are amp-hours times nominal voltage, divided by a thousand. Amp-hours measure charge and kilowatt-hours measure energy, so there is no converting one to the other without the voltage. A 100 Ah battery is 1.2 kWh at 12 V and 4.8 kWh at 48 V. This is why cells and small batteries are quoted in amp-hours while storage systems are quoted in kWh or MWh. Energy is the figure that can be compared between systems at different voltages; amp-hours cannot."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The result is nameplate energy at nominal voltage. A battery's voltage falls as it discharges, so the energy actually delivered differs somewhat from this figure. It is also not usable energy: depth-of-discharge limits, conversion losses and capacity fade all reduce what a system can deliver, which is what the BESS sizing calculator accounts for."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Ah to kWh Calculator",
+     "item": "https://voltfield.org/calculators/ah-to-kwh.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Ah to kWh Calculator",
+   "description": "Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.",
+   "url": "https://voltfield.org/calculators/ah-to-kwh.html",
+   "dateModified": "2026-11-11",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Ah to kWh Calculator",
+   "description": "Convert battery amp-hours to kilowatt-hours and back at any nominal voltage, and see why Ah figures cannot be compared across voltages. Free, no signup.",
+   "url": "https://voltfield.org/calculators/ah-to-kwh.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Ah to kWh calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kilowatt-hours are amp-hours times nominal voltage, divided by a thousand. Amp-hours measure charge and kilowatt-hours measure energy, so there is no converting one to the other without the voltage. A 100 Ah battery is 1.2 kWh at 12 V and 4.8 kWh at 48 V. This is why cells and small batteries are quoted in amp-hours while storage systems are quoted in kWh or MWh. Energy is the figure that can be compared between systems at different voltages; amp-hours cannot."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The result is nameplate energy at nominal voltage. A battery's voltage falls as it discharges, so the energy actually delivered differs somewhat from this figure. It is also not usable energy: depth-of-discharge limits, conversion losses and capacity fade all reduce what a system can deliver, which is what the BESS sizing calculator accounts for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many kWh is a 100Ah 12V battery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1.2 kWh nameplate (100 × 12 ÷ 1000). Usable energy is less: about 0.6 kWh for lead-acid used to 50%, and about 1.1 kWh for lithium iron phosphate used to 90%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you convert kWh to amp hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ah = kWh × 1000 ÷ V. 10 kWh at 48 V is about 208 Ah."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why can’t you compare amp hours across voltages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Amp hours measure charge, not energy. A 100 Ah battery at 48 V stores four times the energy of a 100 Ah battery at 12 V. Compare kWh."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -125,6 +222,20 @@
   <p><b>Kilowatt-hours are amp-hours times nominal voltage, divided by a thousand.</b> Amp-hours measure charge and kilowatt-hours measure energy, so there is no converting one to the other without the voltage. A 100 Ah battery is 1.2 kWh at 12 V and 4.8 kWh at 48 V.</p>
   <p>This is why cells and small batteries are quoted in amp-hours while storage systems are quoted in kWh or MWh. Energy is the figure that can be compared between systems at different voltages; amp-hours cannot.</p>
 
+  <h2 id="table">Amp hours to kWh table</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">Nameplate energy, kWh</caption>
+    <tr><th scope="col">Amp hours</th><th scope="col">12 V</th><th scope="col">24 V</th><th scope="col">48 V</th><th scope="col">51.2 V</th></tr>
+    <tr><td><b>50</b></td><td>0.60</td><td>1.20</td><td>2.40</td><td>2.56</td></tr>
+    <tr><td><b>100</b></td><td>1.20</td><td>2.40</td><td>4.80</td><td>5.12</td></tr>
+    <tr><td><b>150</b></td><td>1.80</td><td>3.60</td><td>7.20</td><td>7.68</td></tr>
+    <tr><td><b>200</b></td><td>2.40</td><td>4.80</td><td>9.60</td><td>10.24</td></tr>
+    <tr><td><b>280</b></td><td>3.36</td><td>6.72</td><td>13.44</td><td>14.34</td></tr>
+    <tr><td><b>300</b></td><td>3.60</td><td>7.20</td><td>14.40</td><td>15.36</td></tr>
+    <tr><td><b>400</b></td><td>4.80</td><td>9.60</td><td>19.20</td><td>20.48</td></tr>
+    <tr><td><b>1000</b></td><td>12.00</td><td>24.00</td><td>48.00</td><td>51.20</td></tr>
+  </table></div>
+
   <h2>The formula</h2>
     <div class="formula">kWh = Ah &times; V / 1000<br>Ah = kWh &times; 1000 / V</div>
     <div class="tblwrap"><table class="famtable"><tbody>
@@ -151,6 +262,20 @@
   <p>Comparing amp-hour ratings of batteries at different voltages. Using charging voltage or full-charge voltage in place of nominal voltage. Treating nameplate kWh as usable kWh. Adding the amp-hours of cells wired in series, where the voltage adds and the amp-hours do not.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How many kWh is a 100Ah 12V battery?</summary>
+    <p style="margin-top:10px"><b>1.2 kWh</b> nameplate (100 &times; 12 &divide; 1000). Usable energy is less: about 0.6 kWh for lead-acid used to 50%, and about 1.1 kWh for lithium iron phosphate used to 90%.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How do you convert kWh to amp hours?</summary>
+    <p style="margin-top:10px">Ah = kWh &times; 1000 &divide; V. 10 kWh at 48 V is about 208 Ah.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Why can&rsquo;t you compare amp hours across voltages?</summary>
+    <p style="margin-top:10px">Amp hours measure charge, not energy. A 100 Ah battery at 48 V stores four times the energy of a 100 Ah battery at 12 V. Compare kWh.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>

@@ -3,34 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arc-Flash Incident Energy Calculator | Voltfield</title>
+<title>Arc Flash Calculator: Incident Energy and Arc Flash Boundary | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/arc-flash.html">
 <meta property="og:url" content="https://voltfield.org/calculators/arc-flash.html">
-<meta name="description" content="Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.">
+<meta name="description" content="Estimate arc-flash incident energy and the arc flash boundary from bolted fault current, clearing time and working distance. What the numbers mean for PPE, and the limits of a quick estimate.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Arc-Flash Incident Energy Calculator">
-<meta property="og:description" content="Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.">
+<meta property="og:title" content="Arc Flash Calculator: Incident Energy and Arc Flash Boundary">
+<meta property="og:description" content="Estimate arc-flash incident energy and the arc flash boundary from bolted fault current, clearing time and working distance. What the numbers mean for PPE, and the limits of a quick estimate.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Arc-Flash Incident Energy Calculator","item":"https://voltfield.org/calculators/arc-flash.html"}
- ]},
- {"@type":"WebPage","name":"Arc-Flash Incident Energy Calculator","description":"Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.","url":"https://voltfield.org/calculators/arc-flash.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Arc-Flash Incident Energy Calculator","description":"Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.","url":"https://voltfield.org/calculators/arc-flash.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Arc-Flash Incident Energy calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Incident energy is the thermal energy an arc would deliver to a surface at a working distance, in calories per square centimeter. It determines the PPE category and the arc-flash boundary that must appear on the equipment label. Two inputs dominate it, and only one is obvious: available fault current, and how long the upstream device takes to clear. Halving clearing time roughly halves incident energy, which is why protection settings matter more to arc-flash exposure than almost anything else."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"The Lee equation is a theoretical open-air model and tends to be conservative. The Doughty equations used at 600 V and below are empirical, and valid only within the 16–50 kA range they were fitted to. Neither models electrode configuration, arc gap or enclosure size the way the IEEE 1584 arcing-current method does. This is a screening estimate only. Labeling and PPE selection require a full study by a qualified engineer."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Arc-Flash Incident Energy Calculator",
+     "item": "https://voltfield.org/calculators/arc-flash.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Arc-Flash Incident Energy Calculator",
+   "description": "Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.",
+   "url": "https://voltfield.org/calculators/arc-flash.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Arc-Flash Incident Energy Calculator",
+   "description": "Estimate arc-flash incident energy and boundary with the Lee and Doughty equations, as a first pass before a full IEEE 1584 study. Free, no signup.",
+   "url": "https://voltfield.org/calculators/arc-flash.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Arc-Flash Incident Energy calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Incident energy is the thermal energy an arc would deliver to a surface at a working distance, in calories per square centimeter. It determines the PPE category and the arc-flash boundary that must appear on the equipment label. Two inputs dominate it, and only one is obvious: available fault current, and how long the upstream device takes to clear. Halving clearing time roughly halves incident energy, which is why protection settings matter more to arc-flash exposure than almost anything else."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Lee equation is a theoretical open-air model and tends to be conservative. The Doughty equations used at 600 V and below are empirical, and valid only within the 16–50 kA range they were fitted to. Neither models electrode configuration, arc gap or enclosure size the way the IEEE 1584 arcing-current method does. This is a screening estimate only. Labeling and PPE selection require a full study by a qualified engineer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is incident energy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The heat energy reaching a surface at the working distance during an arc flash, in cal/cm². It rises with arcing current and with how long the protective device takes to clear the fault."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the arc flash boundary?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The distance from the arc at which incident energy falls to 1.2 cal/cm², the level associated with the onset of a second-degree burn on bare skin. See arc flash boundary basics."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can this replace an arc flash study?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Labels and PPE selection must come from an arc flash risk assessment by a qualified person, under NFPA 70E, using the full IEEE 1584 method and the actual system data."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -166,6 +263,20 @@
   <p>Treating a screening number as a labeling result. Using a clearing time from the device curve without accounting for the arcing current being lower than bolted fault current, which can put the device on a slower part of its curve. Assuming higher fault current always means higher incident energy — sometimes it clears the device faster and lowers it.</p>
 
   <div class="ad-unit" data-ad="incontent"></div>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is incident energy?</summary>
+    <p style="margin-top:10px">The heat energy reaching a surface at the working distance during an arc flash, in cal/cm&sup2;. It rises with arcing current and with how long the protective device takes to clear the fault.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the arc flash boundary?</summary>
+    <p style="margin-top:10px">The distance from the arc at which incident energy falls to 1.2 cal/cm&sup2;, the level associated with the onset of a second-degree burn on bare skin. See <a class="inline" href="/guide-arc-flash-boundary-basics.html">arc flash boundary basics</a>.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Can this replace an arc flash study?</summary>
+    <p style="margin-top:10px">No. Labels and PPE selection must come from an arc flash risk assessment by a qualified person, under NFPA 70E, using the full IEEE 1584 method and the actual system data.</p>
+  </details>
 
   <h2 id="embed">Embed this calculator</h2>
   <p>Writing about this, or teaching it? Paste the snippet below into any web page to put a working copy of the calculator above on it. It is free, it is the same calculator as the one on this page, and nothing the reader types is sent anywhere. It keeps a link back here for the method. <a class="inline" href="/embed-calculators.html">All embeddable calculators and options</a>.</p>
