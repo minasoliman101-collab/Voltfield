@@ -6,13 +6,13 @@
 <title>Solar Inverters: String, Central &amp; Hybrid | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/renewables/solar-inverters.html">
 <meta property="og:url" content="https://voltfield.org/renewables/solar-inverters.html">
-<meta name="description" content="String, central, commercial and hybrid PV inverters: ratings, MPPT granularity, UL 1741 SB certification and indicative lead times.">
+<meta name="description" content="String, central, commercial and hybrid PV inverters: ratings, MPPT granularity and UL 1741 SB certification.">
 <meta name="keywords" content="solar inverter, string inverter, central inverter, hybrid inverter, UL 1741 SB, DC AC ratio, MPPT">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Solar Inverters">
-<meta property="og:description" content="String, central, commercial and hybrid PV inverters: ratings, MPPT granularity, UL 1741 SB certification and indicative lead times.">
+<meta property="og:description" content="String, central, commercial and hybrid PV inverters: ratings, MPPT granularity and UL 1741 SB certification.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-renewables.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Renewables","item":"https://voltfield.org/renewables.html"},
    {"@type":"ListItem","position":3,"name":"Solar Inverters","item":"https://voltfield.org/renewables/solar-inverters.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Solar Inverters","description":"String, central, commercial three-phase and hybrid PV inverters, with configurations, grid support certification and indicative lead times.","url":"https://voltfield.org/renewables/solar-inverters.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Solar Inverters","description":"String, central, commercial three-phase and hybrid PV inverters, with configurations and grid support certification.","url":"https://voltfield.org/renewables/solar-inverters.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"Is string or central cheaper overall?","acceptedAnswer":{"@type":"Answer","text":"Central inverters are cheaper on equipment cost per watt at utility scale, and that gap is real. String inverters recover some of it through higher availability, finer MPPT on non-uniform sites, and the elimination of DC recombiners and the long DC runs feeding them. The comparison only resolves at the level of a specific site layout, which is why generic answers are unhelpful."}},
    {"@type":"Question","name":"What DC/AC ratio should I use?","acceptedAnswer":{"@type":"Answer","text":"Most utility-scale projects land somewhere between roughly 1.2 and 1.4, but that range is an observation rather than a recommendation. The correct value depends on the irradiance profile, the temperature regime and how the offtake values peak power against total energy. It should come out of a production model for the actual site."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>Central Inverters</b>One large converter per block, fed by recombiners. Lowest cost per watt at scale.</td>
         <td class="num">1&ndash;5 MW<br>1500 V DC input<br>Skid or container mounted</td>
-        <td><span class="lt long">~36 weeks</span></td>
         <td class="num">UL 1741 SB<br>IEEE 1547<br>IEEE 2800</td>
       </tr>
       <tr>
         <td><b>String Inverters</b>Many smaller converters distributed across the array. A failure costs a fraction of output, not a block.</td>
         <td class="num">100&ndash;350 kW<br>1500 V DC input<br>Pole or rack mounted</td>
-        <td><span class="lt mid">~20 weeks</span></td>
         <td class="num">UL 1741 SB<br>IEEE 1547</td>
       </tr>
       <tr>
         <td><b>Commercial Three-Phase</b>Rooftop and carport scale, frequently with integrated monitoring and rapid shutdown.</td>
         <td class="num">30&ndash;125 kW<br>480 V AC output<br>Transformerless</td>
-        <td><span class="lt short">~12 weeks</span></td>
         <td class="num">UL 1741 SA/SB<br>NEC 690.12</td>
       </tr>
       <tr>
         <td><b>Hybrid PV + Storage Inverters</b>Shares a DC bus between array and battery, so one conversion stage serves both.</td>
         <td class="num">50&ndash;250 kW<br>Bidirectional DC port<br>DC-coupled storage</td>
-        <td><span class="lt mid">~18 weeks</span></td>
         <td class="num">UL 1741 SB<br>UL 9540 (system)</td>
       </tr>
     </tbody>
@@ -249,25 +245,6 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
 
   <h3>How long do inverters actually last?</h3>
   <p>Considerably less than the modules they serve. Ten to fifteen years is a reasonable planning assumption, against a twenty-five to thirty-year module life, which means at least one replacement across the plant's life. Financial models that assume otherwise are understating operating cost, and platform longevity is worth weighting during selection.</p>
-
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Controller%20Boards%2C%20HMIs%20%26%20Industrial%20Power%20Supplies"><h3>Controller Boards, HMIs &amp; Industrial Power Supplies</h3><p>21 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=DC-Link%20Film%20Capacitors"><h3>DC-Link Film Capacitors</h3><p>18 documented configurations &middot; ~12 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=EMI%20Filters%20%26%20Surge%20Components"><h3>EMI Filters &amp; Surge Components</h3><p>12 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Filter%20Inductors%20%26%20Magnetics"><h3>Filter Inductors &amp; Magnetics</h3><p>12 documented configurations &middot; ~12 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Gate%20Driver%20Boards"><h3>Gate Driver Boards</h3><p>9 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Heat%20Sinks%2C%20Cold%20Plates%20%26%20Fan%20Trays"><h3>Heat Sinks, Cold Plates &amp; Fan Trays</h3><p>12 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=IGBT%20%26%20SiC%20Power%20Modules"><h3>IGBT &amp; SiC Power Modules</h3><p>36 documented configurations &middot; ~16 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=PV%20Power%20Optimizers"><h3>PV Power Optimizers</h3><p>16 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Sensors%20%26%20Transducers"><h3>Sensors &amp; Transducers</h3><p>21 documented configurations &middot; ~6 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Wiring%20Harnesses%20%26%20Cable%20Assemblies"><h3>Wiring Harnesses &amp; Cable Assemblies</h3><p>12 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Central%20Inverters%20(Utility)"><h3>Central Inverters (Utility)</h3><p>6 documented configurations &middot; ~28 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Medium-Voltage%20PCS%20Skids"><h3>Medium-Voltage PCS Skids</h3><p>12 documented configurations &middot; ~32 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=String%20Inverters%20(FEOC-Clean)"><h3>String Inverters (FEOC-Clean)</h3><p>24 documented configurations &middot; ~20 wk</p></a>
-    </div>
 
 </div>
 

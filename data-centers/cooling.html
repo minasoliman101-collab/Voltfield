@@ -6,13 +6,13 @@
 <title>Data Center Cooling: CDU, CRAH &amp; Chillers | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/cooling.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/cooling.html">
-<meta name="description" content="Compare CDUs, CRAH/CRAC units, rear-door heat exchangers and chillers for data centers. Where liquid cooling becomes necessary, and indicative lead times.">
+<meta name="description" content="Compare CDUs, CRAH/CRAC units, rear-door heat exchangers and chillers for data centers. Where liquid cooling becomes necessary.">
 <meta name="keywords" content="data center cooling, coolant distribution unit, CDU liquid cooling, CRAH CRAC units, rear door heat exchanger, data center chiller lead time">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Cooling">
-<meta property="og:description" content="Compare CDUs, CRAH/CRAC units, rear-door heat exchangers and chillers for data centers. Where liquid cooling becomes necessary, and indicative lead times.">
+<meta property="og:description" content="Compare CDUs, CRAH/CRAC units, rear-door heat exchangers and chillers for data centers. Where liquid cooling becomes necessary.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Cooling","item":"https://voltfield.org/data-centers/cooling.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Cooling","description":"CDU, CRAH/CRAC, rear-door heat exchanger and chiller families used in data center cooling, with configurations and indicative lead times.","url":"https://voltfield.org/data-centers/cooling.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Cooling","description":"CDU, CRAH/CRAC, rear-door heat exchanger and chiller families used in data center cooling and with configurations.","url":"https://voltfield.org/data-centers/cooling.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"At what rack density does air cooling stop working?","acceptedAnswer":{"@type":"Answer","text":"There is no hard line, but around 30 to 40 kW per rack moving sufficient air becomes impractical, both in airflow required and fan power to move it. Above that, heat is generally picked up in liquid closer to the source."}},
    {"@type":"Question","name":"What does a coolant distribution unit actually do?","acceptedAnswer":{"@type":"Answer","text":"It separates two water loops. Facility water is comparatively dirty and variable, while the technology loop reaching server cold plates needs tightly controlled chemistry, temperature and pressure. The CDU is the controlled interface between them and is usually where liquid-path redundancy is implemented."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>Coolant Distribution Units (CDU)</b>The interface between a facility water loop and the technology loop that reaches the servers.</td>
         <td class="num">300 kW &ndash; 1.4 MW<br>Liquid-liquid or liquid-air<br>N or N+1</td>
-        <td><span class="lt mid">~20 weeks</span></td>
         <td class="num">ASHRAE<br>UL 60335</td>
       </tr>
       <tr>
         <td><b>CRAH / CRAC Units</b>Room-level air cooling. CRAH uses chilled water; CRAC has its own refrigeration circuit.</td>
         <td class="num">30&ndash;300 kW<br>Chilled water or DX<br>Upflow or downflow</td>
-        <td><span class="lt mid">~18 weeks</span></td>
         <td class="num">ASHRAE 90.4<br>AHRI</td>
       </tr>
       <tr>
         <td><b>Rear-Door Heat Exchangers</b>Captures heat at the rack before it reaches the room. Passive versions add no fan power.</td>
         <td class="num">35&ndash;100 kW per rack<br>Passive or active<br>600 / 750 mm</td>
-        <td><span class="lt short">~14 weeks</span></td>
         <td class="num">ASHRAE</td>
       </tr>
       <tr>
         <td><b>Dry Coolers &amp; Chillers</b>Where the heat finally leaves the site. Adiabatic units trade water consumption for capacity on hot days.</td>
         <td class="num">40&ndash;600 tons<br>Air-cooled chiller / dry cooler / adiabatic<br>R-134a / R-513A / R-1234ze</td>
-        <td><span class="lt mid">~24 weeks</span></td>
         <td class="num">AHRI 550/590<br>ASHRAE</td>
       </tr>
     </tbody>
@@ -250,25 +246,15 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <h3>Is a lower PUE always the right target?</h3>
   <p>Not necessarily. PUE is a ratio, and it can be improved by measures that raise total energy or that trade water for electricity. It is a useful comparison metric, not an objective function &mdash; optimizing it directly can produce decisions that are worse overall.</p>
 
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Coolant%20Distribution%20Units%20(CDU)"><h3>Coolant Distribution Units (CDU)</h3><p>16 documented configurations &middot; ~20 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=CRAH%20%2F%20CRAC%20Units"><h3>CRAH / CRAC Units</h3><p>16 documented configurations &middot; ~18 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Dry%20Coolers%20%26%20Chillers"><h3>Dry Coolers &amp; Chillers</h3><p>36 documented configurations &middot; ~24 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Rear-Door%20Heat%20Exchangers"><h3>Rear-Door Heat Exchangers</h3><p>16 documented configurations &middot; ~14 wk</p></a>
-    </div>
-
 </div>
 
 <section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>Specifying cooling equipment?</h3>
-      <p>Every family is in the <a href="/voltfield-supply-catalog.html">Spec Library</a> with its configuration axes, the standards it is built to, its indicative lead time and its market price band. Take the specification to whoever supplies it &mdash; Voltfield sells nothing and is not a route to any of it.</p>
+      <h3>Writing the specification?</h3>
+      <p>The specification checklist covers what a complete equipment specification has to state. The templates cover the request for quotation, the bid tabulation and the purchase order.</p>
     </div>
-    <a class="ctabtn" href="/voltfield-supply-catalog.html?sector=dc&amp;cat=Cooling">Browse cooling specs &rsaquo;</a>
+    <a class="ctabtn" href="/specification-checklist.html">Open the checklist &rsaquo;</a>
   </div>
 </section>
 

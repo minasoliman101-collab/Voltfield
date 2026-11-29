@@ -6,13 +6,13 @@
 <title>Data Center Transformers: Specs &amp; Lead Times | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/transformers.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/transformers.html">
-<meta name="description" content="Compare pad-mount, large power, dry-type and K-rated transformers for data centers: specifications, indicative lead times, and what to settle in the spec.">
+<meta name="description" content="Compare pad-mount, large power, dry-type and K-rated transformers for data centers: specifications, and what to settle in the spec.">
 <meta name="keywords" content="data center transformers, pad-mount transformer specifications, large power transformer lead time, dry-type transformer data center, K-rated transformer, transformer procurement">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Data Center Transformers — Specifications &amp; Lead Times">
-<meta property="og:description" content="Compare pad-mount, large power, dry-type and K-rated transformers for data centers: specifications, indicative lead times, and what to settle in the spec.">
+<meta property="og:description" content="Compare pad-mount, large power, dry-type and K-rated transformers for data centers: specifications, and what to settle in the spec.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Transformers","item":"https://voltfield.org/data-centers/transformers.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Transformers","description":"Transformer families used in data center electrical distribution, with specifications, configuration axes and indicative lead times.","url":"https://voltfield.org/data-centers/transformers.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Transformers","description":"Transformer families used in data center electrical distribution, with specifications and configuration axes.","url":"https://voltfield.org/data-centers/transformers.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"Which transformer type do data centers actually use?","acceptedAnswer":{"@type":"Answer","text":"Usually more than one. A pad-mount transformer steps utility medium voltage down to the 480V the building distributes. Dry-type or cast-resin units sit indoors closer to the load. Large power transformers appear only where the campus takes power at transmission voltage. K-rated isolation transformers handle harmonic-heavy loads."}},
    {"@type":"Question","name":"Why does transformer impedance matter for data centers?","acceptedAnswer":{"@type":"Answer","text":"Impedance (%Z) sets how much fault current can reach everything downstream. A lower %Z means a stiffer source and a HIGHER available fault current, which drives the interrupting rating you need on the main breaker. Choosing a transformer on kVA alone and ignoring %Z is how switchgear ends up under-rated."}},
@@ -154,38 +154,32 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>Pad-Mount Transformers</b>The workhorse: utility MV down to building distribution voltage, outdoors on a pad.</td>
         <td class="num">75–2,500 kVA<br>12.47 / 24.94 / 34.5 kV<br>Loop or radial</td>
-        <td><span class="lt long">~85 weeks</span></td>
         <td class="num">IEEE C57<br>DOE efficiency</td>
       </tr>
       <tr>
         <td><b>Large Power Transformers</b>Only where a campus takes power at transmission voltage rather than distribution voltage.</td>
         <td class="num">60–345 MVA<br>138 / 230 / 345 kV<br>ONAN / ONAF / OFAF</td>
-        <td><span class="lt long">~160 weeks</span></td>
         <td class="num">IEEE C57<br>ANSI</td>
       </tr>
       <tr>
         <td><b>Dry-Type / Cast-Resin</b>Indoor, air-cooled, closer to the load. No liquid, so no containment or fire-separation burden.</td>
         <td class="num">15–1,500 kVA<br>AN / AF<br>80 / 115 / 150 °C rise</td>
-        <td><span class="lt mid">~30 weeks</span></td>
         <td class="num">UL 1561<br>IEEE C57.12.01</td>
       </tr>
       <tr>
         <td><b>Isolation / K-Rated</b>For harmonic-heavy loads. The K-factor states how much harmonic heating the unit is built to survive.</td>
         <td class="num">15–150 kVA<br>K-4 / K-13 / K-20<br>Single or double shield</td>
-        <td><span class="lt short">~18 weeks</span></td>
         <td class="num">UL 1561</td>
       </tr>
     </tbody>
   </table>
   </div>
-
-  <div class="callout"><b>How to read these lead times.</b> They are indicative modeled ranges for North America, reviewed monthly, not quotations and not a commitment of available inventory. They exist to help you sequence a project, not to price one. Every figure and the basis behind it is published on the <a class="inline" href="/lead-time-index.html">Equipment Lead-Time Index</a>, and the derivation is described on the <a class="inline" href="/methodology.html">methodology page</a>. Actual lead time is set by the distributor, mill or OEM that ultimately fulfills the order.</div>
 
   <h2>Specifications that decide the selection</h2>
   <p>Four numbers do most of the work. Getting any of them wrong tends to surface late, when the fix is expensive.</p>
@@ -255,34 +249,15 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <h3>Can a dry-type unit substitute for a pad-mount to save time?</h3>
   <p>Rarely. They solve different problems — indoor air-cooled versus outdoor liquid-filled, and different voltage classes. The much shorter dry-type lead time makes the substitution tempting, but the voltage class and installation location usually rule it out.</p>
 
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=De-Energized%20Tap%20Changers"><h3>De-Energized Tap Changers</h3><p>27 documented configurations &middot; ~16 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Electrical%20Steel%20%26%20Core%20Laminations"><h3>Electrical Steel &amp; Core Laminations</h3><p>24 documented configurations &middot; ~26 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Insulating%20Oils%20%26%20Dielectric%20Fluids"><h3>Insulating Oils &amp; Dielectric Fluids</h3><p>9 documented configurations &middot; ~4 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Magnet%20Wire%20%26%20Winding%20Conductor"><h3>Magnet Wire &amp; Winding Conductor</h3><p>24 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Tanks%2C%20Skids%20%26%20Fabricated%20Steel"><h3>Tanks, Skids &amp; Fabricated Steel</h3><p>16 documented configurations &middot; ~22 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Transformer%20Bushings"><h3>Transformer Bushings</h3><p>60 documented configurations &middot; ~20 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Transformer%20Gauges%20%26%20Protective%20Devices"><h3>Transformer Gauges &amp; Protective Devices</h3><p>30 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Transformer%20Insulation%20%26%20Pressboard"><h3>Transformer Insulation &amp; Pressboard</h3><p>24 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Transformer%20Radiators%20%26%20Cooling%20Fans"><h3>Transformer Radiators &amp; Cooling Fans</h3><p>16 documented configurations &middot; ~12 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Dry-Type%20%2F%20Cast-Resin%20Transformers"><h3>Dry-Type / Cast-Resin Transformers</h3><p>36 documented configurations &middot; ~30 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Isolation%20%2F%20K-Rated%20Transformers"><h3>Isolation / K-Rated Transformers</h3><p>24 documented configurations &middot; ~18 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Large%20Power%20Transformers"><h3>Large Power Transformers</h3><p>45 documented configurations &middot; ~160 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Pad-Mount%20Transformers"><h3>Pad-Mount Transformers</h3><p>36 documented configurations &middot; ~85 wk</p></a>
-    </div>
-
 </div>
 
 <section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>Specifying a transformer?</h3>
-      <p>Every family is in the <a href="/voltfield-supply-catalog.html">Spec Library</a> with its configuration axes, the standards it is built to, its indicative lead time and its market price band. Take the specification to whoever supplies it &mdash; Voltfield sells nothing and is not a route to any of it.</p>
+      <h3>Writing the specification?</h3>
+      <p>The specification checklist covers what a complete equipment specification has to state. The templates cover the request for quotation, the bid tabulation and the purchase order.</p>
     </div>
-    <a class="ctabtn" href="/voltfield-supply-catalog.html?sector=dc&amp;cat=Transformers">Browse transformer specs &rsaquo;</a>
+    <a class="ctabtn" href="/specification-checklist.html">Open the checklist &rsaquo;</a>
   </div>
 </section>
 

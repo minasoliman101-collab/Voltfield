@@ -79,3 +79,7 @@
 .famimg{display:block;width:100%;max-width:320px;height:auto;
   border:1px solid var(--line);border-radius:var(--r);background:var(--card);
   margin:6px 0 2px}
+
+/* Nov 2026: with the lead-time and price columns gone, keep the family name
+   from being squeezed by the long specification column */
+.famtable td:first-child{min-width:190px}

@@ -6,13 +6,13 @@
 <title>Data Center Cable &amp; Busbar Reference | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/cabling.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/cabling.html">
-<meta name="description" content="MV and LV power cable, copper busbar and fiber trunks for data centers. Ampacity versus voltage drop, conduit fill, and indicative lead times.">
+<meta name="description" content="MV and LV power cable, copper busbar and fiber trunks for data centers. Ampacity versus voltage drop and conduit fill.">
 <meta name="keywords" content="data center cable sizing, MV power cable, LV power cable THHN XHHW, copper busbar, conduit fill, voltage drop cable sizing, fiber trunk assemblies">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Cabling &amp; Busbar">
-<meta property="og:description" content="MV and LV power cable, copper busbar and fiber trunks for data centers. Ampacity versus voltage drop, conduit fill, and indicative lead times.">
+<meta property="og:description" content="MV and LV power cable, copper busbar and fiber trunks for data centers. Ampacity versus voltage drop and conduit fill.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Cabling & Busbar","item":"https://voltfield.org/data-centers/cabling.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Cabling & Busbar","description":"MV and LV power cable, copper busbar and fiber trunk assemblies, with ampacity and voltage-drop guidance and indicative lead times.","url":"https://voltfield.org/data-centers/cabling.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Cabling & Busbar","description":"MV and LV power cable, copper busbar and fiber trunk assemblies, with ampacity and voltage-drop guidance.","url":"https://voltfield.org/data-centers/cabling.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"Should I use copper or aluminum cable?","acceptedAnswer":{"@type":"Answer","text":"On long feeders aluminum is routinely chosen and the saving is real. It needs a larger conductor for the same ampacity, terminations rated for it, and anti-oxidant treatment at joints. On branch circuits and inside equipment the handling penalty usually outweighs the material saving."}},
    {"@type":"Question","name":"Does ampacity or voltage drop decide conductor size?","acceptedAnswer":{"@type":"Answer","text":"Both, and both must be checked. Ampacity generally governs short runs, while past roughly a few hundred feet voltage drop tends to take over and force a larger conductor than heating alone would require."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>MV Power Cable</b>Medium-voltage feeders between the utility interface, transformers and switchgear.</td>
         <td class="num">5 / 15 / 35 kV<br>#2 &ndash; 750 kcmil<br>EPR or XLPE insulation</td>
-        <td><span class="lt mid">~18 weeks</span></td>
         <td class="num">ICEA, AEIC<br>UL MV-105</td>
       </tr>
       <tr>
         <td><b>LV Power Cable</b>Everything downstream of the main switchgear. The highest-volume item on the site.</td>
         <td class="num">#12 &ndash; 500 kcmil<br>THHN or XHHW-2<br>Copper or aluminum</td>
-        <td><span class="lt short">~6 weeks</span></td>
         <td class="num">UL 83, UL 44</td>
       </tr>
       <tr>
         <td><b>Copper Busbar</b>Rigid conductor inside switchgear, PDUs and ground systems.</td>
         <td class="num">1/2in &ndash; 4in wide<br>1/8in &ndash; 3/8in thick<br>Bare or tinned</td>
-        <td><span class="lt short">~10 weeks</span></td>
         <td class="num">ASTM B187</td>
       </tr>
       <tr>
         <td><b>Fiber Trunks &amp; Patch Panels</b>Structured cabling between rows, halls and the meet-me room.</td>
         <td class="num">OM3 / OM4 / OS2<br>12&ndash;144 fiber<br>LC / SC / MPO</td>
-        <td><span class="lt short">~8 weeks</span></td>
         <td class="num">TIA-568<br>UL 444</td>
       </tr>
     </tbody>
@@ -252,25 +248,15 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <h3>Why is conduit fill capped at 40% for three or more conductors?</h3>
   <p>The limits exist for heat dissipation and for the mechanical practicality of pulling without damaging insulation. The single-conductor limit is higher because there is nothing else in the raceway to bind against or heat.</p>
 
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Copper%20Busbar"><h3>Copper Busbar</h3><p>24 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Fiber%20Optic%20Trunk%20Assemblies%20%26%20Patch%20Panels"><h3>Fiber Optic Trunk Assemblies &amp; Patch Panels</h3><p>48 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=LV%20Power%20Cable"><h3>LV Power Cable</h3><p>24 documented configurations &middot; ~6 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=MV%20Power%20Cable"><h3>MV Power Cable</h3><p>30 documented configurations &middot; ~18 wk</p></a>
-    </div>
-
 </div>
 
 <section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>Specifying cable or busbar?</h3>
-      <p>Every family is in the <a href="/voltfield-supply-catalog.html">Spec Library</a> with its configuration axes, the standards it is built to, its indicative lead time and its market price band. Take the specification to whoever supplies it &mdash; Voltfield sells nothing and is not a route to any of it.</p>
+      <h3>Writing the specification?</h3>
+      <p>The specification checklist covers what a complete equipment specification has to state. The templates cover the request for quotation, the bid tabulation and the purchase order.</p>
     </div>
-    <a class="ctabtn" href="/voltfield-supply-catalog.html?sector=dc&amp;cat=Cabling%20%26%20Busbar">Browse cable specs &rsaquo;</a>
+    <a class="ctabtn" href="/specification-checklist.html">Open the checklist &rsaquo;</a>
   </div>
 </section>
 

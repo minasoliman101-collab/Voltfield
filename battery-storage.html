@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Utility-Scale Battery Storage Equipment | Voltfield">
-<meta property="og:description" content="DC blocks, PCS, BMS, fire suppression, and thermal management for BESS projects — 212 configurations with $/kWh benchmark ranges.">
+<meta property="og:description" content="DC blocks, PCS, BMS, fire suppression, and thermal management for BESS projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-battery-storage.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
    {"@type":"Question","name":"What's the current price range for BESS DC blocks?","acceptedAnswer":{"@type":"Answer","text":"LFP DC blocks are running roughly $110-140/kWh in the current market, above the roughly $117/kWh global turnkey average, as FEOC-compliant sourcing carries a premium for US buyers chasing tax credits."}},
    {"@type":"Question","name":"What does 4-hour BESS and C-rate mean?","acceptedAnswer":{"@type":"Answer","text":"It means the system can discharge its full rated power continuously for 4 hours -- C/4 in C-rate shorthand. Duration is set first and directly drives DC block count for a given power rating."}},
    {"@type":"Question","name":"What's the difference between grid-forming and grid-following PCS?","acceptedAnswer":{"@type":"Answer","text":"Grid-following PCS synchronizes to voltage and frequency the grid already provides; grid-forming PCS can establish that voltage and frequency itself, similar to a spinning generator."}},
-   {"@type":"Question","name":"What's included in the Storage sector?","acceptedAnswer":{"@type":"Answer","text":"DC blocks, PCS, BMS, EMS, fire suppression, and thermal management — 212 configurations built to NFPA 855 and UL 9540A."}},
+   {"@type":"Question","name":"What's included in the Storage sector?","acceptedAnswer":{"@type":"Answer","text":"DC blocks, PCS, BMS, EMS, fire suppression, and thermal management, built to NFPA 855 and UL 9540A."}},
    {"@type":"Question","name":"Is battery storage bigger than pumped hydro now?","acceptedAnswer":{"@type":"Answer","text":"Yes — global BESS capacity topped 250 GW in 2025, overtaking pumped hydro, per Rystad Energy's 2026 outlook."}}
  ]}
 ]}
@@ -111,14 +111,14 @@ html[data-theme="dark"] .nc-illus{background:rgba(16,27,45,.8);color:#9FB0C3}
 <section class="hero">
   <div class="hero-in">
     <nav aria-label="Breadcrumb" style="font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:14px"><a href="/" style="color:var(--slate);text-decoration:none">Home</a> / <span style="color:var(--ink)">Battery Storage</span></nav>
-    <div class="hero-eyebrow">Battery Storage · 212 configurations</div>
+    <div class="hero-eyebrow">Battery Storage</div>
     <h1>Utility-Scale Battery Storage Reference</h1>
     <p class="lede">DC blocks, PCS, BMS, fire suppression and thermal management for BESS projects &mdash; how a system is put together, and the codes that govern it.</p>
     <div class="hero-stats">
-      <div class="hstat"><div class="k">$110&ndash;140</div><div class="l">LFP DC block pricing, per kWh</div></div>
-      <div class="hstat"><div class="k">32 wk</div><div class="l">Grid-forming PCS lead time</div></div>
+      <div class="hstat"><div class="k">3</div><div class="l">Equipment categories</div></div>
       <div class="hstat"><div class="k">6</div><div class="l">Guides &amp; tools for this sector</div></div>
-      <div class="hstat"><div class="k">212</div><div class="l">Configurations</div></div>
+      <div class="hstat"><div class="k">43</div><div class="l">Free calculators</div></div>
+      <div class="hstat"><div class="k"><a href="/drawings/bess-single-line.html" style="color:inherit">SLD</a></div><div class="l">Battery storage single-line</div></div>
     </div>
   </div>
 </section>
@@ -164,7 +164,7 @@ html[data-theme="dark"] .nc-illus{background:rgba(16,27,45,.8);color:#9FB0C3}
     <summary>Read the full overview</summary>
     <div style="max-width:760px;display:grid;gap:14px;font-size:14.5px;color:var(--ink-2);line-height:1.65">
       <p>Turnkey pricing keeps falling — BloombergNEF's latest survey put the global average around $117/kWh, down roughly 31% year over year — though FEOC-compliant sourcing for US buyers chasing tax credits still carries a premium over that global average. At the same time, operators say the business itself has gotten more complex, shifting from simple energy arbitrage toward active risk management as markets like ERCOT mature.</p>
-      <p>The Storage sector covers DC block BESS units, PCS (power conversion system) and BMS, EMS, BESS fire suppression equipment, and thermal management — 212 configurations built to NFPA 855 and UL 9540A, configured and quoted against current lead times.</p>
+      <p>The Storage sector covers DC block BESS units, PCS (power conversion system) and BMS, EMS, BESS fire suppression equipment, and thermal management, built to NFPA 855 and UL 9540A, configured and quoted against current lead times.</p>
       <p>Sourcing storage components on a tax-credit-eligible project? See <a href="guide-feoc-compliance.html" style="color:var(--link);font-weight:600;text-decoration:underline">FEOC Compliance for Solar &amp; Storage</a>. Planning site layout around NFPA 855? See <a href="guide-bess-fire-safety-nfpa-855.html" style="color:var(--link);font-weight:600;text-decoration:underline">BESS Fire Safety Basics</a>.</p>
       <h3 id="dur" style="font-family:var(--disp);font-weight:700;font-size:20px;color:var(--ink);margin-top:10px">Duration and C-rate</h3>
       <p>A "4-hour BESS" means the system can discharge its full rated power continuously for 4 hours — the industry shorthand for that is <b>C-rate</b>, where a 4-hour system is C/4 (a quarter of capacity per hour) and a 1-hour system is 1C. Duration is set first, then it drives how many DC blocks get specified for a given power (MW) rating — a 100 MW / 4-hour project needs roughly four times the DC block count of a 100 MW / 1-hour project at the same power electronics. Most new US utility-scale BESS is now specified at 4 hours or longer, largely to qualify for ITC stacking and to better match evening peak-demand windows as solar penetration grows. See <a class="inline" href="guide-bess-c-rate.html">BESS C-Rate Explained</a> for why the C-rate the cells see differs from the headline figure.</p>
@@ -193,7 +193,7 @@ html[data-theme="dark"] .nc-illus{background:rgba(16,27,45,.8);color:#9FB0C3}
   </details>
   <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
     <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What's included in the Storage sector?</summary>
-    <p style="margin-top:10px;font-size:13.5px;color:var(--ink-2)">DC blocks, PCS, BMS, EMS, fire suppression, and thermal management — 212 configurations built to NFPA 855 and UL 9540A.</p>
+    <p style="margin-top:10px;font-size:13.5px;color:var(--ink-2)">DC blocks, PCS, BMS, EMS, fire suppression, and thermal management, built to NFPA 855 and UL 9540A.</p>
   </details>
   <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
     <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">Is battery storage bigger than pumped hydro now?</summary>
@@ -231,53 +231,6 @@ html[data-theme="dark"] .nc-illus{background:rgba(16,27,45,.8);color:#9FB0C3}
         <div class="nc-src"><span>Utility Dive</span><span class="go">Read article &#8599;</span></div>
       </div>
     </a>
-  </div>
-  </details>
-  <details class="sec-fold">
-    <summary><span class="section-eyebrow">Equipment families</span><h2>Every family, with its specs and lead time</h2><span class="sf-n">20 families</span></summary>
-    <p class="sectiondek">Each family opens in the <a href="voltfield-supply-catalog.html?sector=bess">Battery storage spec library</a> with its configurations and indicative lead time.</p>
-    <div id="famref-block">
-    <p class="fr-cat">Battery Components</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Battery%20Cells%20(Prismatic%20LFP%20%2F%20NMC)"><b>Battery Cells (Prismatic LFP / NMC)</b><span>12 configurations &middot; ~18 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Battery%20Modules%20%26%20Rack%20Hardware"><b>Battery Modules &amp; Rack Hardware</b><span>10 configurations &middot; ~14 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Battery%20Thermal%20Components"><b>Battery Thermal Components</b><span>8 configurations &middot; ~10 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=DC%20Contactors%2C%20Fuses%20%26%20Pre-Charge"><b>DC Contactors, Fuses &amp; Pre-Charge</b><span>10 configurations &middot; ~8 wk</span></a>
-    </div>
-    <p class="fr-cat">Controls (BMS/EMS)</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Battery%20Management%20Systems"><b>Battery Management Systems</b><span>12 configurations &middot; ~16 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Energy%20Management%20Systems"><b>Energy Management Systems</b><span>12 configurations &middot; ~18 wk</span></a>
-    </div>
-    <p class="fr-cat">Enclosures &amp; Integration</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Battery%20Racking%20%26%20Structural%20Steel"><b>Battery Racking &amp; Structural Steel</b><span>12 configurations &middot; ~14 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Containerized%20Enclosures"><b>Containerized Enclosures</b><span>12 configurations &middot; ~22 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Switchboard%20%2F%20AC%20Panels"><b>Switchboard / AC Panels</b><span>12 configurations &middot; ~14 wk</span></a>
-    </div>
-    <p class="fr-cat">Fire Suppression &amp; Safety</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Aerosol%20%2F%20Clean-Agent%20Suppression"><b>Aerosol / Clean-Agent Suppression</b><span>12 configurations &middot; ~14 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Fire%20Detection%20%26%20Suppression%20Components"><b>Fire Detection &amp; Suppression Components</b><span>16 configurations &middot; ~8 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Gas%20Detection%20%26%20Deflagration%20Panels"><b>Gas Detection &amp; Deflagration Panels</b><span>18 configurations &middot; ~12 wk</span></a>
-    </div>
-    <p class="fr-cat">Power Conversion</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Bi-Directional%20DC-DC"><b>Bi-Directional DC-DC</b><span>12 configurations &middot; ~20 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Grid-Following%20PCS"><b>Grid-Following PCS</b><span>3 configurations &middot; ~26 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Grid-Forming%20PCS"><b>Grid-Forming PCS</b><span>6 configurations &middot; ~32 wk</span></a>
-    </div>
-    <p class="fr-cat">Storage Blocks</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=LFP%20DC%20Blocks%20(5MWh)"><b>LFP DC Blocks (5MWh)</b><span>6 configurations &middot; ~30 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Modular%20Battery%20Racks"><b>Modular Battery Racks</b><span>12 configurations &middot; ~18 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=NMC%20DC%20Blocks"><b>NMC DC Blocks</b><span>3 configurations &middot; ~24 wk</span></a>
-    </div>
-    <p class="fr-cat">Thermal Management</p>
-    <div class="fr-grid">
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=HVAC%20%2F%20Chiller%20Units"><b>HVAC / Chiller Units</b><span>12 configurations &middot; ~16 wk</span></a>
-      <a class="fr-card" href="/voltfield-supply-catalog.html?q=Liquid%20Cooling%20Skids"><b>Liquid Cooling Skids</b><span>12 configurations &middot; ~20 wk</span></a>
-    </div>
   </div>
   </details>
 </div>

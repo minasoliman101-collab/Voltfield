@@ -6,13 +6,13 @@
 <title>BESS Enclosures &amp; Battery Modules | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/battery-storage/bess-enclosures.html">
 <meta property="og:url" content="https://voltfield.org/battery-storage/bess-enclosures.html">
-<meta name="description" content="Containerized BESS enclosures, battery modules and fire protection: configurations, UL 9540A and NFPA 855 considerations, and indicative lead times.">
+<meta name="description" content="Containerized BESS enclosures, battery modules and fire protection: configurations, UL 9540A and NFPA 855 considerations.">
 <meta name="keywords" content="BESS enclosure, containerized battery storage, LFP battery module, UL 9540A, NFPA 855, battery energy storage system">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="BESS Enclosures">
-<meta property="og:description" content="Containerized BESS enclosures, battery modules and fire protection: configurations, UL 9540A and NFPA 855 considerations, and indicative lead times.">
+<meta property="og:description" content="Containerized BESS enclosures, battery modules and fire protection: configurations, UL 9540A and NFPA 855 considerations.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-battery-storage.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Battery Storage","item":"https://voltfield.org/battery-storage.html"},
    {"@type":"ListItem","position":3,"name":"BESS Enclosures","item":"https://voltfield.org/battery-storage/bess-enclosures.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"BESS Enclosures and Battery Modules","description":"Containerized battery energy storage enclosures, modules and fire protection equipment, with configurations, standards and indicative lead times.","url":"https://voltfield.org/battery-storage/bess-enclosures.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"BESS Enclosures and Battery Modules","description":"Containerized battery energy storage enclosures, modules and fire protection equipment, with configurations and the standards that apply.","url":"https://voltfield.org/battery-storage/bess-enclosures.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"How much site area does a containerized BESS need?","acceptedAnswer":{"@type":"Answer","text":"Far more than the footprint of the enclosures. NFPA 855 separation distances between units, and between units and exposures, frequently drive the layout more than the equipment itself does. Those distances depend on the UL 9540A test evidence for the specific product, so the area requirement is not knowable until the product is chosen."}},
    {"@type":"Question","name":"Why is LFP now the default rather than NMC?","acceptedAnswer":{"@type":"Answer","text":"Thermal runaway behavior and cost. LFP has a higher onset temperature and releases less energy in a runaway event, which makes permitting materially easier, and it has become cheaper per kilowatt-hour for stationary use. NMC retains an energy density advantage that matters when space is severely constrained — which is rarely the binding constraint on a utility-scale site."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>20 ft Outdoor Enclosures</b>The current default for utility-scale and large C&amp;I. Self-contained, delivered with cells installed and commissioned on site.</td>
         <td class="num">3&ndash;6 MWh DC<br>LFP, liquid cooled<br>1000 / 1500 V DC</td>
-        <td><span class="lt long">~40 weeks</span></td>
         <td class="num">UL 9540<br>UL 9540A<br>NFPA 855</td>
       </tr>
       <tr>
         <td><b>Modular Cabinets</b>Free-standing outdoor cabinets. Used where a container will not fit, or where capacity is added in smaller steps.</td>
         <td class="num">100 kWh &ndash; 400 kWh<br>LFP, air or liquid<br>Wall or pad mounted</td>
-        <td><span class="lt mid">~24 weeks</span></td>
         <td class="num">UL 9540<br>NFPA 855<br>IEC 62619</td>
       </tr>
       <tr>
         <td><b>Battery Modules &amp; Racks</b>The replaceable unit inside an enclosure. Also bought separately for augmentation and warranty replacement.</td>
         <td class="num">5&ndash;10 kWh per module<br>Series strings to 1500 V<br>Rack-level BMS</td>
-        <td><span class="lt mid">~20 weeks</span></td>
         <td class="num">UL 1973<br>IEC 62619<br>UN 38.3</td>
       </tr>
       <tr>
         <td><b>Fire Suppression &amp; Detection</b>Off-gas detection, deflagration venting and suppression. Frequently the item that sets the permitting schedule.</td>
         <td class="num">Aerosol / clean agent / water<br>Off-gas or VESDA detection<br>Deflagration panels</td>
-        <td><span class="lt mid">~18 weeks</span></td>
         <td class="num">NFPA 855<br>NFPA 68 / 69<br>UL 9540A data</td>
       </tr>
     </tbody>
@@ -249,22 +245,6 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
 
   <h3>What actually fails first on these systems?</h3>
   <p>In field experience the cells are rarely the first problem. Thermal management components, contactors, communications between the BMS and the plant controller, and enclosure sealing account for a disproportionate share of downtime. Spares and service coverage for those items are worth more attention than they usually get during procurement.</p>
-
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Battery%20Cells%20(Prismatic%20LFP%20%2F%20NMC)"><h3>Battery Cells (Prismatic LFP / NMC)</h3><p>12 documented configurations &middot; ~18 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Battery%20Modules%20%26%20Rack%20Hardware"><h3>Battery Modules &amp; Rack Hardware</h3><p>10 documented configurations &middot; ~14 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Battery%20Thermal%20Components"><h3>Battery Thermal Components</h3><p>8 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=DC%20Contactors%2C%20Fuses%20%26%20Pre-Charge"><h3>DC Contactors, Fuses &amp; Pre-Charge</h3><p>10 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Battery%20Racking%20%26%20Structural%20Steel"><h3>Battery Racking &amp; Structural Steel</h3><p>12 documented configurations &middot; ~14 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Containerized%20Enclosures"><h3>Containerized Enclosures</h3><p>12 documented configurations &middot; ~22 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Switchboard%20%2F%20AC%20Panels"><h3>Switchboard / AC Panels</h3><p>12 documented configurations &middot; ~14 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=LFP%20DC%20Blocks%20(5MWh)"><h3>LFP DC Blocks (5MWh)</h3><p>6 documented configurations &middot; ~30 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Modular%20Battery%20Racks"><h3>Modular Battery Racks</h3><p>12 documented configurations &middot; ~18 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=NMC%20DC%20Blocks"><h3>NMC DC Blocks</h3><p>3 documented configurations &middot; ~24 wk</p></a>
-    </div>
 
 </div>
 

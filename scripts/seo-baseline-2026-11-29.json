@@ -322,5 +322,40 @@
         "position": null
       }
     ]
+  },
+  "glossary": {
+    "note": "Rebuilt as full references 2026-11-29 (scripts/glossary-deep.mjs, commit 4b14775): search-led titles, sections with tables, Common questions. Indexing requested by a scheduled task on 2026-12-01.",
+    "pages": [
+      {
+        "url": "/glossary/mccb.html",
+        "clicks": 0,
+        "impressions": 855,
+        "position": 46.7
+      },
+      {
+        "url": "/glossary/busway.html",
+        "clicks": 0,
+        "impressions": 641,
+        "position": 52.9
+      },
+      {
+        "url": "/glossary/k-factor.html",
+        "clicks": 0,
+        "impressions": 397,
+        "position": 72.8
+      },
+      {
+        "url": "/glossary/derating.html",
+        "clicks": 0,
+        "impressions": 314,
+        "position": 52.1
+      },
+      {
+        "url": "/glossary/gsu.html",
+        "clicks": 0,
+        "impressions": 229,
+        "position": 27.4
+      }
+    ]
   }
 }

@@ -6,13 +6,13 @@
 <title>BESS Balance of Plant &amp; MV Equipment | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/battery-storage/balance-of-plant.html">
 <meta property="og:url" content="https://voltfield.org/battery-storage/balance-of-plant.html">
-<meta name="description" content="MV step-up transformers, collector switchgear, protection relays and station service for battery storage, with indicative lead times and scope-split guidance.">
+<meta name="description" content="MV step-up transformers, collector switchgear, protection relays and station service for battery storage, with scope-split guidance.">
 <meta name="keywords" content="BESS balance of plant, MV step-up transformer, collector switchgear, plant controller, station service, storage interconnection">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Balance of Plant">
-<meta property="og:description" content="MV step-up transformers, collector switchgear, protection relays and station service for battery storage, with indicative lead times and scope-split guidance.">
+<meta property="og:description" content="MV step-up transformers, collector switchgear, protection relays and station service for battery storage, with scope-split guidance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-battery-storage.jpg">
 <meta property="og:image:width" content="1200">
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>MV Step-Up Transformers</b>Takes converter output to collector voltage. Often supplied on the PCS skid, but not always &mdash; confirm the scope split.</td>
         <td class="num">1&ndash;5 MVA<br>630 V to 13.8 / 34.5 kV<br>Pad-mount or substation type</td>
-        <td><span class="lt long">~60 weeks</span></td>
         <td class="num">IEEE C57.12<br>DOE 2016 efficiency</td>
       </tr>
       <tr>
         <td><b>Collector Switchgear</b>Combines block feeders onto the collector bus and provides the protection interface to the utility.</td>
         <td class="num">15&ndash;38 kV<br>Vacuum interrupters<br>Metal-clad or metal-enclosed</td>
-        <td><span class="lt long">~50 weeks</span></td>
         <td class="num">IEEE C37.20.2<br>IEEE C37.04</td>
       </tr>
       <tr>
         <td><b>Protection Relays &amp; Plant Controller</b>Executes the interconnection requirements &mdash; trip settings, ride-through, and the dispatch interface to the ISO.</td>
         <td class="num">Multifunction digital relays<br>DNP3 / IEC 61850<br>Redundant controllers</td>
-        <td><span class="lt mid">~24 weeks</span></td>
         <td class="num">IEEE 1547<br>IEEE C37.2<br>NERC CIP</td>
       </tr>
       <tr>
         <td><b>Auxiliary Power &amp; Station Service</b>Feeds thermal management, controls and lighting. Must remain available when the battery is not.</td>
         <td class="num">50&ndash;500 kVA<br>Utility or on-site backup<br>UPS-backed controls</td>
-        <td><span class="lt mid">~22 weeks</span></td>
         <td class="num">NEC Article 706<br>IEEE 446</td>
       </tr>
     </tbody>
@@ -249,17 +245,6 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
 
   <h3>Does a storage plant need station service if it has a battery?</h3>
   <p>Yes. The battery cannot power its own thermal management and controls under all the conditions in which those systems must run &mdash; including a fault that has isolated the plant, or a state of charge at the bottom of the range. Independent station service with UPS-backed controls is standard practice, and skipping it converts a minor event into an extended outage.</p>
-
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Aerosol%20%2F%20Clean-Agent%20Suppression"><h3>Aerosol / Clean-Agent Suppression</h3><p>12 documented configurations &middot; ~14 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Fire%20Detection%20%26%20Suppression%20Components"><h3>Fire Detection &amp; Suppression Components</h3><p>16 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Gas%20Detection%20%26%20Deflagration%20Panels"><h3>Gas Detection &amp; Deflagration Panels</h3><p>18 documented configurations &middot; ~12 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=HVAC%20%2F%20Chiller%20Units"><h3>HVAC / Chiller Units</h3><p>12 documented configurations &middot; ~16 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Liquid%20Cooling%20Skids"><h3>Liquid Cooling Skids</h3><p>12 documented configurations &middot; ~20 wk</p></a>
-    </div>
 
 </div>
 

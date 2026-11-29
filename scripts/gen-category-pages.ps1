@@ -1,5 +1,10 @@
 # Generates a category page per entry in category-intros.txt.
 #
+# SINCE 2026-11-30: this script still renders lead-time and price-band columns,
+# a family block linking into the noindexed catalog and a catalog banner. All
+# three were removed from the live pages by scripts/sector-cleanup.mjs. Re-run
+# that script after any regeneration.
+#
 # HAND EDITS: data-centers/grounding-bonding.html and monitoring-controls.html carry
 # a "What to settle in the specification" section, a visible FAQ and a FAQPage
 # JSON-LD node that category-intros.txt has no fields for. Port them before

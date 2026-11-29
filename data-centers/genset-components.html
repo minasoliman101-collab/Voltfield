@@ -6,12 +6,12 @@
 <title>Generator Set (Genset) Components Reference | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/genset-components.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/genset-components.html">
-<meta name="description" content="Genset components: alternators, engines, cooling and exhaust, fuel and starting systems, and controls. How each is specified, the standards, and lead times.">
+<meta name="description" content="Genset components: alternators, engines, cooling and exhaust, fuel and starting systems, and controls. How each is specified and the standards that apply.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Generator Set (Genset) Components Reference">
-<meta property="og:description" content="Genset components: alternators, engines, cooling and exhaust, fuel and starting systems, and controls. How each is specified, the standards, and lead times.">
+<meta property="og:description" content="Genset components: alternators, engines, cooling and exhaust, fuel and starting systems, and controls. How each is specified and the standards that apply.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Genset Components","item":"https://voltfield.org/data-centers/genset-components.html"}
  ]},
- {"@type":"CollectionPage","name":"Generator set components","description":"Genset Components: the families, how each is specified, the standards they are built to, indicative lead times and market price bands. Reference data, nothing for sale.","url":"https://voltfield.org/data-centers/genset-components.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","name":"Generator set components","description":"Genset Components: the families, how each is specified, the standards they are built to and market price bands. Reference data and nothing for sale.","url":"https://voltfield.org/data-centers/genset-components.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"What actually fails on a standby generator, and what governs where one can be installed?","acceptedAnswer":{"@type":"Answer","text":"A generator set is an assembly with three independent failure domains: the prime mover, the electrical machine, and everything that has to work before either of them does. Standby installations fail far more often on fuel condition, batteries and controls than on the engine itself, because those are the parts that sit idle between exercises. Emissions tier on the engine governs where a set may be installed and how many hours it may run, which is frequently a stricter constraint than its power rating."}}
  ]}
@@ -114,53 +114,40 @@
   <p>A generator set is an assembly with three independent failure domains: the prime mover, the electrical machine, and everything that has to work before either of them does. Standby installations fail far more often on fuel condition, batteries and controls than on the engine itself, because those are the parts that sit idle between exercises. Emissions tier on the engine governs where a set may be installed and how many hours it may run, which is frequently a stricter constraint than its power rating.</p>
 
   <h2>The 5 families in this category</h2>
-  <p>84 documented configurations in total, with indicative lead times from 8 to 38 weeks. Each family links to its own reference page.</p>
     <div class="tblwrap">
     <table class="famtable">
       <thead>
-        <tr><th scope="col">Family</th><th scope="col">How it is specified</th><th scope="col">Lead time</th><th scope="col">Indicative band</th><th scope="col">Standards</th></tr>
+        <tr><th scope="col">Family</th><th scope="col">How it is specified</th><th scope="col">Standards</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><b><a href="/voltfield-supply-catalog.html?q=Alternators%20%26%20Generator%20Ends">Alternators &amp; Generator Ends</a></b>24 documented configurations</td>
+          <td><b><a class="inline" href="/guide-generator-sizing.html">Alternators &amp; Generator Ends</a></b></td>
           <td class="num">Rating: 250kVA / 750kVA / 2000kVA / 3500kVA<br>Voltage: 480V / 4160V / 13.8kV<br>Excitation: PMG / Aux winding</td>
-          <td><span class="lt mid">~30 wk</span></td>
-          <td class="num">$8K – $420K <small>/ea</small></td>
           <td class="num">NEMA MG1</td>
         </tr>
         <tr>
-          <td><b><a href="/voltfield-supply-catalog.html?q=Engine%20Cooling%20%26%20Exhaust">Engine Cooling &amp; Exhaust</a></b>18 documented configurations</td>
+          <td><b><a class="inline" href="/guide-generator-sizing.html">Engine Cooling &amp; Exhaust</a></b></td>
           <td class="num">Item: Radiator core / Charge-air cooler / Critical silencer / SS bellows / Rain cap / Inlet filter house<br>Rating: 400kW / 1000kW / 2500kW</td>
-          <td><span class="lt short">~12 wk</span></td>
-          <td class="num">$260 – $38K <small>/ea</small></td>
           <td class="num">UL 2200</td>
         </tr>
         <tr>
-          <td><b><a href="/voltfield-supply-catalog.html?q=Fuel%20%26%20Starting%20Systems">Fuel &amp; Starting Systems</a></b>18 documented configurations</td>
+          <td><b><a class="inline" href="/guide-generator-sizing.html">Fuel &amp; Starting Systems</a></b></td>
           <td class="num">Item: Day tank / Duplex filter / Transfer pump / Gas train / AGM battery bank / Float charger<br>Size: Small / Medium / Large</td>
-          <td><span class="lt short">~10 wk</span></td>
-          <td class="num">$60 – $22K <small>/ea</small></td>
           <td class="num">NFPA 110<br>UL 142</td>
         </tr>
         <tr>
-          <td><b><a href="/voltfield-supply-catalog.html?q=Genset%20Controls%2C%20AVRs%20%26%20Governors">Genset Controls, AVRs &amp; Governors</a></b>8 documented configurations</td>
+          <td><b><a class="inline" href="/guide-generator-sizing.html">Genset Controls, AVRs &amp; Governors</a></b></td>
           <td class="num">Item: Genset controller / AVR / Governor actuator / Sync / load-share module<br>Tier: Standby / Prime / paralleling</td>
-          <td><span class="lt short">~8 wk</span></td>
-          <td class="num">$140 – $8K <small>/ea</small></td>
           <td class="num">NFPA 110</td>
         </tr>
         <tr>
-          <td><b><a href="/voltfield-supply-catalog.html?q=Industrial%20Engines%20(Diesel%20%26%20Gas)">Industrial Engines (Diesel &amp; Gas)</a></b>16 documented configurations</td>
+          <td><b><a class="inline" href="/guide-generator-sizing.html">Industrial Engines (Diesel &amp; Gas)</a></b></td>
           <td class="num">Rating: 200kWm / 600kWm / 1500kWm / 3000kWm<br>Fuel: Diesel / Natural gas<br>Speed: 1500rpm / 1800rpm</td>
-          <td><span class="lt mid">~38 wk</span></td>
-          <td class="num">$14K – $900K <small>/ea</small></td>
           <td class="num">EPA Tier 4F</td>
         </tr>
       </tbody>
     </table>
     </div>
-
-    <div class="callout"><b>On these figures.</b> Price bands are market ranges for each family as a whole, published for budgeting — they are not quotes, and Voltfield sells nothing. Lead times are indicative and move with the market; the <a href="/lead-time-index.html">Lead-Time Index</a> covers what is driving them.</div>
 
   <h2>Related</h2>
     <div class="rel">
@@ -177,7 +164,7 @@
       <dt>What this covers</dt>
       <dd>The 5 equipment families in Genset Components, how each is specified, and the standards, lead times and price bands that apply to them.</dd>
       <dt>Based on</dt>
-      <dd><ul><li>Voltfield's own equipment reference data &mdash; 84 documented configurations across 5 families</li><li>EPA Tier 4F; NEMA MG1; NFPA 110; UL 142; UL 2200</li><li>Published market ranges for the price bands and lead times</li></ul></dd>
+      <dd><ul><li>Voltfield's own equipment reference data</li><li>EPA Tier 4F; NEMA MG1; NFPA 110; UL 142; UL 2200</li></ul></dd>
       <dt>What it is not</dt>
       <dd>Not quotes, offers, or a live inventory feed. Price bands are market ranges per family and lead times are directional. Voltfield sells nothing and is not a route to anyone who does.</dd>
       <dt>Provenance</dt>

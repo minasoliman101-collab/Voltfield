@@ -6,13 +6,13 @@
 <title>Data Center Power Distribution: Busway &amp; PDUs | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/power-distribution.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/power-distribution.html">
-<meta name="description" content="Compare busway, floor PDUs, RPPs, static transfer switches and rack PDUs. Metering, the NEC 80 percent derate, and indicative lead times.">
+<meta name="description" content="Compare busway, floor PDUs, RPPs, static transfer switches and rack PDUs. Metering and the NEC 80 percent derate.">
 <meta name="keywords" content="data center power distribution, busway plug-in, rack PDU metered, floor PDU RPP, static transfer switch, NEC 80 percent continuous load">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Power Distribution">
-<meta property="og:description" content="Compare busway, floor PDUs, RPPs, static transfer switches and rack PDUs. Metering, the NEC 80 percent derate, and indicative lead times.">
+<meta property="og:description" content="Compare busway, floor PDUs, RPPs, static transfer switches and rack PDUs. Metering and the NEC 80 percent derate.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Power Distribution","item":"https://voltfield.org/data-centers/power-distribution.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Power Distribution","description":"Busway, floor PDU and RPP, static transfer switches, rack PDUs and enclosures, with configurations, the NEC continuous-load derate and indicative lead times.","url":"https://voltfield.org/data-centers/power-distribution.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Power Distribution","description":"Busway, floor PDU and RPP, static transfer switches, rack PDUs and enclosures, with configurations and the NEC continuous-load derate.","url":"https://voltfield.org/data-centers/power-distribution.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"Why is usable circuit capacity only 80 percent of the breaker rating?","acceptedAnswer":{"@type":"Answer","text":"A circuit supplying a continuous load must be sized at 125 percent of that load, which is the same constraint stated the other way round. Data center load is continuous, so a 20 A circuit yields 16 A usable. Planning against the nameplate rating is how racks trip under normal operation."}},
    {"@type":"Question","name":"Is busway worth it over cable feeders?","acceptedAnswer":{"@type":"Answer","text":"If loads will move or grow, generally yes. The premium buys the ability to add a tap-off without pulling new cable or de-energizing anything. On a genuinely fixed layout, feeders are cheaper and adequate."}},
@@ -154,37 +154,32 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>Busway (Feeder / Plug-In)</b>A rigid run you tap anywhere along its length. Replaces many parallel cable feeders where loads move.</td>
         <td class="num">225&ndash;4,000 A<br>Feeder or plug-in<br>Copper or aluminum</td>
-        <td><span class="lt short">~16 weeks</span></td>
         <td class="num">UL 857</td>
       </tr>
       <tr>
         <td><b>Floor PDU / RPP</b>Steps down and splits the feed into branch circuits for a row or zone.</td>
         <td class="num">75&ndash;300 kVA<br>PDU or RPP<br>Basic or branch-level metering</td>
-        <td><span class="lt mid">~20 weeks</span></td>
         <td class="num">UL 891</td>
       </tr>
       <tr>
         <td><b>Static Transfer Switches</b>Switches a load between two sources fast enough that equipment does not notice.</td>
         <td class="num">100&ndash;1,200 A<br>2 / 3 / 4 pole<br>208V / 480V</td>
-        <td><span class="lt mid">~22 weeks</span></td>
         <td class="num">UL 1008</td>
       </tr>
       <tr>
         <td><b>Rack PDUs</b>The last meter. Metered versions are how you find out what a rack really draws.</td>
         <td class="num">Metered / switched / monitored<br>208V / 240V / 415V<br>24&ndash;48 outlets</td>
-        <td><span class="lt short">~8 weeks</span></td>
         <td class="num">UL 60950<br>UL 62368</td>
       </tr>
       <tr>
         <td><b>Server Rack Enclosures</b>The frame everything else is budgeted against &mdash; U-space, weight and depth.</td>
         <td class="num">42U / 45U / 48U<br>19in / 23in<br>1,000 / 1,200 mm deep</td>
-        <td><span class="lt short">~10 weeks</span></td>
         <td class="num">EIA-310</td>
       </tr>
     </tbody>
@@ -258,26 +253,15 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <h3>Do I need switched rack PDUs?</h3>
   <p>Only if you need to power-cycle individual outlets remotely. Switched units cost meaningfully more and add a failure point; monitored-but-not-switched is sufficient for most sites, which mainly want visibility rather than remote control.</p>
 
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Busway%20(Feeder%20%2F%20Plug-In)"><h3>Busway (Feeder / Plug-In)</h3><p>20 documented configurations &middot; ~16 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Floor%20PDU%20%2F%20RPP"><h3>Floor PDU / RPP</h3><p>16 documented configurations &middot; ~20 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Rack%20PDUs"><h3>Rack PDUs</h3><p>27 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Server%20Rack%20Enclosures"><h3>Server Rack Enclosures</h3><p>12 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Static%20Transfer%20Switches"><h3>Static Transfer Switches</h3><p>24 documented configurations &middot; ~22 wk</p></a>
-    </div>
-
 </div>
 
 <section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>Specifying distribution equipment?</h3>
-      <p>Every family is in the <a href="/voltfield-supply-catalog.html">Spec Library</a> with its configuration axes, the standards it is built to, its indicative lead time and its market price band. Take the specification to whoever supplies it &mdash; Voltfield sells nothing and is not a route to any of it.</p>
+      <h3>Writing the specification?</h3>
+      <p>The specification checklist covers what a complete equipment specification has to state. The templates cover the request for quotation, the bid tabulation and the purchase order.</p>
     </div>
-    <a class="ctabtn" href="/voltfield-supply-catalog.html?sector=dc&amp;cat=Power%20Distribution">Browse distribution specs &rsaquo;</a>
+    <a class="ctabtn" href="/specification-checklist.html">Open the checklist &rsaquo;</a>
   </div>
 </section>
 

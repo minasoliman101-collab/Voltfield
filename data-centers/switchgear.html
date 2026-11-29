@@ -6,13 +6,13 @@
 <title>Data Center Switchgear &amp; Breakers | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/data-centers/switchgear.html">
 <meta property="og:url" content="https://voltfield.org/data-centers/switchgear.html">
-<meta name="description" content="Compare MV switchgear, LV switchgear, air circuit breakers and MCCBs for data centers. Interrupting ratings, coordination, and indicative lead times.">
+<meta name="description" content="Compare MV switchgear, LV switchgear, air circuit breakers and MCCBs for data centers. Interrupting ratings and coordination.">
 <meta name="keywords" content="data center switchgear, medium voltage switchgear lead time, LV switchgear specifications, air circuit breaker, MCCB interrupting rating, selective coordination">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Switchgear &amp; Breakers">
-<meta property="og:description" content="Compare MV switchgear, LV switchgear, air circuit breakers and MCCBs for data centers. Interrupting ratings, coordination, and indicative lead times.">
+<meta property="og:description" content="Compare MV switchgear, LV switchgear, air circuit breakers and MCCBs for data centers. Interrupting ratings and coordination.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-data-centers.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Data Centers","item":"https://voltfield.org/data-centers.html"},
    {"@type":"ListItem","position":3,"name":"Switchgear & Breakers","item":"https://voltfield.org/data-centers/switchgear.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Switchgear & Breakers","description":"Switchgear and circuit breaker families used in data center electrical distribution, with specifications, interrupting ratings and indicative lead times.","url":"https://voltfield.org/data-centers/switchgear.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Data Center Switchgear & Breakers","description":"Switchgear and circuit breaker families used in data center electrical distribution, with specifications and interrupting ratings.","url":"https://voltfield.org/data-centers/switchgear.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"What is the difference between trip rating and interrupting rating?","acceptedAnswer":{"@type":"Answer","text":"Trip rating (AT) is the current at which the breaker opens under overload and matches the load. Interrupting rating (kAIC) is the fault current it can safely break without failing. They are independent numbers, and a breaker sized correctly on trip rating can still be unsafe if available fault current exceeds its interrupting rating."}},
    {"@type":"Question","name":"Why is medium-voltage switchgear on allocation rather than a long lead time?","acceptedAnswer":{"@type":"Answer","text":"The constraint is manufacturing capacity rather than queue position. Slots are committed well in advance, so ordering earlier does not necessarily help. The useful conversation is about allocation, alternates and phased delivery."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>MV Switchgear (5&ndash;38 kV)</b>Metal-clad, vacuum-interrupter lineups at the utility interface.</td>
         <td class="num">5 / 15 / 27 / 38 kV<br>1,200&ndash;4,000 A bus<br>25 / 40 / 50 kA interrupting</td>
-        <td><span class="lt long">Sold out through 2028</span></td>
         <td class="num">ANSI C37<br>IEEE</td>
       </tr>
       <tr>
         <td><b>LV Switchgear</b>The main 480V distribution lineup. Drawout construction allows a breaker to be serviced without a shutdown.</td>
         <td class="num">800&ndash;5,000 A bus<br>480V / 600V<br>Fixed or drawout</td>
-        <td><span class="lt mid">~24 weeks</span></td>
         <td class="num">UL 1558<br>ANSI C37.20.1</td>
       </tr>
       <tr>
         <td><b>Air Circuit Breakers</b>Large-frame breakers for main and tie positions, usually inside LV switchgear.</td>
         <td class="num">800&ndash;6,000 A frame<br>3 or 4 pole<br>LSI / LSIG trip</td>
-        <td><span class="lt mid">~26 weeks</span></td>
         <td class="num">UL 1066<br>ANSI</td>
       </tr>
       <tr>
         <td><b>Molded-Case Breakers</b>Feeder and branch protection. The commodity end &mdash; and by far the shortest lead time.</td>
         <td class="num">15&ndash;1,200 A<br>1 / 2 / 3 pole<br>Thermal-mag or electronic LSIG</td>
-        <td><span class="lt short">~12 weeks</span></td>
         <td class="num">UL 489</td>
       </tr>
     </tbody>
@@ -256,31 +252,15 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <h3>Can better coordination make arc-flash worse?</h3>
   <p>Yes, and this trips people up. Slowing an upstream device to separate its curve from the one below improves coordination, but incident energy scales with clearing time &mdash; so the same change can raise arc-flash energy at that bus. The two objectives genuinely conflict and have to be balanced rather than optimized separately.</p>
 
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Air%20Circuit%20Breakers"><h3>Air Circuit Breakers</h3><p>16 documented configurations &middot; ~26 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=LV%20Switchgear"><h3>LV Switchgear</h3><p>16 documented configurations &middot; ~24 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Molded-Case%20Breakers%20(MCCB%2015%E2%80%931200A)"><h3>Molded-Case Breakers (MCCB 15–1200A)</h3><p>36 documented configurations &middot; ~12 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=MV%20Switchgear%20(5%E2%80%9338kV)"><h3>MV Switchgear (5–38kV)</h3><p>48 documented configurations &middot; ~130 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Breaker%20Repair%20Kits%20%E2%80%94%20Contacts%2C%20Arc%20Chutes%20%26%20Mechanisms"><h3>Breaker Repair Kits — Contacts, Arc Chutes &amp; Mechanisms</h3><p>50 documented configurations &middot; ~8 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Breaker%20Trip%20Units%20%26%20Accessories"><h3>Breaker Trip Units &amp; Accessories</h3><p>32 documented configurations &middot; ~10 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Bus%20Insulators%20%26%20Standoffs"><h3>Bus Insulators &amp; Standoffs</h3><p>36 documented configurations &middot; ~6 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Electrical%20Enclosures%20%26%20Cabinets"><h3>Electrical Enclosures &amp; Cabinets</h3><p>80 documented configurations &middot; ~6 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Instrument%20Transformers%20(CT%20%2F%20VT)"><h3>Instrument Transformers (CT / VT)</h3><p>60 documented configurations &middot; ~14 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Panel%20Heaters%2C%20Terminal%20Blocks%20%26%20Control%20Wiring"><h3>Panel Heaters, Terminal Blocks &amp; Control Wiring</h3><p>12 documented configurations &middot; ~4 wk</p></a>
-    </div>
-
 </div>
 
 <section class="ctaband">
   <div class="ctaband-in">
     <div>
-      <h3>Specifying switchgear?</h3>
-      <p>Every family is in the <a href="/voltfield-supply-catalog.html">Spec Library</a> with its configuration axes, the standards it is built to, its indicative lead time and its market price band. Take the specification to whoever supplies it &mdash; Voltfield sells nothing and is not a route to any of it.</p>
+      <h3>Writing the specification?</h3>
+      <p>The specification checklist covers what a complete equipment specification has to state. The templates cover the request for quotation, the bid tabulation and the purchase order.</p>
     </div>
-    <a class="ctabtn" href="/voltfield-supply-catalog.html?sector=dc&amp;cat=Switchgear%20%26%20Breakers">Browse switchgear specs &rsaquo;</a>
+    <a class="ctabtn" href="/specification-checklist.html">Open the checklist &rsaquo;</a>
   </div>
 </section>
 

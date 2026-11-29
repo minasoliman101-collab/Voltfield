@@ -6,13 +6,13 @@
 <title>BESS Power Conversion Systems (PCS) | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/battery-storage/pcs-inverters.html">
 <meta property="og:url" content="https://voltfield.org/battery-storage/pcs-inverters.html">
-<meta name="description" content="Central, modular and grid-forming PCS for battery storage: ratings, UL 1741 SB certification, grid support requirements and indicative lead times.">
+<meta name="description" content="Central, modular and grid-forming PCS for battery storage: ratings, UL 1741 SB certification and grid support requirements.">
 <meta name="keywords" content="power conversion system, PCS, BESS inverter, grid-forming inverter, UL 1741 SB, IEEE 1547, IEEE 2800">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="Power Conversion">
-<meta property="og:description" content="Central, modular and grid-forming PCS for battery storage: ratings, UL 1741 SB certification, grid support requirements and indicative lead times.">
+<meta property="og:description" content="Central, modular and grid-forming PCS for battery storage: ratings, UL 1741 SB certification and grid support requirements.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-battery-storage.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    {"@type":"ListItem","position":2,"name":"Battery Storage","item":"https://voltfield.org/battery-storage.html"},
    {"@type":"ListItem","position":3,"name":"Power Conversion","item":"https://voltfield.org/battery-storage/pcs-inverters.html"}
  ]},
- {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Battery Storage Power Conversion Systems","description":"Central, modular, grid-forming and behind-the-meter power conversion systems for battery storage, with ratings, standards and indicative lead times.","url":"https://voltfield.org/battery-storage/pcs-inverters.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
+ {"@type":"CollectionPage","dateModified":"2026-09-30","name":"Battery Storage Power Conversion Systems","description":"Central, modular, grid-forming and behind-the-meter power conversion systems for battery storage, with ratings and the standards that apply.","url":"https://voltfield.org/battery-storage/pcs-inverters.html","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"}},
  {"@type":"FAQPage","mainEntity":[
    {"@type":"Question","name":"What is the practical difference between grid-following and grid-forming?","acceptedAnswer":{"@type":"Answer","text":"A grid-following converter measures the grid's voltage and frequency and injects current in step with it — it cannot operate without a reference. A grid-forming converter creates that reference itself, behaving more like a synchronous generator. On a strong grid the difference is largely invisible; on a weak one, or during a black start, it is the difference between a plant that works and one that cannot energize."}},
    {"@type":"Question","name":"Should the PCS and the battery come from the same vendor?","acceptedAnswer":{"@type":"Answer","text":"Integrated supply removes an interface and usually shortens commissioning, which is a real benefit. The cost is a longer commercial dependency: augmentation, spares and warranty all route through one party. Split supply preserves options but puts the controls integration risk on you, and that risk is not small."}},
@@ -154,31 +154,27 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
   <div class="tblwrap">
   <table class="famtable">
     <thead>
-      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Indicative lead time</th><th scope="col">Standards</th></tr>
+      <tr><th scope="col">Family</th><th scope="col">Typical configuration</th><th scope="col">Standards</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><b>Central PCS Skids</b>Utility-scale conversion, usually skid mounted with the MV transformer as one deliverable.</td>
         <td class="num">1&ndash;5 MW per unit<br>630&ndash;800 V AC output<br>Outdoor rated</td>
-        <td><span class="lt long">~38 weeks</span></td>
         <td class="num">UL 1741 SB<br>IEEE 1547<br>IEEE 2800</td>
       </tr>
       <tr>
         <td><b>String / Modular PCS</b>Multiple smaller converters in parallel. Partial failure degrades output rather than losing a block.</td>
         <td class="num">100&ndash;400 kW per unit<br>Paralleled to block rating<br>Hot-swappable</td>
-        <td><span class="lt mid">~26 weeks</span></td>
         <td class="num">UL 1741 SB<br>IEEE 1547</td>
       </tr>
       <tr>
         <td><b>Grid-Forming PCS</b>Establishes voltage and frequency rather than following them. Required for black start and for weak-grid interconnection.</td>
         <td class="num">1&ndash;5 MW per unit<br>Virtual synchronous control<br>Black start capable</td>
-        <td><span class="lt mid">~32 weeks</span></td>
         <td class="num">IEEE 2800<br>UL 1741 SB<br>ISO-specific</td>
       </tr>
       <tr>
         <td><b>C&amp;I Bidirectional Inverters</b>Behind-the-meter conversion, frequently combined with solar input on a shared DC bus.</td>
         <td class="num">30&ndash;250 kW<br>480 V AC<br>Hybrid PV + storage</td>
-        <td><span class="lt mid">~16 weeks</span></td>
         <td class="num">UL 1741 SA/SB<br>IEEE 1547<br>Rule 21</td>
       </tr>
     </tbody>
@@ -249,17 +245,6 @@ html[data-theme="dark"] .lt.short{background:#15301F;color:#7FCC9B}
 
   <h3>Does a PCS need its own protection, or does the MV switchgear cover it?</h3>
   <p>Both, and they must be coordinated. Converters current-limit rather than delivering a large fault contribution, so protection schemes designed around synchronous sources may not see a fault at all. This is a study question, and it needs to be settled before the switchgear relay settings are finalized.</p>
-
-
-  <h2 id="famref-block">Family reference pages</h2>
-  <p>Each family below has its own page: how it is specified, the standards it is built to, its indicative lead time and market price band.</p>
-    <div class="specgrid">
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Battery%20Management%20Systems"><h3>Battery Management Systems</h3><p>12 documented configurations &middot; ~16 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Energy%20Management%20Systems"><h3>Energy Management Systems</h3><p>12 documented configurations &middot; ~18 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Bi-Directional%20DC-DC"><h3>Bi-Directional DC-DC</h3><p>12 documented configurations &middot; ~20 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Grid-Following%20PCS"><h3>Grid-Following PCS</h3><p>3 documented configurations &middot; ~26 wk</p></a>
-      <a class="speccard" href="/voltfield-supply-catalog.html?q=Grid-Forming%20PCS"><h3>Grid-Forming PCS</h3><p>6 documented configurations &middot; ~32 wk</p></a>
-    </div>
 
 </div>
 
