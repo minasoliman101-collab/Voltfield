@@ -3,37 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voltage Drop Calculator (Cable Sizing) | Voltfield</title>
+<title>Voltage Drop Calculator: Percent Drop, Wire Size and Max Distance | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/calculators/voltage-drop.html">
 <meta property="og:url" content="https://voltfield.org/calculators/voltage-drop.html">
-<meta name="description" content="Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.">
+<meta name="description" content="Free voltage drop calculator: volts and percent drop for any wire size, the smallest conductor that meets 3% or 5%, and the longest run, with distance tables. Copper or aluminum.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
-<meta property="og:title" content="Voltage Drop Calculator">
-<meta property="og:description" content="Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.">
+<meta property="og:title" content="Voltage Drop Calculator: Percent Drop, Wire Size and Max Distance">
+<meta property="og:description" content="Free voltage drop calculator: volts and percent drop for any wire size, the smallest conductor that meets 3% or 5%, and the longest run, with distance tables. Copper or aluminum.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-engineering-calculators.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[
-   {"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},
-   {"@type":"ListItem","position":2,"name":"Calculators","item":"https://voltfield.org/engineering-calculators.html"},
-   {"@type":"ListItem","position":3,"name":"Voltage Drop Calculator","item":"https://voltfield.org/calculators/voltage-drop.html"}
- ]},
- {"@type":"WebPage","name":"Voltage Drop Calculator","description":"Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.","url":"https://voltfield.org/calculators/voltage-drop.html","dateModified":"2026-08-26","isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"WebApplication","name":"Voltage Drop Calculator","description":"Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.","url":"https://voltfield.org/calculators/voltage-drop.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"What does the Voltage Drop calculation account for?","acceptedAnswer":{"@type":"Answer","text":"Voltage drop is the loss along a conductor between the source and the load. It is not a code violation in itself — the NEC states its 3% branch-circuit and 5% total figures as recommendations in informational notes, not requirements — but equipment is rated to operate within a voltage band, and a long run that drops too far will leave a motor starting hard, a contactor chattering, or a drive faulting on undervoltage. On a long feeder it is usually voltage drop, not ampacity, that forces the conductor up a size."}},
-   {"@type":"Question","name":"What does it not account for?","acceptedAnswer":{"@type":"Answer","text":"This is a resistance-only calculation. It ignores conductor reactance, which matters on larger conductors and longer runs — above roughly 250 ft, or above about 4/0, the reactive component starts to dominate and this method under-reads. It also assumes a 75°C conductor temperature and a balanced load."}},
-   {"@type": "Question", "name": "Is the NEC 3% voltage drop rule a requirement?", "acceptedAnswer": {"@type": "Answer", "text": "Not on most circuits. The 3% branch and 5% total figures appear in informational notes to NEC 210.19(A) and 215.2(A), and informational notes aren't enforceable. They become mandatory only where another rule adopts them, such as an energy code the jurisdiction has adopted, or for specific equipment covered by Articles 647 and 695."}},
-   {"@type": "Question", "name": "How is the 5% total voltage drop split between feeder and branch?", "acceptedAnswer": {"@type": "Answer", "text": "The NEC's recommendation is 3% maximum on either the feeder or the branch circuit, and 5% combined. A common split is 2% on the feeder and 3% on the branch, but any split that keeps each under 3% and the total under 5% meets the recommendation."}},
-   {"@type": "Question", "name": "What is 3% voltage drop at 480 V and 120 V?", "acceptedAnswer": {"@type": "Answer", "text": "3% of 480 V is 14.4 V, and 3% of 120 V is 3.6 V. The 5% totals are 24 V and 6 V."}}
- ]}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://voltfield.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://voltfield.org/engineering-calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Voltage Drop Calculator",
+     "item": "https://voltfield.org/calculators/voltage-drop.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "name": "Voltage Drop Calculator",
+   "description": "Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.",
+   "url": "https://voltfield.org/calculators/voltage-drop.html",
+   "dateModified": "2026-08-26",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Voltage Drop Calculator",
+   "description": "Calculate voltage drop on a feeder using the K-factor method, check it against the 3% and 5% design limits, and size the conductor. Free, no signup.",
+   "url": "https://voltfield.org/calculators/voltage-drop.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Voltfield",
+    "url": "https://voltfield.org/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Voltage Drop calculation account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Voltage drop is the loss along a conductor between the source and the load. It is not a code violation in itself — the NEC states its 3% branch-circuit and 5% total figures as recommendations in informational notes, not requirements — but equipment is rated to operate within a voltage band, and a long run that drops too far will leave a motor starting hard, a contactor chattering, or a drive faulting on undervoltage. On a long feeder it is usually voltage drop, not ampacity, that forces the conductor up a size."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it not account for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This is a resistance-only calculation. It ignores conductor reactance, which matters on larger conductors and longer runs — above roughly 250 ft, or above about 4/0, the reactive component starts to dominate and this method under-reads. It also assumes a 75°C conductor temperature and a balanced load."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the NEC 3% voltage drop rule a requirement?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on most circuits. The 3% branch and 5% total figures appear in informational notes to NEC 210.19(A) and 215.2(A), and informational notes aren't enforceable. They become mandatory only where another rule adopts them, such as an energy code the jurisdiction has adopted, or for specific equipment covered by Articles 647 and 695."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the 5% total voltage drop split between feeder and branch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The NEC's recommendation is 3% maximum on either the feeder or the branch circuit, and 5% combined. A common split is 2% on the feeder and 3% on the branch, but any split that keeps each under 3% and the total under 5% meets the recommendation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is 3% voltage drop at 480 V and 120 V?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "3% of 480 V is 14.4 V, and 3% of 120 V is 3.6 V. The 5% totals are 24 V and 6 V."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How far can you run 12 AWG wire at 20 amps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a 120 V single-phase circuit, about 46 feet one way before the drop reaches 3%, using copper and the K-factor method (2 × 12.9 × 20 × L ÷ 6,530 = 3.6 V). At 240 V the same wire and current reach about 91 feet. Past that, go up to 10 AWG."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size wire do I need for 100 amps at 200 feet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For 3% drop on a 240 V single-phase feeder, 1 AWG copper or 2/0 AWG aluminum. The next size down in copper, 2 AWG, gives 3.2%. That answers voltage drop only; the conductor must also be rated for the current and its overcurrent device, which these sizes are at 75°C."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the formula for voltage drop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Single-phase: VD = 2 × K × I × L ÷ CM. Three-phase: VD = 1.732 × K × I × L ÷ CM. K is 12.9 for copper and 21.2 for aluminum (ohm-circular mils per foot), I is the load current, L the one-way length in feet and CM the conductor area in circular mils. Percent drop is VD divided by the source voltage, times 100."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -124,6 +242,8 @@
     <div class="est-row">
       <div class="est-field"><label for="vdD">One-way distance (ft)</label><input type="number" id="vdD" min="0" step="1" placeholder="e.g. 150"></div>
       <div class="est-field"><label for="vdV">System voltage (V)</label><input type="number" id="vdV" min="0" step="1" placeholder="e.g. 480"></div>
+      <div class="est-field"><label for="vdSets">Parallel sets per phase</label><select id="vdSets"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <div class="est-field"><label for="vdLimit">Drop limit</label><select id="vdLimit"><option value="3" selected>3% (branch or feeder)</option><option value="5">5% (total)</option><option value="2">2%</option></select></div>
       <div class="est-field"><button type="button" id="vdBtn">Calculate</button></div>
     </div>
     <div class="est-result" id="vdResult"></div>
@@ -132,6 +252,41 @@
 
   <p>Voltage drop is the loss along a conductor between the source and the load. It is not a code violation in itself — the NEC states its 3% branch-circuit and 5% total figures as recommendations in informational notes, not requirements — but equipment is rated to operate within a voltage band, and a long run that drops too far will leave a motor starting hard, a contactor chattering, or a drive faulting on undervoltage. On a long feeder it is usually voltage drop, not ampacity, that forces the conductor up a size.</p>
 
+
+  <h2 id="max-distance">How far can you run each wire size?</h2>
+  <p>The longest one-way run, in feet, before voltage drop reaches 3%, for copper conductors, from the same formula the calculator uses. A dash means the load is more than the conductor&rsquo;s 75&deg;C ampacity, or more than the 15, 20 and 30 A limits of NEC 240.4(D) for 14, 12 and 10 AWG.</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">120 V single-phase, 3% drop (3.6 V), feet one way</caption>
+    <tr><th scope="col">Wire (copper)</th><th scope="col">10 A</th><th scope="col">15 A</th><th scope="col">20 A</th><th scope="col">30 A</th><th scope="col">40 A</th><th scope="col">50 A</th><th scope="col">60 A</th></tr>
+    <tr><td><b>14 AWG</b></td><td>57</td><td>38</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>12 AWG</b></td><td>91</td><td>61</td><td>46</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>10 AWG</b></td><td>145</td><td>97</td><td>72</td><td>48</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>8 AWG</b></td><td>230</td><td>154</td><td>115</td><td>77</td><td>58</td><td>46</td><td>&mdash;</td></tr>
+    <tr><td><b>6 AWG</b></td><td>365</td><td>245</td><td>183</td><td>122</td><td>92</td><td>73</td><td>61</td></tr>
+    <tr><td><b>4 AWG</b></td><td>580</td><td>390</td><td>290</td><td>194</td><td>146</td><td>116</td><td>97</td></tr>
+    <tr><td><b>3 AWG</b></td><td>735</td><td>490</td><td>365</td><td>245</td><td>184</td><td>147</td><td>122</td></tr>
+    <tr><td><b>2 AWG</b></td><td>925</td><td>615</td><td>465</td><td>310</td><td>230</td><td>185</td><td>154</td></tr>
+    <tr><td><b>1 AWG</b></td><td>1,170</td><td>780</td><td>585</td><td>390</td><td>290</td><td>235</td><td>195</td></tr>
+  </table></div>
+  <p>For other single-phase voltages, scale by the voltage: at 240 V the distances double, and at 277 V they are 2.31 times these figures.</p>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <caption style="text-align:left;font-weight:600;color:var(--ink);margin-bottom:6px">480 V three-phase, 3% drop (14.4 V), feet one way</caption>
+    <tr><th scope="col">Wire (copper)</th><th scope="col">20 A</th><th scope="col">50 A</th><th scope="col">100 A</th><th scope="col">150 A</th><th scope="col">200 A</th><th scope="col">300 A</th><th scope="col">400 A</th></tr>
+    <tr><td><b>12 AWG</b></td><td>210</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>10 AWG</b></td><td>335</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>8 AWG</b></td><td>530</td><td>215</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>6 AWG</b></td><td>845</td><td>340</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>4 AWG</b></td><td>1,345</td><td>540</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>2 AWG</b></td><td>2,140</td><td>855</td><td>430</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>1/0 AWG</b></td><td>3,405</td><td>1,360</td><td>680</td><td>455</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>2/0 AWG</b></td><td>4,290</td><td>1,715</td><td>860</td><td>570</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>3/0 AWG</b></td><td>5,405</td><td>2,165</td><td>1,080</td><td>720</td><td>540</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>4/0 AWG</b></td><td>6,820</td><td>2,730</td><td>1,365</td><td>910</td><td>680</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>250 kcmil</b></td><td>8,055</td><td>3,225</td><td>1,610</td><td>1,075</td><td>805</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><b>350 kcmil</b></td><td>11,280</td><td>4,510</td><td>2,255</td><td>1,505</td><td>1,130</td><td>750</td><td>&mdash;</td></tr>
+    <tr><td><b>500 kcmil</b></td><td>16,115</td><td>6,445</td><td>3,225</td><td>2,150</td><td>1,610</td><td>1,075</td><td>&mdash;</td></tr>
+  </table></div>
+  <p>At 208 V three-phase multiply these by 0.433, and at 600 V by 1.25. Two parallel sets per phase double the distance. For 5% instead of 3%, multiply by 1.67. Aluminum runs about 61% as far as copper of the same size (12.9 &divide; 21.2). Above about 250 kcmil, conductor reactance starts to add noticeably to the drop, particularly in steel conduit, so treat the large-conductor figures as optimistic and check them with the impedance method.</p>
 
   <h2>The formula</h2>
   <div data-u="us">
@@ -207,6 +362,19 @@
   <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
     <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is 3% voltage drop at 480 V and 120 V?</summary>
     <p style="margin-top:10px">3% of 480 V is 14.4 V, and 3% of 120 V is 3.6 V. The 5% totals are 24 V and 6 V.</p>
+  </details>
+
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">How far can you run 12 AWG wire at 20 amps?</summary>
+    <p style="margin-top:10px">On a 120 V single-phase circuit, about <b>46 feet</b> one way before the drop reaches 3%, using copper and the K-factor method (2 &times; 12.9 &times; 20 &times; L &divide; 6,530 = 3.6 V). At 240 V the same wire and current reach about 91 feet. Past that, go up to 10 AWG.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What size wire do I need for 100 amps at 200 feet?</summary>
+    <p style="margin-top:10px">For 3% drop on a 240 V single-phase feeder, <b>1 AWG copper</b> or <b>2/0 AWG aluminum</b>. The next size down in copper, 2 AWG, gives 3.2%. That answers voltage drop only; the conductor must also be rated for the current and its overcurrent device, which these sizes are at 75&deg;C.</p>
+  </details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px">
+    <summary style="font-family:var(--disp);font-weight:600;font-size:15.5px;cursor:pointer">What is the formula for voltage drop?</summary>
+    <p style="margin-top:10px">Single-phase: VD = 2 &times; K &times; I &times; L &divide; CM. Three-phase: VD = 1.732 &times; K &times; I &times; L &divide; CM. K is 12.9 for copper and 21.2 for aluminum (ohm-circular mils per foot), I is the load current, L the one-way length in feet and CM the conductor area in circular mils. Percent drop is VD divided by the source voltage, times 100.</p>
   </details>
 
   <h2 id="embed">Embed this calculator</h2>

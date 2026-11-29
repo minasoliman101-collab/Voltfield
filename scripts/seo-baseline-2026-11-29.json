@@ -1,0 +1,19 @@
+{
+  "note": "Search Console, 28 days to 2026-11-27, domain property voltfield.org. Baseline for the striking-distance pass (scripts/seo-striking-distance.mjs, commit 3021666, live 2026-11-29; reindexing requested for all ten the same day). Compare the same pages over a 28-day window starting no earlier than 2026-12-01.",
+  "site": { "clicks": 70, "impressions": 19000, "avgPosition": 35.8, "indexedPages": 367, "notIndexedPages": 108 },
+  "pages": [
+    { "url": "/guide-ansi-device-numbers.html", "clicks": 6, "impressions": 963, "position": 12.4 },
+    { "url": "/guide-continuous-load-80-percent-rule.html", "clicks": 3, "impressions": 724, "position": 6.8 },
+    { "url": "/guide-nec-110-26-working-space.html", "clicks": 2, "impressions": 678, "position": 9.0 },
+    { "url": "/guide-415v-vs-480v-distribution.html", "clicks": 4, "impressions": 526, "position": 7.9 },
+    { "url": "/guide-uptime-institute-tiers.html", "clicks": 1, "impressions": 502, "position": 11.1 },
+    { "url": "/guide-ground-fault-protection.html", "clicks": 3, "impressions": 455, "position": 6.7 },
+    { "url": "/guide-grid-interconnection-process.html", "clicks": 2, "impressions": 308, "position": 21.4 },
+    { "url": "/guide-interrupting-rating-vs-sccr.html", "clicks": 3, "impressions": 295, "position": 20.9 },
+    { "url": "/guide-interconnection-miso.html", "clicks": 1, "impressions": 206, "position": 12.3 },
+    { "url": "/guide-ups-topologies.html", "clicks": 2, "impressions": 184, "position": 12.2 }
+  ],
+  "watch": [
+    { "url": "/calculators/voltage-drop.html", "clicks": 0, "impressions": 722, "position": 80.7, "note": "rebuilt after this baseline" }
+  ]
+}

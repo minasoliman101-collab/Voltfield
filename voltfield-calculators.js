@@ -27,13 +27,28 @@
     const r=document.getElementById('vdResult');
     const I=parseFloat(document.getElementById('vdI').value), D=parseFloat(document.getElementById('vdD').value), V=parseFloat(document.getElementById('vdV').value);
     const K=parseFloat(document.getElementById('vdMat').value), phase=document.getElementById('vdPhase').value;
-    const cm=AWG[+vdSel.value].cm;
+    /* Parallel sets and the drop limit were added Nov 2026; both default to the
+       old behaviour (one set, 3%) when the fields are absent, as in older embeds. */
+    const setsF=document.getElementById('vdSets'), limF=document.getElementById('vdLimit');
+    const sets=Math.max(1,parseInt(setsF?setsF.value:'1',10)||1), lim=parseFloat(limF?limF.value:'3')||3;
+    const idx=+vdSel.value, cm=AWG[idx].cm*sets;
     if(!(I>0)||!(D>0)||!(V>0)){r.textContent='Enter current, distance, and voltage.';r.className='est-result show';return;}
     const mult=phase==='3'?1.732:2;
     const vd=(mult*K*I*D)/cm;
     const pct=(vd/V)*100;
-    const warn=pct>3;
-    r.innerHTML='Voltage drop: <b>'+fmt(vd)+' V</b> ('+fmt(pct)+'%) over '+lenFt(D)+' of '+AWG[+vdSel.value].n+'.'+(warn?' <br>This exceeds the common 3% branch-circuit guideline — consider a larger conductor.':' Within the common 3% branch-circuit guideline.');
+    const warn=pct>lim;
+    const mat=K>15?'aluminum':'copper', per=sets>1?', '+sets+' sets per phase':'';
+    const name=AWG[idx].n+per;
+    /* smallest size, same material and number of sets, that keeps the drop within the limit */
+    let need=-1;
+    for(let i=0;i<AWG.length;i++){if((mult*K*I*D)/(AWG[i].cm*sets)/V*100<=lim){need=i;break;}}
+    const maxLen=(lim/100)*V*cm/(mult*K*I);
+    const needTxt=need<0?'none up to 1000 kcmil'+(sets<6?'; add parallel sets':'')
+      :AWG[need].n+per+(need===idx?' (the size entered)':'');
+    r.innerHTML='Voltage drop: <b>'+fmt(vd)+' V</b> ('+fmt(pct)+'%) over '+lenFt(D)+' of '+name+'. Voltage at the load: '+fmt(V-vd,1)+' V.'
+      +'<br>Smallest '+mat+' conductor within '+fmt(lim,1)+'%: <b>'+needTxt+'</b>. Longest run of '+name+' within '+fmt(lim,1)+'%: <b>'+lenFt(maxLen,0)+'</b>.'
+      +(warn?'<br>This is over the '+fmt(lim,1)+'% limit. Go up to the size above, or add a parallel set.':'')
+      +'<br><span style="font-size:13px;color:var(--slate)">Voltage drop only: the conductor must also be rated for the current. See the <a class="inline" href="/calculators/wire-size.html">wire size calculator</a>.</span>';
     r.className='est-result show'+(warn?' warn':'');
   });
 

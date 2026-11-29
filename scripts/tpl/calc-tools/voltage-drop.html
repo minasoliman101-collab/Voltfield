@@ -11,6 +11,8 @@
     <div class="est-row">
       <div class="est-field"><label for="vdD">One-way distance (ft)</label><input type="number" id="vdD" min="0" step="1" placeholder="e.g. 150"></div>
       <div class="est-field"><label for="vdV">System voltage (V)</label><input type="number" id="vdV" min="0" step="1" placeholder="e.g. 480"></div>
+      <div class="est-field"><label for="vdSets">Parallel sets per phase</label><select id="vdSets"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <div class="est-field"><label for="vdLimit">Drop limit</label><select id="vdLimit"><option value="3" selected>3% (branch or feeder)</option><option value="5">5% (total)</option><option value="2">2%</option></select></div>
       <div class="est-field"><button type="button" id="vdBtn">Calculate</button></div>
     </div>
     <div class="est-result" id="vdResult"></div>

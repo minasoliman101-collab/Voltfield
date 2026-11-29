@@ -17,6 +17,9 @@
 # That is the difference between a landing page and a doorway page: this one
 # answers the question on its own.
 #
+# Since 2026-11-29 it also carries a distance-table section, three more FAQ
+# entries and new title and description from scripts/vd-page-upgrade.mjs:
+# re-run that script after regenerating the page.
 # HAND EDITS NOT IN calc-content.txt: calculators/voltage-drop.html carries an
 # 'NEC 3% and 5% rule' section and a visible FAQ (with matching FAQPage entries)
 # that this generator has no record type for. Port them before regenerating, or
