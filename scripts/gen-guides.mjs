@@ -24,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROCUREMENT } from './guide-specs-procurement.mjs';
+import { NOV30 } from './guide-specs-nov30.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const TEMPLATE = 'guide-grid-forming-vs-grid-following.html';
@@ -1667,6 +1668,7 @@ const GUIDES = [
   notThis: 'A pump or fan selection, or an energy savings estimate for a specific system. Real savings depend on the system curve, the control strategy and the efficiency of the machine and drive across the operating range, and have to be calculated from manufacturer curves.',
 },
 ...PROCUREMENT,
+...NOV30,
 ];
 
 /* ------------------------------------------------------------- builders ---- */

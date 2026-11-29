@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS vs. STS: Transfer Switches Compared | Voltfield</title>
+<title>ATS and STS: Automatic and Static Transfer Switches Explained | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/glossary/ats-sts.html">
-<meta name="description" content="Both transfer load between two sources. An automatic transfer switch is mechanical and takes long enough that downstream equipment sees an interruption…">
+<meta name="description" content="How automatic transfer switches (ATS) and static transfer switches (STS) work: open, closed and delayed transition, bypass-isolation, transfer times, and where each fits in a data center.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="ATS vs. STS">
-<meta property="og:description" content="Both transfer load between two sources. An automatic transfer switch is mechanical and takes long enough that downstream equipment sees an interruption…">
+<meta property="og:description" content="How automatic transfer switches (ATS) and static transfer switches (STS) work: open, closed and delayed transition, bypass-isolation, transfer times, and where each fits in a data center.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://voltfield.org/glossary/ats-sts.html">
 <meta property="og:image" content="https://voltfield.org/social/social-glossary.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://voltfield.org/social/social-glossary.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"ATS vs. STS","item":"https://voltfield.org/glossary/ats-sts.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/ats-sts.html#term","name":"ATS vs. STS","description":"Both transfer load between two sources. An automatic transfer switch is mechanical and takes long enough that downstream equipment sees an interruption; a static transfer switch is solid-state and fast enough that single-corded equipment never notices. The choice follows what the load can ride through.","url":"https://voltfield.org/glossary/ats-sts.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"ATS vs. STS: Transfer Switches Compared","description":"Both transfer load between two sources. An automatic transfer switch is mechanical and takes long enough that downstream equipment sees an interruption…","url":"https://voltfield.org/glossary/ats-sts.html","dateModified":"2026-11-11","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/ats-sts.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://voltfield.org/glossary.html"},{"@type":"ListItem","position":3,"name":"ATS vs. STS","item":"https://voltfield.org/glossary/ats-sts.html"}]},{"@type":"DefinedTerm","@id":"https://voltfield.org/glossary/ats-sts.html#term","name":"ATS vs. STS","description":"Both transfer load between two sources. An automatic transfer switch is mechanical and takes long enough that downstream equipment sees an interruption; a static transfer switch is solid-state and fast enough that single-corded equipment never notices. The choice follows what the load can ride through.","url":"https://voltfield.org/glossary/ats-sts.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Voltfield Glossary","url":"https://voltfield.org/glossary.html"}},{"@type":"WebPage","name":"ATS and STS: Automatic and Static Transfer Switches Explained","description":"How automatic transfer switches (ATS) and static transfer switches (STS) work: open, closed and delayed transition, bypass-isolation, transfer times, and where each fits in a data center.","url":"https://voltfield.org/glossary/ats-sts.html","dateModified":"2026-11-30","inLanguage":"en-US","mainEntity":{"@id":"https://voltfield.org/glossary/ats-sts.html#term"},"isPartOf":{"@type":"WebSite","name":"Voltfield","url":"https://voltfield.org/"},"publisher":{"@type":"Organization","name":"Voltfield","url":"https://voltfield.org/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a static transfer switch?","acceptedAnswer":{"@type":"Answer","text":"A transfer switch that uses thyristors instead of mechanical contacts to move a load between two power sources, typically within about a quarter cycle. It is used downstream of UPS systems to give single-corded equipment a second source."}},{"@type":"Question","name":"How fast does a static transfer switch transfer?","acceptedAnswer":{"@type":"Answer","text":"Typically about a quarter cycle, around 4 milliseconds, when the two sources are synchronized. That is within the ride-through of most IT power supplies."}},{"@type":"Question","name":"What is the difference between an ATS and an STS?","acceptedAnswer":{"@type":"Answer","text":"An ATS uses mechanical contacts and is used to bring a generator on line, taking tens of milliseconds to switch plus the generator start time. An STS is solid-state, transfers in a few milliseconds between two synchronized sources, and sits downstream of the UPS."}},{"@type":"Question","name":"What is a closed-transition transfer switch?","acceptedAnswer":{"@type":"Answer","text":"An ATS that briefly parallels both sources during a planned transfer, so the load sees no interruption. Because the generator is momentarily connected to the utility, closed transition usually needs the utility’s approval."}}]}]}
 </script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -109,11 +109,43 @@
   <p>The difference is measured in milliseconds, and it only matters relative to what the load can ride through. A mechanical automatic transfer switch moves contacts and typically takes tens of milliseconds to several seconds, depending on whether it transfers open or closed and whether it waits for a generator. A static transfer switch uses solid-state devices and transfers in about a quarter of a cycle, which is around 4 ms at 60 Hz.</p>
   <p>IT power supplies are generally designed to ride through roughly 10 to 20 ms of lost input. That places a static switch inside the ride-through window and a mechanical one outside it, which is why an ATS normally sits upstream of a UPS, where the UPS covers the gap, and an STS sits downstream, between two already-conditioned sources.</p>
 
+  <h2 id="ats-types">Kinds of automatic transfer switch</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col">Type</th><th scope="col">How it transfers</th><th scope="col">Typical use</th></tr>
+    <tr><td><b>Open transition</b></td><td>Break before make: the load is disconnected from one source, then connected to the other</td><td>The standard choice for generator backup</td></tr>
+    <tr><td><b>Delayed transition</b></td><td>Pauses in a center-off position before reconnecting, so motor and transformer fields can decay</td><td>Loads with large motors or transformers</td></tr>
+    <tr><td><b>Closed transition</b></td><td>Make before break: both sources are briefly paralleled when both are available, so a planned transfer has no interruption</td><td>Retransfer to utility and generator testing without a blink; usually needs utility approval</td></tr>
+    <tr><td><b>Bypass-isolation</b></td><td>Adds a bypass switch so the ATS can be withdrawn for maintenance while the load stays fed</td><td>Critical loads that cannot be shut down for ATS maintenance</td></tr>
+  </table></div>
+  <p>In the United States transfer switches are listed to UL 1008. The NEC treats them according to the system they serve: emergency (Article 700), legally required standby (701) or optional standby (702), each with its own requirements for transfer time and testing.</p>
+
+  <h2 id="how-sts-works">How a static transfer switch works</h2>
+  <p>A static transfer switch has no moving contacts in the power path. Each pole has thyristors (SCRs) connected to each of two sources. The control monitors both sources continuously, and when the preferred source goes out of tolerance it stops firing one set of SCRs and starts firing the other, typically within about a quarter cycle, around 4 ms. Most designs transfer break-before-make so two sources that are not in phase are never connected together.</p>
+  <p>Two features matter in practice. The sources must be <b>close to synchronized</b> for a clean, fast transfer, which is why an STS normally sits downstream of two UPS systems kept in sync. And an STS normally <b>inhibits transfer on a downstream fault</b>: if the load itself has faulted, moving it to the other source would only take that source down as well.</p>
+  <p>An STS can be <b>primary-side</b>, switching ahead of a PDU transformer, or <b>secondary-side</b>, switching at the low voltage that feeds the racks. Secondary-side designs avoid the transformer inrush that can follow a fast transfer.</p>
+
+  <h2 id="compared">ATS vs. STS at a glance</h2>
+  <div class="tt-wrap" style="overflow-x:auto"><table class="reftable">
+    <tr><th scope="col"></th><th scope="col">ATS</th><th scope="col">STS</th></tr>
+    <tr><td><b>Switching element</b></td><td>Mechanical contacts</td><td>Thyristors (SCRs)</td></tr>
+    <tr><td><b>Transfer time</b></td><td>Tens of milliseconds for the switch; seconds including generator start</td><td>About a quarter cycle when sources are synchronized</td></tr>
+    <tr><td><b>Sources</b></td><td>Utility and generator, which are not synchronized</td><td>Two synchronized sources, usually two UPS outputs</td></tr>
+    <tr><td><b>Where it sits</b></td><td>Upstream of the UPS, at the service or main distribution</td><td>Downstream of the UPS, ahead of PDUs</td></tr>
+    <tr><td><b>Purpose</b></td><td>Bring standby generation on line</td><td>Give single-corded loads a second source without a drop-out</td></tr>
+  </table></div>
+  <p>Dual-corded servers do not need an STS: each power supply is fed from a separate path and either can carry the server. An STS, or a rack-mounted ATS, is for the single-corded loads that remain. The wider comparison, including UPS static bypass, is in <a class="inline" href="/guide-ats-vs-sts-vs-static-bypass.html">ATS vs. STS vs. static bypass</a>.</p>
+
   <h2 id="worth-knowing">Worth knowing</h2>
   <ul class="gt-points">
     <li>An ATS chooses between utility and generator. An STS chooses between two live sources that are both already available.</li>
     <li>A static switch can only transfer cleanly between sources that are in phase with each other, or close to it.</li>
   </ul>
+
+  <h2 id="questions">Common questions</h2>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is a static transfer switch?</summary><p style="margin-top:10px">A transfer switch that uses thyristors instead of mechanical contacts to move a load between two power sources, typically within about a quarter cycle. It is used downstream of UPS systems to give single-corded equipment a second source.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">How fast does a static transfer switch transfer?</summary><p style="margin-top:10px">Typically about a quarter cycle, around 4 milliseconds, when the two sources are synchronized. That is within the ride-through of most IT power supplies.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is the difference between an ATS and an STS?</summary><p style="margin-top:10px">An ATS uses mechanical contacts and is used to bring a generator on line, taking tens of milliseconds to switch plus the generator start time. An STS is solid-state, transfers in a few milliseconds between two synchronized sources, and sits downstream of the UPS.</p></details>
+  <details style="background:var(--card);border:1px solid var(--line-dark);padding:14px 18px;margin-bottom:10px"><summary style="font-weight:600;font-size:16px;cursor:pointer">What is a closed-transition transfer switch?</summary><p style="margin-top:10px">An ATS that briefly parallels both sources during a planned transfer, so the load sees no interruption. Because the generator is momentarily connected to the utility, closed transition usually needs the utility&rsquo;s approval.</p></details>
 
   <div class="ad-unit" data-ad="incontent"></div>
 
@@ -137,11 +169,11 @@
     <h2 id="prov-h">Scope &amp; sources</h2>
     <dl>
       <dt>What this covers</dt>
-      <dd>What ATS vs. STS means, how the term is used in practice, and where it is covered in more depth on Voltfield.</dd>
+      <dd>What ATS vs. STS means, how it is rated, built and specified, and the questions people most often ask about it.</dd>
       <dt>What it is not</dt>
       <dd>A definition for orientation, not a specification, a code interpretation or professional advice. Standards and regulations are summarized; the published text governs, and editions change.</dd>
       <dt>Provenance</dt>
-      <dd>Last reviewed November 11, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#ats-sts">Voltfield glossary</a>.</dd>
+      <dd>Last reviewed November 30, 2026. Written and maintained by the Voltfield editorial team. The definition is the one in the <a class="inline" href="/glossary.html#ats-sts">Voltfield glossary</a>.</dd>
     </dl>
   </aside>
 

@@ -247,4 +247,79 @@ export const DEEP = {
     ['What is the typical impedance of a GSU transformer?', 'Commonly around 8 to 15%, higher than distribution transformers, to limit fault current. The value is set by the system studies for the plant.'],
   ],
 },
+
+/* Added 2026-11-30: "metal clad vs metal enclosed switchgear" (43 impressions at
+   56) and "static transfer switches" (41 at 67). */
+'metal-clad': {
+  date: '2026-11-30',
+  title: 'Metal-Clad vs. Metal-Enclosed Switchgear: Differences, Standards and How to Specify',
+  desc: 'Metal-clad vs. metal-enclosed switchgear compared: IEEE C37.20.2, C37.20.3 and C37.20.1, draw-out breakers, compartments and shutters, arc-resistant construction, and what to specify.',
+  sections: [
+    { id: 'compared', h2: 'The types compared', html: `
+  ${tbl(['', 'Metal-clad', 'Metal-enclosed interrupter', 'LV metal-enclosed power breaker'], [
+    ['Standard (US)', 'IEEE C37.20.2', 'IEEE C37.20.3', 'IEEE C37.20.1'],
+    ['Voltage', 'Medium voltage, about 5 to 38 kV', 'Medium voltage', 'Up to 1,000 V AC'],
+    ['Switching device', 'Draw-out circuit breakers', 'Load-interrupter switches, usually with fuses; some fixed breakers', 'Low-voltage power circuit breakers, usually draw-out'],
+    ['Compartments', 'Breaker, bus, cable and instrument compartments separated by grounded metal barriers', 'Fewer internal barriers', 'Barriers between breaker cells and bus are common'],
+    ['Shutters', 'Automatic shutters cover the primary connections when the breaker is withdrawn', 'Not required', 'Varies'],
+    ['Bus', 'Insulated', 'Often bare', 'Often bare'],
+    ['Typical use', 'Main and feeder positions upstream of critical load; utility and industrial substations', 'Less critical distribution, transformer primaries, cost-sensitive sites', 'Low-voltage mains and feeders in data centers and industry'],
+  ])}
+  <p>Metal-clad is the more demanding construction and the more expensive one. What it buys is maintainability and containment: a breaker can be racked out and serviced while the rest of the lineup stays energized, and a failure in one compartment is less likely to spread to the next. More on what sits in each compartment is in <a class="inline" href="/guide-switchgear-compartments.html">switchgear compartments explained</a>.</p>` },
+    { id: 'arc-resistant', h2: 'Arc-resistant construction', html: `
+  <p>Either type can be built and tested as <b>arc-resistant</b>, which means an internal arcing fault is vented away from people standing at the gear instead of blowing doors and covers open. In North America the test is IEEE C37.20.7. It defines accessibility types: Type 1 protects someone at the front of the gear, and Type 2 at the front, back and sides, with variants that also cover low-voltage compartment doors left open.</p>
+  <p>Arc-resistant rating is a property of the tested design and depends on how the gear is installed: the plenum or vent path for the arc gases, the room height and the clearances in the manufacturer&rsquo;s instructions. It reduces the hazard to people nearby; it does not replace an <a class="inline" href="/guide-arc-flash-boundary-basics.html">arc flash assessment</a> for work on energized equipment.</p>` },
+    { id: 'specifying', h2: 'What to specify', html: `
+  <ul>
+    <li>Construction: metal-clad or metal-enclosed, named by the standard.</li>
+    <li>Voltage class, continuous current of the main bus, and short-circuit and momentary ratings at least equal to the available fault current.</li>
+    <li>Breaker or switch type, draw-out or fixed, and the operating mechanism and control voltage.</li>
+    <li>Arc-resistant rating, accessibility type and the venting arrangement, if required.</li>
+    <li>Protection: relays and their functions by <a class="inline" href="/guide-ansi-device-numbers.html">ANSI device number</a>, and the current and voltage transformers that feed them.</li>
+    <li>Bus material, insulation, and whether the bus is designed for future extension.</li>
+    <li>Factory tests, including whether partial discharge is measured. See <a class="inline" href="/guide-fat-vs-sat.html">FAT vs. SAT</a>.</li>
+  </ul>` },
+  ],
+  faq: [
+    ['What is the difference between metal-clad and metal-enclosed switchgear?', 'Metal-clad switchgear (IEEE C37.20.2) has draw-out breakers, grounded metal barriers between compartments, automatic shutters over the primary connections and insulated bus. Metal-enclosed is the broader category of switchgear inside a grounded metal housing, and includes simpler designs such as metal-enclosed interrupter switchgear (IEEE C37.20.3), which uses switches and fuses with fewer barriers.'],
+    ['Is metal-clad switchgear required in data centers?', 'Not by code. It is common specification practice for medium-voltage gear upstream of critical load, because breakers can be withdrawn for maintenance without shutting down the lineup and faults are better contained.'],
+    ['What standard defines metal-clad switchgear?', 'IEEE C37.20.2, the standard for metal-clad switchgear. Metal-enclosed interrupter switchgear is covered by IEEE C37.20.3 and low-voltage metal-enclosed power circuit breaker switchgear by IEEE C37.20.1.'],
+    ['What does arc-resistant switchgear mean?', 'Switchgear tested to IEEE C37.20.7 to direct the hot gases and pressure of an internal arc away from people at specified sides of the equipment. Type 1 protects the front; Type 2 protects the front, back and sides.'],
+  ],
+},
+
+'ats-sts': {
+  date: '2026-11-30',
+  title: 'ATS and STS: Automatic and Static Transfer Switches Explained',
+  desc: 'How automatic transfer switches (ATS) and static transfer switches (STS) work: open, closed and delayed transition, bypass-isolation, transfer times, and where each fits in a data center.',
+  sections: [
+    { id: 'ats-types', h2: 'Kinds of automatic transfer switch', html: `
+  ${tbl(['Type', 'How it transfers', 'Typical use'], [
+    ['Open transition', 'Break before make: the load is disconnected from one source, then connected to the other', 'The standard choice for generator backup'],
+    ['Delayed transition', 'Pauses in a center-off position before reconnecting, so motor and transformer fields can decay', 'Loads with large motors or transformers'],
+    ['Closed transition', 'Make before break: both sources are briefly paralleled when both are available, so a planned transfer has no interruption', 'Retransfer to utility and generator testing without a blink; usually needs utility approval'],
+    ['Bypass-isolation', 'Adds a bypass switch so the ATS can be withdrawn for maintenance while the load stays fed', 'Critical loads that cannot be shut down for ATS maintenance'],
+  ])}
+  <p>In the United States transfer switches are listed to UL 1008. The NEC treats them according to the system they serve: emergency (Article 700), legally required standby (701) or optional standby (702), each with its own requirements for transfer time and testing.</p>` },
+    { id: 'how-sts-works', h2: 'How a static transfer switch works', html: `
+  <p>A static transfer switch has no moving contacts in the power path. Each pole has thyristors (SCRs) connected to each of two sources. The control monitors both sources continuously, and when the preferred source goes out of tolerance it stops firing one set of SCRs and starts firing the other, typically within about a quarter cycle, around 4 ms. Most designs transfer break-before-make so two sources that are not in phase are never connected together.</p>
+  <p>Two features matter in practice. The sources must be <b>close to synchronized</b> for a clean, fast transfer, which is why an STS normally sits downstream of two UPS systems kept in sync. And an STS normally <b>inhibits transfer on a downstream fault</b>: if the load itself has faulted, moving it to the other source would only take that source down as well.</p>
+  <p>An STS can be <b>primary-side</b>, switching ahead of a PDU transformer, or <b>secondary-side</b>, switching at the low voltage that feeds the racks. Secondary-side designs avoid the transformer inrush that can follow a fast transfer.</p>` },
+    { id: 'compared', h2: 'ATS vs. STS at a glance', html: `
+  ${tbl(['', 'ATS', 'STS'], [
+    ['Switching element', 'Mechanical contacts', 'Thyristors (SCRs)'],
+    ['Transfer time', 'Tens of milliseconds for the switch; seconds including generator start', 'About a quarter cycle when sources are synchronized'],
+    ['Sources', 'Utility and generator, which are not synchronized', 'Two synchronized sources, usually two UPS outputs'],
+    ['Where it sits', 'Upstream of the UPS, at the service or main distribution', 'Downstream of the UPS, ahead of PDUs'],
+    ['Purpose', 'Bring standby generation on line', 'Give single-corded loads a second source without a drop-out'],
+  ])}
+  <p>Dual-corded servers do not need an STS: each power supply is fed from a separate path and either can carry the server. An STS, or a rack-mounted ATS, is for the single-corded loads that remain. The wider comparison, including UPS static bypass, is in <a class="inline" href="/guide-ats-vs-sts-vs-static-bypass.html">ATS vs. STS vs. static bypass</a>.</p>` },
+  ],
+  faq: [
+    ['What is a static transfer switch?', 'A transfer switch that uses thyristors instead of mechanical contacts to move a load between two power sources, typically within about a quarter cycle. It is used downstream of UPS systems to give single-corded equipment a second source.'],
+    ['How fast does a static transfer switch transfer?', 'Typically about a quarter cycle, around 4 milliseconds, when the two sources are synchronized. That is within the ride-through of most IT power supplies.'],
+    ['What is the difference between an ATS and an STS?', 'An ATS uses mechanical contacts and is used to bring a generator on line, taking tens of milliseconds to switch plus the generator start time. An STS is solid-state, transfers in a few milliseconds between two synchronized sources, and sits downstream of the UPS.'],
+    ['What is a closed-transition transfer switch?', 'An ATS that briefly parallels both sources during a planned transfer, so the load sees no interruption. Because the generator is momentarily connected to the utility, closed transition usually needs the utility&rsquo;s approval.'],
+  ],
+},
 };

@@ -189,9 +189,9 @@ export const PROCUREMENT = [
   title: 'FAT vs. SAT: Factory and Site Acceptance Tests',
   headline: 'FAT vs. SAT: What Is Tested at the Factory, What Is Tested on Site, and Who Signs',
   dek: 'A factory acceptance test proves the equipment was built right before it ships. A site acceptance test proves it arrived intact and was installed right. Each catches problems the other cannot, and both have to be written into the order to exist.',
-  description: 'FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, the inspection and test plan, and how to handle a punch list.',
+  description: 'FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, partial discharge testing, the inspection and test plan, and the punch list.',
   ogDesc: 'What a factory acceptance test and a site acceptance test each prove, and how witness points and punch lists work.',
-  keywords: 'FAT vs SAT, factory acceptance test, site acceptance test, witness test, hold point, inspection and test plan, ITP, punch list, routine tests transformer',
+  keywords: 'FAT vs SAT, factory acceptance test, site acceptance test, witness test, hold point, inspection and test plan, ITP, punch list, partial discharge testing, PD test equipment',
   photo: null,
   takeaways: [
     'FAT happens at the manufacturer before shipment and checks the equipment against the specification and approved drawings.',
@@ -241,6 +241,17 @@ export const PROCUREMENT = [
     <li><b>Energization and load,</b> with readings recorded.</li>
   </ul>
   <p>Site testing of electrical equipment is commonly specified to recognized acceptance testing standards, which give the tests and expected values for each equipment type. Whether the SAT is the same thing as commissioning or one step within it varies from project to project, so define it in the contract.</p>` },
+    { id: 'partial-discharge', h2: 'Partial discharge testing at FAT and SAT', html: `
+  <p><b>Partial discharge (PD) is a small electrical discharge that bridges only part of the insulation between conductors</b>, at a void, a crack, contamination or a sharp edge. Each discharge is tiny, but they erode insulation over years until it fails. Measuring PD is one of the few tests that finds this kind of defect before it causes a fault, which is why it appears in both factory and site testing of medium-voltage equipment.</p>
+  <table class="reftable">
+    <tr><th scope="col">Equipment</th><th scope="col">At the factory</th><th scope="col">On site</th></tr>
+    <tr><td><b>Dry-type and cast resin transformers</b></td><td>PD measurement is a routine test under IEC 60076-11, and is commonly specified for IEEE units too</td><td>Rarely repeated; compare any site measurement with the factory result</td></tr>
+    <tr><td><b>Large liquid-filled transformers</b></td><td>PD measured during the induced voltage test on larger units, per IEEE C57.12.90</td><td>Online monitoring on critical units</td></tr>
+    <tr><td><b>MV switchgear</b></td><td>Often specified as part of dielectric testing</td><td>Offline or online PD survey after energization</td></tr>
+    <tr><td><b>MV cables and terminations</b></td><td>Factory test on the cable reel</td><td>The usual place for PD testing: after installation, to find workmanship defects in splices and terminations (IEEE 400 series)</td></tr>
+  </table>
+  <p><b>Test equipment.</b> Factory tests use a coupling capacitor and a calibrated PD detector, with results in picocoulombs (pC) compared against the standard or specified limit. On site, the common tools are high-frequency current transformers (HFCT) on cable shields and ground leads, transient earth voltage (TEV) and ultrasonic sensors on switchgear panels, and UHF sensors. Very low frequency (VLF) test sets are often used to energize cables for an offline PD and tan delta test.</p>
+  <p><b>What to put in the order.</b> State which equipment gets a PD test, the standard and the acceptance limit, whether you will witness it, and that the factory result is reported so a later site measurement can be compared with it. A site PD reading means most when there is a factory baseline beside it.</p>` },
     { id: 'common-mistakes', h2: 'Common mistakes', html: `
   <ul>
     <li><b>Not putting the FAT in the order.</b> A witness test requested after award is a change order.</li>
@@ -266,7 +277,7 @@ export const PROCUREMENT = [
     ['guide-transformer-nameplate.html', 'How to Read a Transformer Nameplate'],
     ['guide-incoterms-for-equipment.html', 'Incoterms 2020 for Heavy Equipment'],
   ],
-  covers: 'What factory and site acceptance tests each prove, typical FAT content for transformers, switchgear, generators, UPS and packaged systems, routine and design tests, inspection and test plans with hold and witness points, punch lists, release for shipment, and typical SAT content.',
+  covers: 'What factory and site acceptance tests each prove, typical FAT content for transformers, switchgear, generators, UPS and packaged systems, routine and design tests, inspection and test plans with hold and witness points, punch lists, release for shipment, typical SAT content, and partial discharge testing at both stages.',
   basedOn: ['IEEE C57.12.00 and C57.12.90 &mdash; transformer test classification and test code', 'IEEE C37.20 series &mdash; production tests for metal-enclosed switchgear', 'ANSI/NETA ATS &mdash; Standard for Acceptance Testing Specifications for Electrical Power Equipment and Systems', 'IEC 62381 &mdash; factory acceptance test, site acceptance test and site integration test for automation systems, for the terminology'],
   notThis: 'A test procedure or a list of the tests your equipment requires. Those come from the governing equipment standard, the specification and the manufacturer&rsquo;s procedures.',
 },

@@ -1,5 +1,7 @@
 {
   "items": [
+    {"title": "Liquid-to-Air CDUs (Sidecar Coolers)", "url": "guide-liquid-to-air-cdu.html", "category": "Guide", "description": "How a sidecar CDU runs liquid-cooled racks without facility water, how to size one, and where its heat really goes."},
+    {"title": "Dry-Type vs. Liquid-Filled Transformers", "url": "guide-dry-type-vs-liquid-filled-transformers.html", "category": "Guide", "description": "Cast resin and VPI against oil and ester: losses, overload, size, NEC Article 450 fire rules and where each belongs."},
     {"title": "Power Generation and Grid: Equipment by Sector", "url": "power-generation.html", "category": "Tool", "description": "Equipment references for gas turbine and combined-cycle plants, wind, hydropower, nuclear, and transmission and substations."},
     {"title": "Gas Turbine and Combined-Cycle Plants", "url": "power-generation/gas-turbines.html", "category": "Guide", "description": "Simple and combined cycle, heat rate and efficiency, ambient derating, main equipment and what drives procurement."},
     {"title": "Wind Power Plants", "url": "power-generation/wind.html", "category": "Guide", "description": "The wind power equation and power curve, turbine types, the collector system and substation, and wind logistics."},

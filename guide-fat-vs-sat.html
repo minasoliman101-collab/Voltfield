@@ -6,8 +6,8 @@
 <title>FAT vs. SAT: Factory and Site Acceptance Tests | Voltfield</title>
 <link rel="canonical" href="https://voltfield.org/guide-fat-vs-sat.html">
 <meta property="og:url" content="https://voltfield.org/guide-fat-vs-sat.html">
-<meta name="description" content="FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, the inspection and test plan, and how to handle a punch list.">
-<meta name="keywords" content="FAT vs SAT, factory acceptance test, site acceptance test, witness test, hold point, inspection and test plan, ITP, punch list, routine tests transformer">
+<meta name="description" content="FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, partial discharge testing, the inspection and test plan, and the punch list.">
+<meta name="keywords" content="FAT vs SAT, factory acceptance test, site acceptance test, witness test, hold point, inspection and test plan, ITP, punch list, partial discharge testing, PD test equipment">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voltfield">
 <meta property="og:title" content="FAT vs. SAT">
@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="FAT vs. SAT">
 <meta name="twitter:description" content="What a factory acceptance test and a site acceptance test each prove, and how witness points and punch lists work.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://voltfield.org/guides.html"},{"@type":"ListItem","position":3,"name":"FAT vs. SAT","item":"https://voltfield.org/guide-fat-vs-sat.html"}]},{"@type":"Article","headline":"FAT vs. SAT: What Is Tested at the Factory, What Is Tested on Site, and Who Signs","description":"FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, the inspection and test plan, and how to handle a punch list.","image":"https://voltfield.org/social/social-generic.jpg","author":{"@type":"Organization","name":"Voltfield Editorial Team","url":"https://voltfield.org/methodology.html"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-11-15T00:00:00-05:00","dateModified":"2026-11-15T00:00:00-05:00","url":"https://voltfield.org/guide-fat-vs-sat.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between FAT and SAT?","acceptedAnswer":{"@type":"Answer","text":"A factory acceptance test is done at the manufacturer before shipment to prove the equipment meets the specification. A site acceptance test is done after installation to prove it was not damaged in transit, was installed correctly and works with the real system."}},{"@type":"Question","name":"Is a factory acceptance test mandatory?","acceptedAnswer":{"@type":"Answer","text":"Manufacturers perform routine tests on every unit as their standards require, but a FAT witnessed by the buyer happens only if the purchase order calls for it. For major equipment it is strongly advisable."}},{"@type":"Question","name":"What is the difference between a hold point and a witness point?","acceptedAnswer":{"@type":"Answer","text":"At a hold point the manufacturer cannot proceed until the buyer has attended or released the point in writing. At a witness point the buyer is notified and may attend, but work continues if the buyer does not come."}},{"@type":"Question","name":"What is an inspection and test plan?","acceptedAnswer":{"@type":"Answer","text":"A document that lists every inspection and test in order, with the procedure, the acceptance criteria and the buyer’s involvement at each step: hold, witness or review of records."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voltfield.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://voltfield.org/guides.html"},{"@type":"ListItem","position":3,"name":"FAT vs. SAT","item":"https://voltfield.org/guide-fat-vs-sat.html"}]},{"@type":"Article","headline":"FAT vs. SAT: What Is Tested at the Factory, What Is Tested on Site, and Who Signs","description":"FAT vs. SAT explained: what a factory acceptance test and a site acceptance test each prove, witness and hold points, partial discharge testing, the inspection and test plan, and the punch list.","image":"https://voltfield.org/social/social-generic.jpg","author":{"@type":"Organization","name":"Voltfield Editorial Team","url":"https://voltfield.org/methodology.html"},"publisher":{"@type":"Organization","name":"Voltfield"},"datePublished":"2026-11-15T00:00:00-05:00","dateModified":"2026-11-15T00:00:00-05:00","url":"https://voltfield.org/guide-fat-vs-sat.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between FAT and SAT?","acceptedAnswer":{"@type":"Answer","text":"A factory acceptance test is done at the manufacturer before shipment to prove the equipment meets the specification. A site acceptance test is done after installation to prove it was not damaged in transit, was installed correctly and works with the real system."}},{"@type":"Question","name":"Is a factory acceptance test mandatory?","acceptedAnswer":{"@type":"Answer","text":"Manufacturers perform routine tests on every unit as their standards require, but a FAT witnessed by the buyer happens only if the purchase order calls for it. For major equipment it is strongly advisable."}},{"@type":"Question","name":"What is the difference between a hold point and a witness point?","acceptedAnswer":{"@type":"Answer","text":"At a hold point the manufacturer cannot proceed until the buyer has attended or released the point in writing. At a witness point the buyer is notified and may attend, but work continues if the buyer does not come."}},{"@type":"Question","name":"What is an inspection and test plan?","acceptedAnswer":{"@type":"Answer","text":"A document that lists every inspection and test in order, with the procedure, the acceptance criteria and the buyer’s involvement at each step: hold, witness or review of records."}}]}]}
 </script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#101B2D">
@@ -106,13 +106,14 @@
       <li>Witness and hold points must be in the purchase order. So must the rule that equipment does not ship until the punch list is closed or agreed.</li>
     </ul>
   </section>
-  <details class="pagetoc"><summary>On this page &middot; 7 sections</summary>
+  <details class="pagetoc"><summary>On this page &middot; 8 sections</summary>
     <ol>
       <li><a href="#the-difference">The difference in one paragraph</a></li>
       <li><a href="#what-a-fat-covers">What a FAT covers</a></li>
       <li><a href="#witness-and-hold-points">Witness points, hold points and the ITP</a></li>
       <li><a href="#the-punch-list">The punch list and release for shipment</a></li>
       <li><a href="#what-a-sat-covers">What a SAT covers</a></li>
+      <li><a href="#partial-discharge">Partial discharge testing at FAT and SAT</a></li>
       <li><a href="#common-mistakes">Common mistakes</a></li>
       <li><a href="#faq">Frequently asked questions</a></li>
     </ol>
@@ -159,6 +160,17 @@
     <li><b>Energization and load,</b> with readings recorded.</li>
   </ul>
   <p>Site testing of electrical equipment is commonly specified to recognized acceptance testing standards, which give the tests and expected values for each equipment type. Whether the SAT is the same thing as commissioning or one step within it varies from project to project, so define it in the contract.</p>
+  <h2 id="partial-discharge">Partial discharge testing at FAT and SAT</h2>
+  <p><b>Partial discharge (PD) is a small electrical discharge that bridges only part of the insulation between conductors</b>, at a void, a crack, contamination or a sharp edge. Each discharge is tiny, but they erode insulation over years until it fails. Measuring PD is one of the few tests that finds this kind of defect before it causes a fault, which is why it appears in both factory and site testing of medium-voltage equipment.</p>
+  <table class="reftable">
+    <tr><th scope="col">Equipment</th><th scope="col">At the factory</th><th scope="col">On site</th></tr>
+    <tr><td><b>Dry-type and cast resin transformers</b></td><td>PD measurement is a routine test under IEC 60076-11, and is commonly specified for IEEE units too</td><td>Rarely repeated; compare any site measurement with the factory result</td></tr>
+    <tr><td><b>Large liquid-filled transformers</b></td><td>PD measured during the induced voltage test on larger units, per IEEE C57.12.90</td><td>Online monitoring on critical units</td></tr>
+    <tr><td><b>MV switchgear</b></td><td>Often specified as part of dielectric testing</td><td>Offline or online PD survey after energization</td></tr>
+    <tr><td><b>MV cables and terminations</b></td><td>Factory test on the cable reel</td><td>The usual place for PD testing: after installation, to find workmanship defects in splices and terminations (IEEE 400 series)</td></tr>
+  </table>
+  <p><b>Test equipment.</b> Factory tests use a coupling capacitor and a calibrated PD detector, with results in picocoulombs (pC) compared against the standard or specified limit. On site, the common tools are high-frequency current transformers (HFCT) on cable shields and ground leads, transient earth voltage (TEV) and ultrasonic sensors on switchgear panels, and UHF sensors. Very low frequency (VLF) test sets are often used to energize cables for an offline PD and tan delta test.</p>
+  <p><b>What to put in the order.</b> State which equipment gets a PD test, the standard and the acceptance limit, whether you will witness it, and that the factory result is reported so a later site measurement can be compared with it. A site PD reading means most when there is a factory baseline beside it.</p>
   <h2 id="common-mistakes">Common mistakes</h2>
   <ul>
     <li><b>Not putting the FAT in the order.</b> A witness test requested after award is a change order.</li>
@@ -245,7 +257,7 @@
     <summary><h2 id="prov-h">Scope &amp; sources</h2><span class="prov-meta">Published November 15, 2026.</span></summary>
     <dl>
       <dt>What this covers</dt>
-      <dd>What factory and site acceptance tests each prove, typical FAT content for transformers, switchgear, generators, UPS and packaged systems, routine and design tests, inspection and test plans with hold and witness points, punch lists, release for shipment, and typical SAT content.</dd>
+      <dd>What factory and site acceptance tests each prove, typical FAT content for transformers, switchgear, generators, UPS and packaged systems, routine and design tests, inspection and test plans with hold and witness points, punch lists, release for shipment, typical SAT content, and partial discharge testing at both stages.</dd>
       <dt>Based on</dt>
       <dd><ul><li>IEEE C57.12.00 and C57.12.90 &mdash; transformer test classification and test code</li><li>IEEE C37.20 series &mdash; production tests for metal-enclosed switchgear</li><li>ANSI/NETA ATS &mdash; Standard for Acceptance Testing Specifications for Electrical Power Equipment and Systems</li><li>IEC 62381 &mdash; factory acceptance test, site acceptance test and site integration test for automation systems, for the terminology</li></ul></dd>
       <dt>What it is not</dt>

@@ -590,7 +590,7 @@
   </url>
   <url>
     <loc>https://voltfield.org/guides.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -896,7 +896,7 @@
   </url>
   <url>
     <loc>https://voltfield.org/glossary/ats-sts.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1070,7 +1070,7 @@
   </url>
   <url>
     <loc>https://voltfield.org/glossary/metal-clad.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2144,7 +2144,7 @@
   </url>
   <url>
     <loc>https://voltfield.org/guide-fat-vs-sat.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2247,6 +2247,18 @@
   <url>
     <loc>https://voltfield.org/templates/packing-list.html</loc>
     <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://voltfield.org/guide-liquid-to-air-cdu.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://voltfield.org/guide-dry-type-vs-liquid-filled-transformers.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
